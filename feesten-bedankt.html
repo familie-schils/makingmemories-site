@@ -21,20 +21,29 @@
 
   <main>
     <div class="intro">
-      <p class="kicker">Feest kopen</p>
+      <p class="kicker"><span data-soort="betaald">Feest kopen</span><span data-soort="gratis" hidden>Gratis feest</span></p>
       <h1 class="bedankt-kop">Je bestelling</h1>
       <noscript><p>Je mail komt binnen enkele minuten. Niets gekregen? Kijk in je spam of mail <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p></noscript>
       <div class="promo-link bedankt" id="bedankt" role="status" aria-live="polite">
       <div data-stand="laden" hidden>
-        <p>We kijken je betaling na…</p>
+        <p data-soort="betaald">We kijken je betaling na…</p>
+        <p data-soort="gratis" hidden>We kijken je aanvraag na…</p>
       </div>
       <div data-stand="betaald" hidden>
         <h2>Betaald. Dank je wel.</h2>
       </div>
+      <div data-stand="gratis" hidden>
+        <h2>Je gratis feest is klaar. Dank je wel.</h2>
+      </div>
+      <div data-stand="gratisgeenmail" hidden>
+        <h2>Je feest is aangemaakt, maar de mail is nog niet vertrokken.</h2>
+        <p>Vraag hetzelfde feest nog eens aan (zelfde e-mailadres, datum en uren): dan sturen we de mail opnieuw. Lukt het niet, mail dan <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
+        <p><a href="feesten.html#kopen">Terug naar het formulier</a></p>
+      </div>
       <div data-stand="bezig" hidden>
         <h2>Je betaling is nog bezig.</h2>
       </div>
-      <div data-stand="betaald bezig" hidden>
+      <div data-stand="betaald bezig gratis" hidden>
         <p>Je mail komt binnen enkele minuten. Niets gekregen? Kijk in je spam of mail <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
       </div>
       <div data-stand="mislukt" hidden>

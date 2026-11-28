@@ -27,8 +27,9 @@
       <h1>All the photos of the party, in one album.</h1>
       <p class="lead">After a party, the best photos are scattered across dozens of phones. With Making Memories they end up together in one shared album. Guests join with a link or a QR code: no app and no account needed.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-koop="open" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
-        <a class="button" href="#aanvragen" data-ben="particulier">Request for free (until 30 December)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party (until 30 December)</a>
+        <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
+        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free (until 30 December)</a>
         <a class="quiet-link" href="#guests">I'm a guest</a>
         <a class="quiet-link" href="#venues">For venues, photographers and DJs</a>
       </div>
@@ -42,11 +43,13 @@
           <p class="prijs">€ 0</p>
           <ul>
             <li>For a party up to and including 30 December 2026</li>
-            <li>You request it, we set it up (usually within 2 days)</li>
+            <li data-gratis="uit">You request it, we set it up (usually within 2 days)</li>
+            <li data-gratis="aan" hidden>You request it yourself and get an email with your link right away</li>
             <li>Up to 30 guests</li>
             <li>The link is sent to your email address</li>
           </ul>
-          <a class="button" href="#aanvragen" data-ben="particulier">Request for free</a>
+          <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free</a>
+          <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party</a>
         </div>
         <div class="keuze">
           <h3>From 31-12-2026</h3>
@@ -64,7 +67,7 @@
               <li>On sale up to a year ahead</li>
             </ul>
           </div>
-          <a class="button" href="#kopen" data-koop="open" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
+          <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
         </div>
       </div>
       <p style="margin-top:1.5rem">With both you get a poster with a QR code, a photo screen for the TV and a photo book as a PDF. Photos can be added until 24 hours after the party ends. Everything is deleted 30 days after the party.</p>
@@ -119,11 +122,17 @@
     </section>
 
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
-      <h2 id="koop-kop">Buy your party</h2>
-      <p>For a party from 31 December 2026. You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
+      <h2 id="koop-kop"><span data-modus="betaald">Buy your party</span><span data-modus="gratis" hidden>Request your free party</span></h2>
+      <p data-modus="betaald">For a party from 31 December 2026. You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
+      <p data-modus="gratis" hidden>For a party up to and including 30 December 2026, up to <span data-gratisgasten>30</span> guests. You pay nothing. You get an email (in Dutch) right away with your personal link as party host and the QR code for your guests.</p>
       <noscript><p>Buying needs JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
+          <fieldset class="soortkeuze" data-gratis="aan" hidden>
+            <legend>What kind of party?</legend>
+            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Free party (up to and including 30 December)</span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Party from 31 December: € <span data-prijs>4.95</span></span></label>
+          </fieldset>
           <h3>Your party</h3>
           <label>Name of the party<input name="feestnaam" type="text" maxlength="80" placeholder="E.g. New Year's Eve at the Peeters family" required></label>
           <div class="field-row paar">
@@ -141,18 +150,19 @@
             <label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
             <label>Email address (again)<input name="email2" type="email" autocomplete="email" maxlength="200" required></label>
           </div>
-          <p class="form-note">Your link and your invoice are sent to this address.</p>
-          <h3>For the invoice</h3>
+          <p class="form-note" data-modus="betaald">Your link and your invoice are sent to this address.</p>
+          <p class="form-note" data-modus="gratis" hidden>Your link is sent to this address. One free party per email address.</p>
+          <h3><span data-modus="betaald">For the invoice</span><span data-modus="gratis" hidden>Your name</span></h3>
           <div class="field-row">
             <label>First name<input name="voornaam" type="text" autocomplete="given-name" maxlength="60" required></label>
-            <label>Last name<input name="familienaam" type="text" autocomplete="family-name" maxlength="60" required></label>
+            <label data-modus="betaald">Last name<input name="familienaam" type="text" autocomplete="family-name" maxlength="60" required></label>
           </div>
-          <label>Street and number<input name="straat" type="text" autocomplete="street-address" maxlength="150" required></label>
-          <div class="field-row">
+          <label data-modus="betaald">Street and number<input name="straat" type="text" autocomplete="street-address" maxlength="150" required></label>
+          <div class="field-row" data-modus="betaald">
             <label>Postcode<input name="postcode" type="text" autocomplete="postal-code" maxlength="10" required></label>
             <label>Town<input name="gemeente" type="text" autocomplete="address-level2" maxlength="80" required></label>
           </div>
-          <label>Country
+          <label data-modus="betaald">Country
             <select name="land" autocomplete="country">
               <option value="BE">Belgium</option>
               <option value="NL">Netherlands</option>
@@ -162,13 +172,14 @@
             </select>
           </label>
           <label class="vink"><input name="akkoord" type="checkbox" required><span>I am 18 or older, I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy statement</a>.</span></label>
-          <p class="herroep" id="herroep"><strong>No right of withdrawal.</strong> You are buying a service for a fixed date. So you cannot withdraw from the purchase within 14 days, and you don't get your money back if you cancel or the party doesn't take place. If it can't take place because of a mistake on our side, you do get your money back.</p>
-          <label class="vink"><input name="geen_herroeping" type="checkbox" aria-describedby="herroep" required><span>I understand that I have no right of withdrawal.</span></label>
+          <p class="herroep" id="herroep" data-modus="betaald"><strong>No right of withdrawal.</strong> You are buying a service for a fixed date. So you cannot withdraw from the purchase within 14 days, and you don't get your money back if you cancel or the party doesn't take place. If it can't take place because of a mistake on our side, you do get your money back.</p>
+          <label class="vink" data-modus="betaald"><input name="geen_herroeping" type="checkbox" aria-describedby="herroep" required><span>I understand that I have no right of withdrawal.</span></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-          <button class="button koop" type="submit"><span>Order and pay: € <span data-prijs>4.95</span></span><small>No right of withdrawal, no money back</small></button>
+          <button class="button koop" type="submit"><span data-modus="betaald">Order and pay: € <span data-prijs>4.95</span></span><small data-modus="betaald">No right of withdrawal, no money back</small><span data-modus="gratis" hidden>Request your free party</span></button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <!-- Before sales open: add the seller's full address and enterprise number. -->
-          <p class="form-note">Price: € <span data-prijs>4.95</span>, no VAT (special exemption scheme for small businesses). Seller: Matthias Schils, trading as Making Memories, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
+          <p class="form-note" data-modus="betaald">Price: € <span data-prijs>4.95</span>, no VAT (special exemption scheme for small businesses). Seller: Matthias Schils, trading as Making Memories, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
+          <p class="form-note" data-modus="gratis" hidden>Free: you pay nothing and get no invoice. Provider: Matthias Schils, trading as Making Memories, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
         </form>
       </div>
     </section>
