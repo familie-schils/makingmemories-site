@@ -1,5 +1,7 @@
 // Een feest kopen op feesten.html en en/feesten.html.
 // De functie feest-koop controleert alles en bepaalt het bedrag; de site toont haar melding.
+// Gratis feest: staat het aanbod open met een gratis_tot, dan kiest de bezoeker gratis (datum tot en met die dag,
+// geen adres en niet betalen) of betaald. Zonder gratis_tot is de pagina zoals voorheen.
 (function(){
   var form=document.getElementById('koopForm');
   if(!form)return;
@@ -16,6 +18,9 @@
     email2:'The two email addresses are not the same.',
     koper:'Please fill in your name and address.',
     vinkjes:'Please tick both boxes.',
+    voornaam:'Please fill in your first name.',
+    vinkje:'Please tick the box about the terms.',
+    klaarzetten:'One moment, we are setting up your party…',
     wachten:'One moment, we are taking you to the payment page…',
     mislukt:'Ordering did not work. Please try again later, or email info@makingmemories.be.',
     verbinding:'Ordering did not work. Please check your connection and try again.',
@@ -30,6 +35,9 @@
     email2:'De twee e-mailadressen zijn niet gelijk.',
     koper:'Vul je naam en adres in.',
     vinkjes:'Vink beide vakjes aan.',
+    voornaam:'Vul je voornaam in.',
+    vinkje:'Vink het vakje van de voorwaarden aan.',
+    klaarzetten:'Even geduld, we maken je feest klaar…',
     wachten:'Even geduld, we brengen je naar de betaalpagina…',
     mislukt:'Bestellen lukte niet. Probeer het later opnieuw, of mail info@makingmemories.be.',
     verbinding:'Bestellen lukte niet. Controleer je verbinding en probeer opnieuw.',
@@ -59,6 +67,10 @@
     'Je hebt op dat moment al een feest. Kijk in je mail, of mail info@makingmemories.be.':'You already have a party at that time. Check your email, or write to info@makingmemories.be.',
     'Je hebt al 3 komende feesten. Mail info@makingmemories.be voor meer.':'You already have 3 upcoming parties. Email info@makingmemories.be for more.',
     'Voor die maand zijn alle feesten verkocht.':'All parties for that month have been sold.',
+    'Voor die maand zijn er geen feesten meer vrij.':'There are no parties left for that month.',
+    'Vul je voornaam in (minstens 2 letters).':'Please fill in your first name (at least 2 letters).',
+    'Vink het vakje van de voorwaarden aan.':'Please tick the box about the terms.',
+    'Met dit e-mailadres is al een gratis feest aangevraagd. Kijk in je mail, of mail info@makingmemories.be.':'A free party has already been requested with this email address. Check your email, or write to info@makingmemories.be.',
     'Feesten kopen is nog niet ingesteld.':'Buying a party has not been set up yet.',
     'Betaling aanmaken is mislukt. Probeer het later opnieuw.':'Creating the payment failed. Please try again later.'
   };
@@ -77,6 +89,35 @@
   function toon(sleutelNaam,aan){
     Array.prototype.forEach.call(document.querySelectorAll('[data-koop="'+sleutelNaam+'"]'),function(e){e.hidden=!aan;});
   }
+
+  // Gratis of betaald. gratisTot is leeg zolang het gratis pad niet openstaat.
+  var modus='betaald', gratisTot='', vanaf='', tot='';
+  function vandaag(){var nu=new Date();return nu.getFullYear()+'-'+('0'+(nu.getMonth()+1)).slice(-2)+'-'+('0'+nu.getDate()).slice(-2);}
+  function grenzen(){
+    var v=vandaag(), min=modus==='gratis'||!vanaf||vanaf<v?v:vanaf, max=modus==='gratis'?gratisTot:tot;
+    form.begin_datum.min=form.eind_datum.min=min;
+    if(max)form.begin_datum.max=max;else form.begin_datum.removeAttribute('max');
+  }
+  function zetModus(m){
+    modus=m;
+    form.querySelector('input[name=soort_feest][value='+m+']').checked=true;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modus]'),function(e){e.hidden=e.getAttribute('data-modus')!==m;});
+    grenzen();
+  }
+  // Zelf gekozen: een datum die niet bij de keuze past, wordt gewist.
+  function kies(m){
+    if(!gratisTot)return;
+    var d=form.begin_datum.value;
+    if(d&&(m==='gratis')!==(d<=gratisTot)){form.begin_datum.value='';form.eind_datum.value='';form.eind_uur.value='';zelfGekozen=false;duurRegel.textContent='';}
+    zetModus(m);
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=soort_feest]'),function(r){r.addEventListener('change',function(){kies(r.value);});});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kies]'),function(a){a.addEventListener('click',function(){kies(a.getAttribute('data-kies'));});});
+  // Een getypte datum bepaalt de keuze: tot en met gratisTot is gratis, later betaal je.
+  form.begin_datum.addEventListener('change',function(){
+    var d=form.begin_datum.value;
+    if(gratisTot&&d>='2000')zetModus(d<=gratisTot?'gratis':'betaald');
+  });
 
   // Voorstel voor het einde: begin + 6 uur. Wie het einde zelf kiest, houdt zijn keuze.
   var zelfGekozen=false;
@@ -118,14 +159,21 @@
     var email=form.email.value.trim(), email2=form.email2.value.trim();
     if(!/^[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}$/.test(email))return fout(form.email,t.email);
     if(email.toLowerCase()!==email2.toLowerCase())return fout(form.email2,t.email2);
-    if((leeg=eersteLege(['voornaam','familienaam','straat','postcode','gemeente'])))return fout(leeg,t.koper);
-    if(!form.akkoord.checked)return fout(form.akkoord,t.vinkjes);
-    if(!form.geen_herroeping.checked)return fout(form.geen_herroeping,t.vinkjes);
+    var gratis=modus==='gratis';
+    if(gratis){
+      if((leeg=eersteLege(['voornaam'])))return fout(leeg,t.voornaam);
+      if(!form.akkoord.checked)return fout(form.akkoord,t.vinkje);
+    }else{
+      if((leeg=eersteLege(['voornaam','familienaam','straat','postcode','gemeente'])))return fout(leeg,t.koper);
+      if(!form.akkoord.checked)return fout(form.akkoord,t.vinkjes);
+      if(!form.geen_herroeping.checked)return fout(form.geen_herroeping,t.vinkjes);
+    }
 
-    var gegevens={akkoord:true,geen_herroeping:true,website:form.website.value,ingevuld_ms:Date.now()-geladen};
-    ['feestnaam','begin_datum','begin_uur','eind_datum','eind_uur','email','email2','voornaam','familienaam','straat','postcode','gemeente','land']
+    var gegevens={akkoord:true,geen_herroeping:!gratis,website:form.website.value,ingevuld_ms:Date.now()-geladen};
+    ['feestnaam','begin_datum','begin_uur','eind_datum','eind_uur','email','email2','voornaam']
+      .concat(gratis?[]:['familienaam','straat','postcode','gemeente','land'])
       .forEach(function(n){gegevens[n]=form[n].value.trim();});
-    knop.disabled=true;meld(t.wachten);
+    knop.disabled=true;meld(gratis?t.klaarzetten:t.wachten);
     fetch(adres,{method:'POST',headers:{'Content-Type':'application/json','apikey':sleutel},body:JSON.stringify(gegevens)})
     .then(function(r){return r.json().catch(function(){return {};});})
     .then(function(d){
@@ -154,14 +202,21 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-prijs]'),function(e){e.textContent=prijs;});
     Array.prototype.forEach.call(document.querySelectorAll('[data-gasten]'),function(e){e.textContent=a.gasten;});
     if(a.open_dagen!=null)Array.prototype.forEach.call(document.querySelectorAll('[data-dagen]'),function(e){e.textContent=a.open_dagen;});
-    if(a.vanaf){
-      var nu=new Date(), vandaag=nu.getFullYear()+'-'+('0'+(nu.getMonth()+1)).slice(-2)+'-'+('0'+nu.getDate()).slice(-2);
-      form.begin_datum.min=form.eind_datum.min=a.vanaf>vandaag?a.vanaf:vandaag;
-    }
-    if(a.tot)form.begin_datum.max=a.tot;
+    vanaf=a.vanaf||'';tot=a.tot||'';
+    gratisTot=a.gratis_tot&&a.gratis_tot>=vandaag()?a.gratis_tot:'';
     toon('dicht',false);toon('open',true);
-    var gratis=document.querySelector('.intro [data-ben]');
-    if(gratis)gratis.classList.add('licht');
+    if(gratisTot){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-gratisgasten]'),function(e){e.textContent=a.gratis_gasten;});
+      Array.prototype.forEach.call(document.querySelectorAll('[data-gratis]'),function(e){e.hidden=e.getAttribute('data-gratis')!=='aan';});
+      document.querySelector('.intro [data-kies=betaald]').classList.add('licht');
+      // Wie al een datum invulde, houdt die.
+      var d=form.begin_datum.value;
+      zetModus(d&&d>gratisTot?'betaald':'gratis');
+    }else{
+      grenzen();
+      var aanvraag=document.querySelector('.intro [data-ben]');
+      if(aanvraag)aanvraag.classList.add('licht');
+    }
     if(location.hash==='#kopen')document.getElementById('kopen').scrollIntoView();
   })
   .catch(function(){});

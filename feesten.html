@@ -27,8 +27,9 @@
       <h1>Alle foto's van het feest, in één album.</h1>
       <p class="lead">Na een feest staan de mooiste foto's verspreid over tientallen telefoons. Met Making Memories komen ze samen in één gedeeld album. Gasten doen mee met een link of een QR-code: geen app en geen account nodig.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-koop="open" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
-        <a class="button" href="#aanvragen" data-ben="particulier">Gratis aanvragen (tot 30 december)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feest aanvragen (tot 30 december)</a>
+        <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
+        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Gratis aanvragen (tot 30 december)</a>
         <a class="quiet-link" href="#gasten">Ik ben gast</a>
         <a class="quiet-link" href="#zaken">Voor feestzalen, fotografen en DJ's</a>
       </div>
@@ -42,11 +43,13 @@
           <p class="prijs">€ 0</p>
           <ul>
             <li>Voor een feest tot en met 30 december 2026</li>
-            <li>Je vraagt het aan, wij maken het klaar (meestal binnen 2 dagen)</li>
+            <li data-gratis="uit">Je vraagt het aan, wij maken het klaar (meestal binnen 2 dagen)</li>
+            <li data-gratis="aan" hidden>Je vraagt het zelf aan en krijgt meteen een mail met je link</li>
             <li>Tot 30 gasten</li>
             <li>De link komt op jouw e-mailadres</li>
           </ul>
-          <a class="button" href="#aanvragen" data-ben="particulier">Gratis aanvragen</a>
+          <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Gratis aanvragen</a>
+          <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feest aanvragen</a>
         </div>
         <div class="keuze">
           <h3>Vanaf 31-12-2026</h3>
@@ -64,7 +67,7 @@
               <li>Te koop tot een jaar vooruit</li>
             </ul>
           </div>
-          <a class="button" href="#kopen" data-koop="open" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
+          <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
         </div>
       </div>
       <p style="margin-top:1.5rem">Bij allebei krijg je een affiche met QR-code, een fotoscherm voor op de tv en een fotoboek als PDF. Foto's toevoegen kan tot 24 uur na het einde. Alles wordt 30 dagen na het feest gewist.</p>
@@ -119,11 +122,17 @@
     </section>
 
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
-      <h2 id="koop-kop">Koop je feest</h2>
-      <p>Voor een feest vanaf 31 december 2026. Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <h2 id="koop-kop"><span data-modus="betaald">Koop je feest</span><span data-modus="gratis" hidden>Vraag je gratis feest aan</span></h2>
+      <p data-modus="betaald">Voor een feest vanaf 31 december 2026. Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <p data-modus="gratis" hidden>Voor een feest tot en met 30 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <noscript><p>Kopen werkt niet zonder JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
+          <fieldset class="soortkeuze" data-gratis="aan" hidden>
+            <legend>Wat voor feest?</legend>
+            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feest (tot en met 30 december)</span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Feest vanaf 31 december: € <span data-prijs>4,95</span></span></label>
+          </fieldset>
           <h3>Je feest</h3>
           <label>Naam van het feest<input name="feestnaam" type="text" maxlength="80" placeholder="Bv. Oudjaar bij de familie Peeters" required></label>
           <div class="field-row paar">
@@ -141,18 +150,19 @@
             <label>E-mailadres<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
             <label>E-mailadres (nog eens)<input name="email2" type="email" autocomplete="email" maxlength="200" required></label>
           </div>
-          <p class="form-note">Naar dit adres gaan je link en je factuur.</p>
-          <h3>Voor de factuur</h3>
+          <p class="form-note" data-modus="betaald">Naar dit adres gaan je link en je factuur.</p>
+          <p class="form-note" data-modus="gratis" hidden>Naar dit adres gaat je link. Eén gratis feest per e-mailadres.</p>
+          <h3><span data-modus="betaald">Voor de factuur</span><span data-modus="gratis" hidden>Je naam</span></h3>
           <div class="field-row">
             <label>Voornaam<input name="voornaam" type="text" autocomplete="given-name" maxlength="60" required></label>
-            <label>Familienaam<input name="familienaam" type="text" autocomplete="family-name" maxlength="60" required></label>
+            <label data-modus="betaald">Familienaam<input name="familienaam" type="text" autocomplete="family-name" maxlength="60" required></label>
           </div>
-          <label>Straat en nummer<input name="straat" type="text" autocomplete="street-address" maxlength="150" required></label>
-          <div class="field-row">
+          <label data-modus="betaald">Straat en nummer<input name="straat" type="text" autocomplete="street-address" maxlength="150" required></label>
+          <div class="field-row" data-modus="betaald">
             <label>Postcode<input name="postcode" type="text" autocomplete="postal-code" maxlength="10" required></label>
             <label>Gemeente<input name="gemeente" type="text" autocomplete="address-level2" maxlength="80" required></label>
           </div>
-          <label>Land
+          <label data-modus="betaald">Land
             <select name="land" autocomplete="country">
               <option value="BE">België</option>
               <option value="NL">Nederland</option>
@@ -162,13 +172,14 @@
             </select>
           </label>
           <label class="vink"><input name="akkoord" type="checkbox" required><span>Ik ben 18 of ouder, ga akkoord met de <a href="voorwaarden.html" target="_blank" rel="noopener">voorwaarden</a> en las de <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a>.</span></label>
-          <p class="herroep" id="herroep"><strong>Geen herroepingsrecht.</strong> Je koopt een dienst voor een vaste datum. Je kunt de aankoop daarom niet binnen 14 dagen herroepen en je krijgt geen geld terug als je annuleert of het feest niet doorgaat. Kan het door een fout bij ons niet doorgaan, dan krijg je je geld wel terug.</p>
-          <label class="vink"><input name="geen_herroeping" type="checkbox" aria-describedby="herroep" required><span>Ik begrijp dat ik geen herroepingsrecht heb.</span></label>
+          <p class="herroep" id="herroep" data-modus="betaald"><strong>Geen herroepingsrecht.</strong> Je koopt een dienst voor een vaste datum. Je kunt de aankoop daarom niet binnen 14 dagen herroepen en je krijgt geen geld terug als je annuleert of het feest niet doorgaat. Kan het door een fout bij ons niet doorgaan, dan krijg je je geld wel terug.</p>
+          <label class="vink" data-modus="betaald"><input name="geen_herroeping" type="checkbox" aria-describedby="herroep" required><span>Ik begrijp dat ik geen herroepingsrecht heb.</span></label>
           <label class="hp" aria-hidden="true">Laat dit leeg<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-          <button class="button koop" type="submit"><span>Bestellen en betalen: € <span data-prijs>4,95</span></span><small>Geen herroepingsrecht, geen geld terug</small></button>
+          <button class="button koop" type="submit"><span data-modus="betaald">Bestellen en betalen: € <span data-prijs>4,95</span></span><small data-modus="betaald">Geen herroepingsrecht, geen geld terug</small><span data-modus="gratis" hidden>Gratis feest aanvragen</span></button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <!-- Voor de verkoop opengaat: volledig adres en ondernemingsnummer van de verkoper invullen. -->
-          <p class="form-note">Prijs: € <span data-prijs>4,95</span>, geen btw (bijzondere vrijstellingsregeling kleine ondernemingen). Verkoper: Matthias Schils, handelsnaam Making Memories, Bessemerstraat 186 bus 2, 3620 Lanaken, België, ondernemingsnummer BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
+          <p class="form-note" data-modus="betaald">Prijs: € <span data-prijs>4,95</span>, geen btw (bijzondere vrijstellingsregeling kleine ondernemingen). Verkoper: Matthias Schils, handelsnaam Making Memories, Bessemerstraat 186 bus 2, 3620 Lanaken, België, ondernemingsnummer BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
+          <p class="form-note" data-modus="gratis" hidden>Gratis: je betaalt niets en krijgt geen factuur. Aanbieder: Matthias Schils, handelsnaam Making Memories, Bessemerstraat 186 bus 2, 3620 Lanaken, België, ondernemingsnummer BE 0747.771.713, <a href="mailto:info@makingmemories.be">info@makingmemories.be</a>.</p>
         </form>
       </div>
     </section>
