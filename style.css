@@ -30,7 +30,8 @@ a:hover{color:var(--forest)}
 /* Kop */
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.15rem}
-.brand img{width:2.5rem;height:2.5rem;border-radius:.6rem}
+.brand img{display:block;height:1.7rem;width:auto}
+@media (min-width:36rem){.brand img{height:2rem}}
 .head-link{font-size:1rem}
 
 /* Hero */
