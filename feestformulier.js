@@ -19,8 +19,8 @@
     hoogstens:'(at most {max})',
     wachten:'One moment…',
     gelukt:'Thank you! Your request has arrived. You’ll hear from us soon.',
-    mislukt:'Sending failed. Feel free to email us at info@makingmemories.be.',
-    verbinding:'Sending failed. Please check your connection, or email us at info@makingmemories.be.'
+    mislukt:'Sending failed. Feel free to email us at info@arkamemo.be.',
+    verbinding:'Sending failed. Please check your connection, or email us at info@arkamemo.be.'
   }:{
     naam:'Vul je naam in.',
     email:'Dit e-mailadres lijkt niet te kloppen.',
@@ -30,8 +30,8 @@
     hoogstens:'(hoogstens {max})',
     wachten:'Even geduld…',
     gelukt:'Bedankt! Je aanvraag is goed aangekomen. Je hoort snel van ons.',
-    mislukt:'Versturen lukte niet. Mail ons gerust op info@makingmemories.be.',
-    verbinding:'Versturen lukte niet. Controleer je verbinding, of mail ons op info@makingmemories.be.'
+    mislukt:'Versturen lukte niet. Mail ons gerust op info@arkamemo.be.',
+    verbinding:'Versturen lukte niet. Controleer je verbinding, of mail ons op info@arkamemo.be.'
   };
   // De aanvraag wordt in het Nederlands gelezen, ook als de Engelse pagina is gebruikt.
   var BEN={particulier:'iemand die zelf feest',vereniging:'een vereniging, school of club',zaal:'een feestzaal',fotograaf:'fotograaf of DJ'};
