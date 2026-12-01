@@ -44,9 +44,9 @@
       <h1>Alle foto's van het feest, in één album.</h1>
       <p class="lead">Na een feest staan de mooiste foto's verspreid over tientallen telefoons. Met Arkamemo komen ze samen in één gedeeld album. Gasten doen mee met een link of een QR-code: geen app en geen account nodig.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feest aanvragen (tot 30 december)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feest aanvragen (tot 27&nbsp;december)</a>
         <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
-        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Gratis aanvragen (tot 30 december)</a>
+        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Gratis aanvragen (tot 27&nbsp;december)</a>
         <a class="quiet-link" href="#gasten">Ik ben gast</a>
         <a class="quiet-link" href="#zaken">Voor feestzalen, fotografen en DJ's</a>
       </div>
@@ -56,10 +56,10 @@
       <h2 id="eigen-kop">Zelf een feest? Zo kom je eraan.</h2>
       <div class="keuzes">
         <div class="keuze">
-          <h3>Gratis tot 30-12-2026</h3>
+          <h3>Gratis tot 27-12-2026</h3>
           <p class="prijs">€ 0</p>
           <ul>
-            <li>Voor een feest tot en met 30 december 2026</li>
+            <li>Voor een feest tot en met 27 december 2026</li>
             <li data-gratis="uit">Je vraagt het aan, wij maken het klaar (meestal binnen 2 dagen)</li>
             <li data-gratis="aan" hidden>Je vraagt het zelf aan en krijgt meteen een mail met je link</li>
             <li>Tot 30 gasten</li>
@@ -123,7 +123,7 @@
                 <option value="Ander">Ander</option>
               </select>
             </label>
-            <label>Datum <span class="optional">(mag leeg)</span><input name="datum" type="date" max="2026-12-30"></label>
+            <label>Datum <span class="optional">(mag leeg)</span><input name="datum" type="date" max="2026-12-27"></label>
           </div>
           <div class="field-row">
             <label>Aantal gasten <span class="optional" data-grens>(hoogstens 30)</span><input name="gasten" type="number" inputmode="numeric" min="1" max="30" step="1" value="30"></label>
@@ -141,13 +141,13 @@
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
       <h2 id="koop-kop"><span data-modus="betaald">Koop je feest</span><span data-modus="gratis" hidden>Vraag je gratis feest aan</span></h2>
       <p data-modus="betaald">Voor een feest vanaf 31 december 2026. Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
-      <p data-modus="gratis" hidden>Voor een feest tot en met 30 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <p data-modus="gratis" hidden>Voor een feest tot en met 27 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <noscript><p>Kopen werkt niet zonder JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
           <fieldset class="soortkeuze" data-gratis="aan" hidden>
             <legend>Wat voor feest?</legend>
-            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feest (tot en met 30 december)</span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feest (tot en met 27 december)</span></label>
             <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Feest vanaf 31 december: € <span data-prijs>4,95</span></span></label>
           </fieldset>
           <h3>Je feest</h3>
