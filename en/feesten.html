@@ -44,9 +44,9 @@
       <h1>All the photos of the party, in one album.</h1>
       <p class="lead">After a party, the best photos are scattered across dozens of phones. With Arkamemo they end up together in one shared album. Guests join with a link or a QR code: no app and no account needed.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party (until 30 December)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party (until 27&nbsp;December)</a>
         <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
-        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free (until 30 December)</a>
+        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free (until 27&nbsp;December)</a>
         <a class="quiet-link" href="#guests">I'm a guest</a>
         <a class="quiet-link" href="#venues">For venues, photographers and DJs</a>
       </div>
@@ -56,10 +56,10 @@
       <h2 id="eigen-kop">Throwing a party yourself? Here's how.</h2>
       <div class="keuzes">
         <div class="keuze">
-          <h3>Free until 30-12-2026</h3>
+          <h3>Free until 27-12-2026</h3>
           <p class="prijs">€ 0</p>
           <ul>
-            <li>For a party up to and including 30 December 2026</li>
+            <li>For a party up to and including 27 December 2026</li>
             <li data-gratis="uit">You request it, we set it up (usually within 2 days)</li>
             <li data-gratis="aan" hidden>You request it yourself and get an email with your link right away</li>
             <li>Up to 30 guests</li>
@@ -123,7 +123,7 @@
                 <option value="Ander">Other</option>
               </select>
             </label>
-            <label>Date <span class="optional">(optional)</span><input name="datum" type="date" max="2026-12-30"></label>
+            <label>Date <span class="optional">(optional)</span><input name="datum" type="date" max="2026-12-27"></label>
           </div>
           <div class="field-row">
             <label>Number of guests <span class="optional" data-grens>(at most 30)</span><input name="gasten" type="number" inputmode="numeric" min="1" max="30" step="1" value="30"></label>
@@ -141,13 +141,13 @@
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
       <h2 id="koop-kop"><span data-modus="betaald">Buy your party</span><span data-modus="gratis" hidden>Request your free party</span></h2>
       <p data-modus="betaald">For a party from 31 December 2026. You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
-      <p data-modus="gratis" hidden>For a party up to and including 30 December 2026, up to <span data-gratisgasten>30</span> guests. You pay nothing. You get an email (in Dutch) right away with your personal link as party host and the QR code for your guests.</p>
+      <p data-modus="gratis" hidden>For a party up to and including 27 December 2026, up to <span data-gratisgasten>30</span> guests. You pay nothing. You get an email (in Dutch) right away with your personal link as party host and the QR code for your guests.</p>
       <noscript><p>Buying needs JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
           <fieldset class="soortkeuze" data-gratis="aan" hidden>
             <legend>What kind of party?</legend>
-            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Free party (up to and including 30 December)</span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Free party (up to and including 27 December)</span></label>
             <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Party from 31 December: € <span data-prijs>4.95</span></span></label>
           </fieldset>
           <h3>Your party</h3>

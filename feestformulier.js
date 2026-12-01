@@ -13,7 +13,7 @@
   var t=engels?{
     naam:'Please enter your name.',
     email:'This email address doesn’t look right.',
-    datumGratis:'Choose a date from today up to and including 30 December 2026, or leave it empty.',
+    datumGratis:'Choose a date from today up to and including 27 December 2026, or leave it empty.',
     datum:'Choose a date from today, or leave it empty.',
     gasten:'Enter a number of guests from 1 to {max}, or leave it empty.',
     hoogstens:'(at most {max})',
@@ -24,7 +24,7 @@
   }:{
     naam:'Vul je naam in.',
     email:'Dit e-mailadres lijkt niet te kloppen.',
-    datumGratis:'Kies een datum vanaf vandaag tot en met 30 december 2026, of laat het veld leeg.',
+    datumGratis:'Kies een datum vanaf vandaag tot en met 27 december 2026, of laat het veld leeg.',
     datum:'Kies een datum vanaf vandaag, of laat het veld leeg.',
     gasten:'Vul een aantal gasten van 1 tot {max} in, of laat het veld leeg.',
     hoogstens:'(hoogstens {max})',
@@ -35,14 +35,14 @@
   };
   // De aanvraag wordt in het Nederlands gelezen, ook als de Engelse pagina is gebruikt.
   var BEN={particulier:'iemand die zelf feest',vereniging:'een vereniging, school of club',zaal:'een feestzaal',fotograaf:'fotograaf of DJ'};
-  var GRATIS_TOT='2026-12-30';
+  var GRATIS_TOT='2026-12-27';
   var geladen=Date.now();
   var status=form.querySelector('.form-status');
   var knop=form.querySelector('button');
   var grens=form.querySelector('[data-grens]');
   function meld(tekst,soort){status.textContent=tekst;status.className='form-status '+(soort||'');}
   function twee(n){return (n<10?'0':'')+n;}
-  // Wie zelf feest (of een vereniging) vraagt een gratis feest: tot en met 30-12, hoogstens 30 gasten.
+  // Wie zelf feest (of een vereniging) vraagt een gratis feest: tot en met 27-12, hoogstens 30 gasten.
   // Voor een feestzaal, fotograaf of DJ geldt dat niet; een gastlink laat hoogstens 100 gasten toe.
   function gratis(){return form.ben.value==='particulier'||form.ben.value==='vereniging';}
   function grenzen(){
