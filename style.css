@@ -274,3 +274,41 @@ section[id]{scroll-margin-top:.5rem}
 .bedankt h2{font-size:1.35rem;margin:0 0 .5rem}
 .bedankt p{margin:0 0 .5rem}
 button.button{border:0;cursor:pointer;font-family:inherit}
+
+/* Startpagina: welkomsttekst en tegels (Marcel, 2-12-2026): een kleur, licht in rust, donker bij aanwijzen, aantikken, focus */
+.welkom{margin:.5rem 0 1.1rem;font-size:1.2rem;line-height:1.5;max-width:40rem}
+.tegels{margin:0;padding:0 0 .5rem}
+.tegels .kicker{margin:0 0 .6rem;font-size:.95rem}
+.tegels ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.7rem}
+.tegel{--soort-kleur:#2e7d32;--r-tint:color-mix(in srgb,var(--soort-kleur) 12%,#fff);display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;align-items:center;padding:.85rem 1rem;min-height:4.2rem;border-radius:.9rem;border:1px solid color-mix(in srgb,var(--soort-kleur) 28%,#fff);background:var(--r-tint);color:var(--ink);text-decoration:none;transition:background-color .15s,color .15s}
+.tegel .naam{font-weight:700;font-size:1.15rem;line-height:1.25}
+.tegel .sub{grid-column:1;font-size:.95rem;line-height:1.35;color:var(--muted)}
+.tegel .label{grid-column:2;grid-row:1;justify-self:end;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.02em;padding:.15rem .55rem;border-radius:99px;background:#fff;color:var(--forest-deep);border:1px solid color-mix(in srgb,var(--soort-kleur) 35%,#fff);white-space:nowrap}
+.tegel .pijl{grid-column:2;grid-row:2;justify-self:end;font-size:1.2rem;color:var(--soort-kleur)}
+.tegel:hover,.tegel:focus-visible,.tegel:active{background:var(--soort-kleur);color:#fff;border-color:var(--soort-kleur)}
+.tegel:hover .sub,.tegel:focus-visible .sub,.tegel:active .sub,.tegel:hover .pijl,.tegel:focus-visible .pijl,.tegel:active .pijl{color:#fff}
+.tegel:hover .label,.tegel:focus-visible .label,.tegel:active .label{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero.compact{padding-top:1.5rem;scroll-margin-top:.5rem}
+/* Inklappen van twee lange secties (de tekst blijft in de HTML) */
+.inklap summary h2{display:inline;font-size:inherit;margin:0;letter-spacing:inherit}
+.inklap summary{display:block;list-style:none;position:relative}
+.inklap summary::-webkit-details-marker{display:none}
+.inklap summary h2{display:block;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 1.5rem;font-weight:700;letter-spacing:-.01em;max-width:24ch}
+@media (max-width:51.99rem){
+  .hero.compact figure,.then-now-visual{display:none}
+  .inklap summary{cursor:pointer;padding-right:2.5rem}
+  .inklap summary h2{margin-bottom:0;font-size:1.5rem}
+  .inklap[open] summary h2{margin-bottom:1.25rem}
+  .inklap summary::after{content:"+";position:absolute;right:.25rem;top:50%;transform:translateY(-50%);font-size:1.8rem;font-weight:400;color:var(--forest)}
+  .inklap[open] summary::after{content:"\2013"}
+  section:has(> .inklap){padding:2rem 0}
+}
+@media (min-width:52rem){
+  .tegels ul{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .tegel{grid-template-columns:1fr;padding:1.2rem 1.3rem;align-content:start}
+  .tegel .label{grid-column:1;grid-row:1;justify-self:start;margin-bottom:.3rem}
+  .tegel .naam{grid-row:2}
+  .tegel .sub{grid-row:3}
+  .tegel .pijl{display:none}
+  .inklap summary{cursor:default}
+}
