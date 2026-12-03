@@ -1,0 +1,30 @@
+/* Arkamemo Album: alleen voor deze pagina (album/ en album/en/) */
+.afl-schermen{display:grid;grid-template-columns:1fr;gap:1.5rem;justify-items:center;margin-top:1rem}
+@media (min-width:52rem){.afl-schermen{grid-template-columns:repeat(3,1fr);align-items:start}}
+.afl-scherm{margin:0;width:100%;max-width:19rem}
+.afl-scherm figcaption{font-size:.95rem;color:var(--muted);font-style:italic;margin-top:.7rem;text-align:center}
+.afl-scherm .app-card{max-width:none;transform:none;margin:0}
+.afl-kop{font-size:1.15rem;font-weight:700;margin:.35rem 0 .1rem;line-height:1.25}
+.afl-sub{font-size:.85rem;color:var(--muted);margin:0 0 .7rem}
+.afl-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-bottom:.7rem}
+.afl-foto{position:relative;aspect-ratio:1;border-radius:.45rem;overflow:hidden;background:linear-gradient(160deg,#9cc4d8 0 45%,#6f9e6a 45% 100%)}
+.afl-foto.z2{background:linear-gradient(170deg,#f3c38b 0 38%,#5f8f8b 38% 70%,#41664f 70%)}
+.afl-foto.z3{background:linear-gradient(150deg,#b9d3e6 0 55%,#c08a5a 55% 100%)}
+.afl-foto.z4{background:linear-gradient(180deg,#7fb3d5 0 50%,#2f6f8f 50% 100%)}
+.afl-foto.z5{background:linear-gradient(140deg,#f6d7a7 0 40%,#d98b5f 40% 65%,#8a5a44 65%)}
+.afl-foto.z6{background:linear-gradient(165deg,#cfe3c9 0 50%,#5f8f5a 50% 100%)}
+.afl-foto i{position:absolute;left:.2rem;bottom:.2rem;font-style:normal;font-size:.62rem;font-weight:600;line-height:1;background:rgba(255,255,255,.9);color:var(--ink);padding:.15rem .3rem;border-radius:.3rem}
+.afl-groot{display:block;aspect-ratio:4/3;border-radius:.6rem;margin-bottom:.6rem}
+.afl-door{font-size:.8rem;color:var(--muted);margin:0 0 .5rem}
+.afl-verhaal{font-family:"Lora",Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.5;border-left:3px solid var(--forest);padding-left:.7rem;margin:0}
+.afl-rij{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-top:1px solid #e3eae1;font-size:.92rem}
+.afl-rij:first-of-type{border-top:0}
+.afl-rol{font-size:.75rem;font-weight:600;color:var(--forest-deep);background:#e3f0e1;border-radius:1rem;padding:.15rem .55rem;white-space:nowrap}
+.afl-knop{display:block;text-align:center;font-size:.85rem;font-weight:600;color:#fff;background:var(--forest);border-radius:.5rem;padding:.5rem;margin-top:.7rem}
+.afl-voorbeeld{display:grid;grid-template-columns:1fr;gap:1rem;margin:0 0 1.5rem;padding:0;list-style:none;max-width:40rem}
+@media (min-width:36rem){.afl-voorbeeld{grid-template-columns:repeat(3,1fr)}}
+.afl-voorbeeld li{background:var(--sheet);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.1rem}
+.afl-voorbeeld strong{display:block;font-size:1.6rem;line-height:1.1;font-variant-numeric:lining-nums}
+.afl-voorbeeld span{color:var(--muted);font-size:1rem}
+.afl-binnenkort{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--forest);border-radius:.9rem;padding:1.4rem 1.5rem}
+.afl-binnenkort p:last-child{margin-bottom:0}
