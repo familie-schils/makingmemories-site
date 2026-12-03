@@ -1,4 +1,4 @@
-/* Album for Life: alleen voor deze pagina (album-for-life/ en album-for-life/en/) */
+/* Arkamemo Album: alleen voor deze pagina (album/ en album/en/) */
 .afl-schermen{display:grid;grid-template-columns:1fr;gap:1.5rem;justify-items:center;margin-top:1rem}
 @media (min-width:52rem){.afl-schermen{grid-template-columns:repeat(3,1fr);align-items:start}}
 .afl-scherm{margin:0;width:100%;max-width:19rem}
