@@ -46,7 +46,6 @@
       <div class="actions">
         <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party (until 27&nbsp;December)</a>
         <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Buy your party (€ <span data-prijs>4.95</span>)</a>
-        <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free (until 27&nbsp;December)</a>
         <a class="quiet-link" href="#guests">I'm a guest</a>
         <a class="quiet-link" href="#venues">For venues, photographers and DJs</a>
       </div>
@@ -60,26 +59,27 @@
           <p class="prijs">€ 0</p>
           <ul>
             <li>For a party up to and including 27 December 2026</li>
-            <li data-gratis="uit">You request it, we set it up (usually within 2 days)</li>
-            <li data-gratis="aan" hidden>You request it yourself and get an email with your link right away</li>
+            <li>You request it yourself and get an email with your link right away</li>
             <li>Up to 30 guests</li>
             <li>The link is sent to your email address</li>
           </ul>
-          <a class="button" href="#aanvragen" data-ben="particulier" data-gratis="uit">Request for free</a>
           <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party</a>
+          <p class="keuze-tekst noodlijn">Not working? Email <a href="mailto:info@arkamemo.be?subject=Free%20party">info@arkamemo.be</a>.</p>
         </div>
         <div class="keuze">
-          <h3>From 28-12-2026</h3>
+          <h3>Buy a party</h3>
           <div data-koop="dicht">
             <p class="prijs">Coming soon</p>
             <p class="keuze-tekst">Soon you can buy your party here yourself. That isn't possible yet.</p>
           </div>
           <div data-koop="open" hidden>
-            <p class="prijs">€ <span data-prijs>4.95</span></p>
+            <p class="prijs">From € <span data-prijs>4.95</span></p>
             <ul>
-              <li>For a party from 28 December 2026</li>
+              <li data-pakketten hidden>You can buy right now, for any date</li>
+              <li data-pakketten hidden>Up to <span data-pakket-gasten="klein">30</span> guests: € <span data-pakket-prijs="klein">4.95</span></li>
+              <li data-pakketten hidden>Up to <span data-pakket-gasten="midden">150</span> guests: € <span data-pakket-prijs="midden">14.95</span></li>
+              <li data-pakketten hidden>Up to <span data-pakket-gasten="groot">500</span> guests: € <span data-pakket-prijs="groot">29.95</span></li>
               <li>You buy it yourself and get an email with your link</li>
-              <li>Up to <span data-gasten>50</span> guests</li>
               <li>Photos can be added from <span data-dagen>3</span> days before the party</li>
               <li>On sale up to a year ahead</li>
             </ul>
@@ -90,57 +90,10 @@
       <p style="margin-top:1.5rem">With both you get a poster with a QR code, a photo screen for the TV and a photo book as a PDF. Photos can be added until 24 hours after the party ends. Everything is deleted 30 days after the party.</p>
     </section>
 
-    <section id="aanvragen" aria-labelledby="aanvraag-kop">
-      <h2 id="aanvraag-kop">Request your invitation for parties</h2>
-      <p>Do you run a venue, are you a photographer or DJ, or are you throwing a party yourself? Let us know. We are deliberately starting small and reply within a few days.</p>
-      <noscript><p>The form needs JavaScript. Email us at <a href="mailto:info@arkamemo.be?subject=Party%20request">info@arkamemo.be</a>.</p></noscript>
-      <div class="request">
-        <form id="feestForm" method="post" novalidate>
-          <label>I am
-            <select name="ben" required>
-              <option value="particulier">Someone throwing a party</option>
-              <option value="vereniging">A club, school or association</option>
-              <option value="zaal">A party venue</option>
-              <option value="fotograaf">A photographer or DJ</option>
-            </select>
-          </label>
-          <div class="field-row">
-            <label>Name<input name="naam" type="text" autocomplete="name" maxlength="80" required></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-          </div>
-          <label>Name of your business or club <span class="optional">(optional)</span><input name="zaak" type="text" autocomplete="organization" maxlength="120"></label>
-          <div class="field-row">
-            <label>Kind of party <span class="optional">(optional)</span>
-              <select name="feestsoort">
-                <option value="">Choose…</option>
-                <option value="Sinterklaas">Sinterklaas</option>
-                <option value="Kerst">Christmas</option>
-                <option value="Verjaardag">Birthday</option>
-                <option value="Huwelijk">Wedding</option>
-                <option value="Communie">First communion</option>
-                <option value="Babyborrel">Baby shower</option>
-                <option value="Bedrijfsfeest">Company party</option>
-                <option value="Ander">Other</option>
-              </select>
-            </label>
-            <label>Date <span class="optional">(optional)</span><input name="datum" type="date" max="2026-12-27"></label>
-          </div>
-          <div class="field-row">
-            <label>Number of guests <span class="optional" data-grens>(at most 30)</span><input name="gasten" type="number" inputmode="numeric" min="1" max="30" step="1" value="30"></label>
-            <label>How did you hear about us? <span class="optional">(optional)</span><input name="via" type="text" maxlength="120"></label>
-          </div>
-          <label>Message <span class="optional">(optional)</span><textarea name="bericht" rows="3" maxlength="600"></textarea></label>
-          <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-          <button class="button" type="submit">Request an invitation</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">We use your details only to reply to you and delete your request after 180 days at the most (<a href="privacy.html">privacy statement</a>). Prefer to email? You can reach us at <a href="mailto:info@arkamemo.be?subject=Party%20request">info@arkamemo.be</a>.</p>
-        </form>
-      </div>
-    </section>
 
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
       <h2 id="koop-kop"><span data-modus="betaald">Buy your party</span><span data-modus="gratis" hidden>Request your free party</span></h2>
-      <p data-modus="betaald">For a party from 28 December 2026. You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
+      <p data-modus="betaald">For a party up to a year ahead<span data-pakketten hidden>, also right now</span>. <span data-pakketten hidden>Choose how many guests you expect. </span>You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
       <p data-modus="gratis" hidden>For a party up to and including 27 December 2026, up to <span data-gratisgasten>30</span> guests. You pay nothing. You get an email (in Dutch) right away with your personal link as party host and the QR code for your guests.</p>
       <noscript><p>Buying needs JavaScript.</p></noscript>
       <div class="request">
@@ -148,8 +101,14 @@
           <fieldset class="soortkeuze" data-gratis="aan" hidden>
             <legend>What kind of party?</legend>
             <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Free party (up to and including 27 December)</span></label>
-            <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Party from 28 December: € <span data-prijs>4.95</span></span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Buy a party: from € <span data-prijs>4.95</span></span></label>
           </fieldset>
+            <fieldset class="pakketkeuze" data-modus="betaald" data-pakketten hidden>
+              <legend>How many guests?</legend>
+              <label class="vink"><input type="radio" name="pakket" value="klein" checked><span>Small: up to <span data-pakket-gasten="klein">30</span> guests, € <span data-pakket-prijs="klein">4.95</span></span></label>
+              <label class="vink"><input type="radio" name="pakket" value="midden"><span>Medium: up to <span data-pakket-gasten="midden">150</span> guests, € <span data-pakket-prijs="midden">14.95</span></span></label>
+              <label class="vink"><input type="radio" name="pakket" value="groot"><span>Large: up to <span data-pakket-gasten="groot">500</span> guests, € <span data-pakket-prijs="groot">29.95</span></span></label>
+            </fieldset>
           <h3>Your party</h3>
           <label>Name of the party<input name="feestnaam" type="text" maxlength="80" placeholder="E.g. New Year's Eve at the Peeters family" required></label>
           <div class="field-row paar">
@@ -192,10 +151,10 @@
           <p class="herroep" id="herroep" data-modus="betaald">Your party is ready right after payment: you can use your QR code and poster straight away. If something goes wrong on our side, you get your money back.</p>
           <label class="vink" data-modus="betaald"><input name="geen_herroeping" type="checkbox" aria-describedby="herroep" required><span>Yes, set up my party right away. I know that I can no longer withdraw from the purchase after that.</span></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-          <button class="button koop" type="submit"><span data-modus="betaald">Order and pay: € <span data-prijs>4.95</span></span><small data-modus="betaald">Ready right after payment</small><span data-modus="gratis" hidden>Request your free party</span></button>
+          <button class="button koop" type="submit"><span data-modus="betaald">Order and pay: € <span data-koopprijs>4.95</span></span><small data-modus="betaald">Ready right after payment</small><span data-modus="gratis" hidden>Request your free party</span></button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <!-- Before sales open: add the seller's full address and enterprise number. -->
-          <p class="form-note" data-modus="betaald">Price: € <span data-prijs>4.95</span>, no VAT (special exemption scheme for small businesses). Seller: Matthias Schils, trading as Arkamemo, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@arkamemo.be">info@arkamemo.be</a>.</p>
+          <p class="form-note" data-modus="betaald">Price: € <span data-koopprijs>4.95</span>, no VAT (special exemption scheme for small businesses). Seller: Matthias Schils, trading as Arkamemo, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@arkamemo.be">info@arkamemo.be</a>.</p>
           <p class="form-note" data-modus="gratis" hidden>Free: you pay nothing and get no invoice. Provider: Matthias Schils, trading as Arkamemo, Bessemerstraat 186 box 2, 3620 Lanaken, Belgium, company number BE 0747.771.713, <a href="mailto:info@arkamemo.be">info@arkamemo.be</a>.</p>
         </form>
       </div>
@@ -265,9 +224,9 @@
       <p style="margin-top:1rem;color:var(--muted)">Guests never pay.</p>
 
       <div class="actions" style="margin-top:1.5rem">
-        <a class="button" href="#aanvragen" data-ben="zaal">Request</a>
+        <a class="button" href="mailto:info@arkamemo.be?subject=Arkamemo%20for%20business">Email us</a>
       </div>
-      <p style="color:var(--muted);max-width:var(--measure)">Arkamemo deliberately grows in a small circle, so you first request an invitation. Choose in the form that you have a business, so we know what it's about.</p>
+      <p style="color:var(--muted);max-width:var(--measure)">Do you run a venue, or are you a photographer or DJ? Email us at <a href="mailto:info@arkamemo.be?subject=Arkamemo%20for%20business">info@arkamemo.be</a> and we'll look at what fits.</p>
     </section>
   </main>
 
@@ -282,7 +241,6 @@
     <p>© 2026 Arkamemo</p>
   </footer>
 </div>
-<script src="../feestformulier.js"></script>
 <script src="../feestkoop.js"></script>
 </body>
 </html>
