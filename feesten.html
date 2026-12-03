@@ -64,6 +64,7 @@
             <li>De link komt op jouw e-mailadres</li>
           </ul>
           <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feest aanvragen</a>
+          <p class="keuze-tekst noodlijn">Lukt het niet? Mail <a href="mailto:info@arkamemo.be?subject=Gratis%20feest">info@arkamemo.be</a>.</p>
         </div>
         <div class="keuze">
           <h3>Feest kopen</h3>
@@ -74,7 +75,7 @@
           <div data-koop="open" hidden>
             <p class="prijs">Vanaf € <span data-prijs>4,95</span></p>
             <ul>
-              <li>Kopen kan nu al, voor elke datum</li>
+              <li data-pakketten hidden>Kopen kan nu al, voor elke datum</li>
               <li data-pakketten hidden>Tot <span data-pakket-gasten="klein">30</span> gasten: € <span data-pakket-prijs="klein">4,95</span></li>
               <li data-pakketten hidden>Tot <span data-pakket-gasten="midden">150</span> gasten: € <span data-pakket-prijs="midden">14,95</span></li>
               <li data-pakketten hidden>Tot <span data-pakket-gasten="groot">500</span> gasten: € <span data-pakket-prijs="groot">29,95</span></li>
@@ -92,7 +93,7 @@
 
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
       <h2 id="koop-kop"><span data-modus="betaald">Koop je feest</span><span data-modus="gratis" hidden>Vraag je gratis feest aan</span></h2>
-      <p data-modus="betaald">Voor elk feest, ook nu al, tot een jaar vooruit. Kies hoeveel gasten je verwacht. Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <p data-modus="betaald">Voor een feest tot een jaar vooruit<span data-pakketten hidden>, ook nu al</span>. <span data-pakketten hidden>Kies hoeveel gasten je verwacht. </span>Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <p data-modus="gratis" hidden>Voor een feest tot en met 27 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <noscript><p>Kopen werkt niet zonder JavaScript.</p></noscript>
       <div class="request">

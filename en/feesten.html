@@ -64,6 +64,7 @@
             <li>The link is sent to your email address</li>
           </ul>
           <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Request your free party</a>
+          <p class="keuze-tekst noodlijn">Not working? Email <a href="mailto:info@arkamemo.be?subject=Free%20party">info@arkamemo.be</a>.</p>
         </div>
         <div class="keuze">
           <h3>Buy a party</h3>
@@ -74,7 +75,7 @@
           <div data-koop="open" hidden>
             <p class="prijs">From € <span data-prijs>4.95</span></p>
             <ul>
-              <li>You can buy right now, for any date</li>
+              <li data-pakketten hidden>You can buy right now, for any date</li>
               <li data-pakketten hidden>Up to <span data-pakket-gasten="klein">30</span> guests: € <span data-pakket-prijs="klein">4.95</span></li>
               <li data-pakketten hidden>Up to <span data-pakket-gasten="midden">150</span> guests: € <span data-pakket-prijs="midden">14.95</span></li>
               <li data-pakketten hidden>Up to <span data-pakket-gasten="groot">500</span> guests: € <span data-pakket-prijs="groot">29.95</span></li>
@@ -92,7 +93,7 @@
 
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
       <h2 id="koop-kop"><span data-modus="betaald">Buy your party</span><span data-modus="gratis" hidden>Request your free party</span></h2>
-      <p data-modus="betaald">For any party, also right now, up to a year ahead. Choose how many guests you expect. You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
+      <p data-modus="betaald">For a party up to a year ahead<span data-pakketten hidden>, also right now</span>. <span data-pakketten hidden>Choose how many guests you expect. </span>You pay through Mollie. After that you get an email (in Dutch) with your personal link as party host and the QR code for your guests.</p>
       <p data-modus="gratis" hidden>For a party up to and including 27 December 2026, up to <span data-gratisgasten>30</span> guests. You pay nothing. You get an email (in Dutch) right away with your personal link as party host and the QR code for your guests.</p>
       <noscript><p>Buying needs JavaScript.</p></noscript>
       <div class="request">
