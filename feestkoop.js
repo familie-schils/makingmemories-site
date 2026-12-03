@@ -2,6 +2,9 @@
 // De functie feest-koop controleert alles en bepaalt het bedrag; de site toont haar melding.
 // Gratis feest: staat het aanbod open met een gratis_tot, dan kiest de bezoeker gratis (datum tot en met die dag,
 // geen adres en niet betalen) of betaald. Zonder gratis_tot is de pagina zoals voorheen.
+// Pakketten (SQL 123): geeft het aanbod "pakketten", dan kiest de koper Klein, Middelgroot of Groot en stuurt de site
+// "pakket" mee. Kopen kan dan voor elke datum vanaf "vanaf", ook in de gratis periode. Zonder "pakketten" (oudere
+// database) stuurt de site geen pakket en is het zoals voorheen.
 (function(){
   var form=document.getElementById('koopForm');
   if(!form)return;
@@ -94,7 +97,17 @@
   }
 
   // Gratis of betaald. gratisTot is leeg zolang het gratis pad niet openstaat.
-  var modus='betaald', gratisTot='', vanaf='', tot='';
+  var modus='betaald', gratisTot='', vanaf='', tot='', pakketten=null;
+  function bedrag(p){p=String(p);return engels?p:p.replace('.',',');}
+  function gekozen(){var r=form.querySelector('input[name=pakket]:checked');return r?r.value:'klein';}
+  // Prijs op de knop en in de voetnoot volgt het gekozen pakket.
+  function toonPrijs(){
+    if(!pakketten)return;
+    var k=gekozen(), p=null;
+    for(var i=0;i<pakketten.length;i++)if(pakketten[i].pakket===k)p=pakketten[i];
+    if(p)Array.prototype.forEach.call(document.querySelectorAll('[data-koopprijs]'),function(e){e.textContent=bedrag(p.prijs);});
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=pakket]'),function(r){r.addEventListener('change',toonPrijs);});
   function vandaag(){var nu=new Date();return nu.getFullYear()+'-'+('0'+(nu.getMonth()+1)).slice(-2)+'-'+('0'+nu.getDate()).slice(-2);}
   function grenzen(){
     var v=vandaag(), min=modus==='gratis'||!vanaf||vanaf<v?v:vanaf, max=modus==='gratis'?gratisTot:tot;
@@ -104,22 +117,25 @@
   function zetModus(m){
     modus=m;
     form.querySelector('input[name=soort_feest][value='+m+']').checked=true;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-modus]'),function(e){e.hidden=e.getAttribute('data-modus')!==m;});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modus]'),function(e){e.hidden=e.getAttribute('data-modus')!==m||(e.hasAttribute('data-pakketten')&&!pakketten);});
     grenzen();
   }
-  // Zelf gekozen: een datum die niet bij de keuze past, wordt gewist.
+  // Zelf gekozen: een datum die niet bij de keuze past, wordt gewist. Met pakketten past elke datum bij betaald.
   function kies(m){
     if(!gratisTot)return;
     var d=form.begin_datum.value;
-    if(d&&(m==='gratis')!==(d<=gratisTot)){form.begin_datum.value='';form.eind_datum.value='';form.eind_uur.value='';zelfGekozen=false;duurRegel.textContent='';}
+    if(d&&(m==='gratis'?d>gratisTot:(!pakketten&&d<=gratisTot))){form.begin_datum.value='';form.eind_datum.value='';form.eind_uur.value='';zelfGekozen=false;duurRegel.textContent='';}
     zetModus(m);
   }
   Array.prototype.forEach.call(form.querySelectorAll('input[name=soort_feest]'),function(r){r.addEventListener('change',function(){kies(r.value);});});
   Array.prototype.forEach.call(document.querySelectorAll('[data-kies]'),function(a){a.addEventListener('click',function(){kies(a.getAttribute('data-kies'));});});
-  // Een getypte datum bepaalt de keuze: tot en met gratisTot is gratis, later betaal je.
+  // Een getypte datum bepaalt de keuze: na gratisTot betaal je. Met pakketten mag betaald ook tot en met gratisTot.
   form.begin_datum.addEventListener('change',function(){
     var d=form.begin_datum.value;
-    if(gratisTot&&d>='2000')zetModus(d<=gratisTot?'gratis':'betaald');
+    if(gratisTot&&d>='2000'){
+      if(d>gratisTot)zetModus('betaald');
+      else if(!pakketten||modus==='gratis')zetModus('gratis');
+    }
   });
 
   // Voorstel voor het einde: begin + 6 uur. Wie het einde zelf kiest, houdt zijn keuze.
@@ -176,6 +192,7 @@
     ['feestnaam','begin_datum','begin_uur','eind_datum','eind_uur','email','email2','voornaam']
       .concat(gratis?[]:['familienaam','straat','postcode','gemeente','land'])
       .forEach(function(n){gegevens[n]=form[n].value.trim();});
+    if(!gratis&&pakketten)gegevens.pakket=gekozen();
     knop.disabled=true;meld(gratis?t.klaarzetten:t.wachten);
     fetch(adres,{method:'POST',headers:{'Content-Type':'application/json','apikey':sleutel},body:JSON.stringify(gegevens)})
     .then(function(r){return r.json().catch(function(){return {};});})
@@ -202,14 +219,23 @@
     if(!a||a.open!==true)return;
     var prijs=String(a.prijs||'4.95');
     prijs=engels?prijs:prijs.replace('.',',');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-prijs]'),function(e){e.textContent=prijs;});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prijs],[data-koopprijs]'),function(e){e.textContent=prijs;});
     Array.prototype.forEach.call(document.querySelectorAll('[data-gasten]'),function(e){e.textContent=a.gasten;});
     if(a.open_dagen!=null)Array.prototype.forEach.call(document.querySelectorAll('[data-dagen]'),function(e){e.textContent=a.open_dagen;});
     vanaf=a.vanaf||'';tot=a.tot||'';
+    if(Array.isArray(a.pakketten)&&a.pakketten.length){
+      pakketten=a.pakketten;
+      pakketten.forEach(function(p){
+        Array.prototype.forEach.call(document.querySelectorAll('[data-pakket-prijs="'+p.pakket+'"]'),function(e){e.textContent=bedrag(p.prijs);});
+        Array.prototype.forEach.call(document.querySelectorAll('[data-pakket-gasten="'+p.pakket+'"]'),function(e){e.textContent=p.gasten;});
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pakketten]'),function(e){e.hidden=false;});
+      toonPrijs();
+    }
     gratisTot=a.gratis_tot&&a.gratis_tot>=vandaag()?a.gratis_tot:'';
     toon('dicht',false);toon('open',true);
     if(gratisTot){
-      Array.prototype.forEach.call(document.querySelectorAll('[data-gratisgasten]'),function(e){e.textContent=a.gratis_gasten;});
+      // Gratis: de site noemt 30 gasten (besluit Marcel 1-12); de database laat bewust 50 toe, dus a.gratis_gasten niet tonen.
       Array.prototype.forEach.call(document.querySelectorAll('[data-gratis]'),function(e){e.hidden=e.getAttribute('data-gratis')!=='aan';});
       document.querySelector('.intro [data-kies=betaald]').classList.add('licht');
       // Wie al een datum invulde, houdt die.
