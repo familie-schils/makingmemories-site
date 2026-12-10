@@ -275,3 +275,20 @@ section[id]{scroll-margin-top:.5rem}
 .bedankt h2{font-size:1.35rem;margin:0 0 .5rem}
 .bedankt p{margin:0 0 .5rem}
 button.button{border:0;cursor:pointer;font-family:inherit}
+/* Feestenpagina: vergelijking en veelgestelde vragen */
+.tabel-wrap{overflow-x:auto;margin-top:1.5rem;border:1px solid var(--line);border-radius:.9rem;background:var(--sheet)}
+.vergelijk{border-collapse:collapse;width:100%;min-width:30rem;font-size:1rem;font-variant-numeric:lining-nums}
+.vergelijk th,.vergelijk td{text-align:left;vertical-align:top;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.vergelijk thead th{font-size:.9rem;color:var(--muted);font-weight:700}
+.vergelijk tbody tr:last-child th,.vergelijk tbody tr:last-child td{border-bottom:0}
+.vergelijk tbody th{font-weight:600}
+.vergelijk tr.eigen{background:#e3efe1}
+.vergelijk tr.eigen th,.vergelijk tr.eigen td{font-weight:700}
+.faq{max-width:42rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:1.1rem;padding:.9rem 2rem .9rem 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.25rem;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--forest)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 1.2rem}
