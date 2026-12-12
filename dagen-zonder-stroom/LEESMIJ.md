@@ -22,8 +22,9 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `style.css` | de opmaak, alleen van deze pagina |
 | `beelden/` | voorbeeldbeelden van video's (jpg, 640 x 360, hoogstens 40 kB) |
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
-| `draaiboek/index.html` | vaste pagina van het contactdraaiboek |
+| `draaiboek/index.html` | het contactdraaiboek om online in te vullen (zonder JavaScript), met de downloads |
 | `draaiboek/contactdraaiboek.pdf` | het contactdraaiboek om te printen (A4) |
+| `draaiboek/contactdraaiboek.png` | het contactdraaiboek als afbeelding om te delen |
 
 ## Vaste link: contactdraaiboek
 
@@ -31,7 +32,9 @@ In aflevering 1 belooft Marcel dat het contactdraaiboek hier te downloaden is. D
 
 https://arkamemo.be/dagen-zonder-stroom/draaiboek/
 
-Verplaats of hernoem de map `draaiboek/` en het bestand `contactdraaiboek.pdf` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
+Het draaiboek bestaat in drie versies die er hetzelfde uitzien: online invullen (`draaiboek/index.html`), pdf en afbeelding. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek". Verander je het draaiboek, pas dan alle drie de versies aan.
+
+Verplaats of hernoem de map `draaiboek/` en de bestanden `contactdraaiboek.pdf` en `contactdraaiboek.png` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
 
 ## Kleuren
 

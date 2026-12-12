@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" class="dbk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contactdraaiboek – Dagen zonder stroom</title>
-<meta name="description" content="Een A4 om met je huisgenoten en familie af te spreken wie wat doet als de stroom en de telefoon uitvallen.">
+<title>Ons contactdraaiboek – Dagen zonder stroom</title>
+<meta name="description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Vul het draaiboek hier in, of download het als pdf of afbeelding.">
 <!-- Zolang de hoofdpagina op noindex staat, staat deze ook op noindex. Zie ../LEESMIJ.md. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1B2D">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagen zonder stroom">
 <meta property="og:locale" content="nl_BE">
-<meta property="og:title" content="Contactdraaiboek – Dagen zonder stroom">
-<meta property="og:description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Eén A4 om te printen.">
+<meta property="og:title" content="Ons contactdraaiboek – Dagen zonder stroom">
+<meta property="og:description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Eén A4 om in te vullen.">
 <meta property="og:url" content="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
 <meta property="og:image" content="https://arkamemo.be/dagen-zonder-stroom/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
@@ -22,49 +22,106 @@
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
 <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="draaiboekpagina">
 
 <!-- Vaste link uit de beschrijving van aflevering 1:
      https://arkamemo.be/dagen-zonder-stroom/draaiboek/
-     Verplaats of hernoem deze map en contactdraaiboek.pdf niet. -->
+     Verplaats of hernoem deze map, contactdraaiboek.pdf en contactdraaiboek.png niet.
+     Het formulier hieronder werkt zonder JavaScript: wat je typt blijft in de browser
+     en wordt nergens opgeslagen of verstuurd. Er is bewust geen <form>. -->
 
-<header class="straat klein">
-  <div class="wrap">
-    <p class="terug"><a href="../">Dagen zonder stroom</a></p>
-    <h1>Ons contactdraaiboek</h1>
-    <p>Wie doet wat als de stroom, en de telefoon, uitvalt?</p>
+<div class="wrap scherm">
+  <p class="terug"><a href="../">Dagen zonder stroom</a></p>
+  <p>Vul het draaiboek hieronder in en druk het af, of maak er een schermafbeelding van. Wat je typt, wordt nergens opgeslagen of verstuurd: sluit je de pagina, dan is het weg. Liever op papier?</p>
+  <ul class="downloads">
+    <li><a href="contactdraaiboek.pdf" download>Pdf om te printen (A4, 100 kB)</a></li>
+    <li><a href="contactdraaiboek.png" download>Afbeelding om te delen (110 kB)</a></li>
+  </ul>
+</div>
+
+<main class="blad">
+  <header class="blad-kop">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#FFB020" stroke-width="5"/><path d="M20 46 L50 20 L80 46 M28 40 V74 H72 V40" fill="none" stroke="#0F1B2D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 41 L43 59 H51 L47 72 L59 52 H51 Z" fill="#FFB020"/></svg>
+    <div>
+      <h1>Ons contactdraaiboek</h1>
+      <p class="sub">Wie doet wat als de stroom (en de telefoon) uitvalt</p>
+    </div>
+    <p class="kanaal"><b>Dagen Zonder Stroom</b><br>youtube.com/@dagenzonderstroom</p>
+  </header>
+
+  <div class="blad-intro">
+    <p>Bij een grote stroomuitval kan ook het gsm-netwerk wegvallen. Maak deze afspraken dus <b>nu</b>, samen met je huisgenoten, familie of buren. Vul in, druk af en bewaar het op papier.</p>
+    <label class="veld" style="min-width:13rem"><span>Ingevuld op</span><input></label>
   </div>
-</header>
 
-<main class="wrap">
-
-  <section class="draaiboek">
-    <p>Bij een grote stroomuitval kan ook het gsm-netwerk wegvallen. Maak deze afspraken dus nu, samen met je huisgenoten, familie of buren. Vul het blad in met pen en bewaar het op papier.</p>
-    <p class="knop"><a href="contactdraaiboek.pdf" download>Download het contactdraaiboek (pdf, A4, 114 kB)</a></p>
+  <section>
+    <h2><span class="nr">1</span>Met wie houden we contact?</h2>
+    <p class="uitleg">Eén contactpersoon dichtbij en één verder weg. Lukt het niet om elkaar te bereiken, dan bel je allebei naar de persoon verder weg.</p>
+    <div class="twee">
+      <div class="kaart"><h3>Contactpersoon dichtbij</h3><p class="s">bv. buren of familie in de buurt</p>
+        <label class="veld"><span>Naam</span><input></label><label class="veld"><span>Telefoon</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+      <div class="kaart"><h3>Contactpersoon verder weg</h3><p class="s">bv. familie in een andere stad of regio</p>
+        <label class="veld"><span>Naam</span><input></label><label class="veld"><span>Telefoon</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+    </div>
   </section>
 
   <section>
-    <h2>Wat je afspreekt</h2>
-    <ol>
-      <li><strong>Met wie houden we contact?</strong> Eén contactpersoon dichtbij en één verder weg. Lukt het niet om elkaar te bereiken, dan bel je allebei naar de persoon verder weg.</li>
-      <li><strong>Waar komen we samen?</strong> Een vaste plek in de buurt, en een plek voor als je niet in de buurt kunt komen.</li>
-      <li><strong>Wie haalt wie op?</strong> Kinderen van school of opvang, ouders of grootouders. Spreek ook af wie het overneemt als de eerste niet kan.</li>
-      <li><strong>Wie heeft extra hulp nodig?</strong> Bijvoorbeeld door een beperking, ouderdom, jonge kinderen, medicijnen of een medisch apparaat dat op stroom werkt.</li>
-    </ol>
-    <p>Onderaan schrijf je het nummer van je huisarts en andere belangrijke nummers. Het noodnummer is 112, in Nederland en in België.</p>
+    <h2><span class="nr">2</span>Waar komen we samen?</h2>
+    <p class="uitleg">Spreek een vaste plek af waar je elkaar terugvindt als je niet thuis bent en niet kunt bellen.</p>
+    <div class="twee">
+      <div class="kaart"><h3>Plek in de buurt</h3><label class="veld"><span>Waar</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+      <div class="kaart"><h3>Als we niet in de buurt kunnen komen</h3><label class="veld"><span>Waar</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+    </div>
   </section>
 
   <section>
-    <h2>Zo gebruik je het</h2>
-    <p>Bespreek het met iedereen in huis. Hang het op een vaste plek, bijvoorbeeld bij de meterkast of op de koelkast, of bewaar het bij je noodpakket. Geef een foto of kopie aan je contactpersonen, zodat zij weten wat jullie hebben afgesproken.</p>
-    <p class="bron">Gebaseerd op: <a href="https://www.denkvooruit.nl/informatieboekje">Denk Vooruit, informatieboekje (Rijksoverheid, NL)</a> en <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-plan/een-plan-bij-je-thuis">Nationaal Crisiscentrum, een plan bij je thuis (BE)</a>. Daar vind je ook de uitgebreide versies. Nagekeken op 12 december 2026.</p>
+    <h2><span class="nr">3</span>Wie haalt wie op?</h2>
+    <p class="uitleg">Kinderen van school of opvang, ouders of grootouders. Spreek ook af wie het overneemt als de eerste niet kan.</p>
+    <table class="invultabel">
+      <colgroup><col style="width:23%"><col style="width:31%"><col style="width:23%"><col style="width:23%"></colgroup>
+      <thead><tr><th scope="col">Wie</th><th scope="col">Waar (school, opvang, adres)</th><th scope="col">Haalt op</th><th scope="col">Anders</th></tr></thead>
+      <tbody>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 1"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 1"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 1"></td><td data-label="Anders"><input aria-label="Anders, rij 1"></td></tr>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 2"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 2"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 2"></td><td data-label="Anders"><input aria-label="Anders, rij 2"></td></tr>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 3"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 3"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 3"></td><td data-label="Anders"><input aria-label="Anders, rij 3"></td></tr>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 4"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 4"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 4"></td><td data-label="Anders"><input aria-label="Anders, rij 4"></td></tr>
+      </tbody>
+    </table>
   </section>
 
-  <p><a href="../#checklist">Naar de checklist voor je noodpakket</a></p>
+  <section>
+    <h2><span class="nr">4</span>Wie heeft extra hulp nodig?</h2>
+    <p class="uitleg">Bijvoorbeeld door een beperking, ouderdom, jonge kinderen, medicijnen of een medisch apparaat dat op stroom werkt.</p>
+    <table class="invultabel">
+      <colgroup><col style="width:23%"><col style="width:31%"><col style="width:23%"><col style="width:23%"></colgroup>
+      <thead><tr><th scope="col">Wie</th><th scope="col">Welke hulp</th><th scope="col">Wie helpt</th><th scope="col">Telefoon / adres</th></tr></thead>
+      <tbody>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 1"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 1"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 1"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 1"></td></tr>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 2"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 2"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 2"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 2"></td></tr>
+      <tr><td data-label="Wie"><input aria-label="Wie, rij 3"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 3"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 3"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 3"></td></tr>
+      </tbody>
+    </table>
+  </section>
 
+  <div class="blad-nummers">
+    <p class="vast"><b>Noodnummer 112</b> (NL en BE)</p>
+    <label class="veld"><span>Huisarts</span><input></label>
+    <label class="veld"><span>Ander nummer</span><input></label>
+  </div>
+
+  <p class="tip"><b>Zo gebruik je dit blad.</b> Bespreek het met iedereen in huis. Hang het op een vaste plek (bv. bij de meterkast of op de koelkast) of bewaar het bij je noodpakket. Geef een foto of kopie aan je contactpersonen, zodat zij weten wat jullie hebben afgesproken.</p>
+
+  <footer class="blad-voet">
+    <span>Download en vul online in: <b>arkamemo.be/dagen-zonder-stroom/draaiboek</b></span>
+    <span>Dagen Zonder Stroom · dec 2026</span>
+  </footer>
 </main>
 
-<footer><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
+<div class="wrap scherm">
+  <p class="bron">Waar dit draaiboek op gebaseerd is, staat op de <a href="../#draaiboek">pagina van Dagen zonder stroom</a>.</p>
+</div>
+
+<footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
 </body>
 </html>
