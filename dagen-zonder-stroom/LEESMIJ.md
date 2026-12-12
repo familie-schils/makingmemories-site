@@ -22,6 +22,7 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `style.css` | de opmaak, alleen van deze pagina |
 | `beelden/` | voorbeeldbeelden van video's (jpg, 640 x 360, hoogstens 40 kB) |
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
+| `lijsten/index.html` | lijstjes per aflevering (afvinken of printen); groeit met elke aflevering, uitleg bovenaan in het bestand |
 | `draaiboek/index.html` | het contactdraaiboek om online in te vullen (zonder JavaScript), met de downloads |
 | `draaiboek/contactdraaiboek.pdf` | het contactdraaiboek om te printen (A4) |
 | `draaiboek/contactdraaiboek.png` | het contactdraaiboek als afbeelding om te delen |
@@ -35,6 +36,10 @@ https://arkamemo.be/dagen-zonder-stroom/draaiboek/
 Het draaiboek bestaat in drie versies die er hetzelfde uitzien: online invullen (`draaiboek/index.html`), pdf en afbeelding. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek". Verander je het draaiboek, pas dan alle drie de versies aan.
 
 Verplaats of hernoem de map `draaiboek/` en de bestanden `contactdraaiboek.pdf` en `contactdraaiboek.png` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
+
+## Vaste link: lijstjes
+
+De lijstjes uit de video's staan op https://arkamemo.be/dagen-zonder-stroom/lijsten/ en elke aflevering heeft een eigen adres, bijvoorbeeld `.../lijsten/#aflevering-2`. Dat adres komt in beeld en in de YouTube-beschrijving, dus verander een `id` nooit meer. Een nieuwe aflevering komt bovenaan (nieuwste eerst), met het voorbeeld onderaan in het commentaar van `lijsten/index.html`. Geen prijzen. Affiliatelinks pas als Marcel aangemeld is, altijd gemarkeerd met * en met de regel "Reclame".
 
 ## Kleuren
 
