@@ -33,6 +33,9 @@
         en zet ze BOVEN de vorige aflevering (nieuwste eerst).
      2. Vervang alles tussen [vierkante haken]. id = "aflevering-[nummer]".
      3. Voeg een regel toe aan de inhoud (nav) bovenaan.
+     Elke lijst is inklapbaar (<details>, zonder JavaScript). De titel en de korte
+     uitleg blijven altijd zichtbaar, zodat een link als #aflevering-2 in elke
+     browser op de juiste aflevering uitkomt. Bij afdrukken staat alles open.
      Regels: geen prijzen. Alleen wat in de video staat, met een officiële bron
      en de datum van nakijken. Marcel leest na voor het online komt.
      Affiliatelinks (bol) pas als Marcel aangemeld is. Dan per ding een gewone
@@ -61,6 +64,9 @@
   <!-- VOORBEELD nieuwe aflevering (nieuwste bovenaan)
   <section id="aflevering-[nummer]" class="lijst">
     <h2>Aflevering [nummer]: [titel]</h2>
+    <p>[Eén of twee zinnen over de aflevering]</p>
+    <details>
+      <summary><span class="dicht">Toon de lijst</span><span class="open">Verberg de lijst</span></summary>
     <p class="reclame">Reclame: de links met * zijn affiliatelinks naar bol. Koop je via zo'n link, dan krijgt Dagen zonder stroom een kleine vergoeding van bol. Jij betaalt niets extra. De producten worden verkocht door bol.</p>
     <h3>[Groep]</h3>
     <ul class="checklist">
@@ -68,6 +74,7 @@
       <li><label><input type="checkbox"> <span>[Wat je in huis haalt] (<a href="[bol-link]">bekijk bij bol</a>*)</span></label></li>
     </ul>
     <p class="bron">Bron: <a href="[link naar de officiële bron]">[naam van de officiële bron]</a>, nagekeken op [datum].</p>
+    </details>
   </section>
   EINDE VOORBEELD -->
 
@@ -75,94 +82,100 @@
     <h2>Aflevering 3: de rest van je noodpakket</h2>
     <p>Naast water en eten: licht, een radio, EHBO, je papieren en de kleine spullen. Een noodpakket is voor de eerste 72 uur.</p>
 
-    <h3>Licht en radio</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Zaklamp, liefst een opwindbare</label></li>
-      <li><label><input type="checkbox"> Extra batterijen voor zaklamp en radio</label></li>
-      <li><label><input type="checkbox"> Radio op batterijen of opwindbaar (FM en/of DAB). Stel hem nu al in op je regionale zender.</label></li>
-      <li><label><input type="checkbox"> Kaarsen of waxinelichtjes, in een stevige houder, niet bij een warmtebron</label></li>
-      <li><label><input type="checkbox"> Lucifers of een aansteker</label></li>
-    </ul>
+    <details>
+      <summary><span class="dicht">Toon de lijst</span><span class="open">Verberg de lijst</span></summary>
+      <h3>Licht en radio</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Zaklamp, liefst een opwindbare</label></li>
+        <li><label><input type="checkbox"> Extra batterijen voor zaklamp en radio</label></li>
+        <li><label><input type="checkbox"> Radio op batterijen of opwindbaar (FM en/of DAB). Stel hem nu al in op je regionale zender.</label></li>
+        <li><label><input type="checkbox"> Kaarsen of waxinelichtjes, in een stevige houder, niet bij een warmtebron</label></li>
+        <li><label><input type="checkbox"> Lucifers of een aansteker</label></li>
+      </ul>
 
-    <h3>Telefoon</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Volle powerbank, met de kabel en de oplader van je gsm</label></li>
-    </ul>
+      <h3>Telefoon</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Volle powerbank, met de kabel en de oplader van je gsm</label></li>
+      </ul>
 
-    <h3>EHBO en medicijnen</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> EHBO-set: wegwerphandschoenen, wondkompressen, verband, pleisters, een schaar, een pincet en een reddingsdeken</label></li>
-      <li><label><input type="checkbox"> Pijnstillers en ontsmettingsmiddel</label></li>
-      <li><label><input type="checkbox"> Je eigen medicijnen, met een reserve voor minstens 72 uur</label></li>
-      <li><label><input type="checkbox"> Alleen in België: jodiumtabletten van de apotheek. Neem ze alleen in als de overheid dat zegt.</label></li>
-    </ul>
+      <h3>EHBO en medicijnen</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> EHBO-set: wegwerphandschoenen, wondkompressen, verband, pleisters, een schaar, een pincet en een reddingsdeken</label></li>
+        <li><label><input type="checkbox"> Pijnstillers en ontsmettingsmiddel</label></li>
+        <li><label><input type="checkbox"> Je eigen medicijnen, met een reserve voor minstens 72 uur</label></li>
+        <li><label><input type="checkbox"> Alleen in België: jodiumtabletten van de apotheek. Neem ze alleen in als de overheid dat zegt.</label></li>
+      </ul>
 
-    <h3>Papieren, sleutels en geld</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Kopieën van je identiteitsbewijs en je verzekeringspapieren</label></li>
-      <li><label><input type="checkbox"> <span>Je ingevulde <a href="../draaiboek/">contactdraaiboek</a> en een lijst met belangrijke nummers</span></label></li>
-      <li><label><input type="checkbox"> Reservesleutels van je huis en je auto</label></li>
-      <li><label><input type="checkbox"> Contant geld: in Nederland 70 euro per volwassene en 30 euro per kind</label></li>
-      <li><label><input type="checkbox"> Een waterdicht mapje voor dit alles</label></li>
-    </ul>
+      <h3>Papieren, sleutels en geld</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Kopieën van je identiteitsbewijs en je verzekeringspapieren</label></li>
+        <li><label><input type="checkbox"> <span>Je ingevulde <a href="../draaiboek/">contactdraaiboek</a> en een lijst met belangrijke nummers</span></label></li>
+        <li><label><input type="checkbox"> Reservesleutels van je huis en je auto</label></li>
+        <li><label><input type="checkbox"> Contant geld: in Nederland 70 euro per volwassene en 30 euro per kind</label></li>
+        <li><label><input type="checkbox"> Een waterdicht mapje voor dit alles</label></li>
+      </ul>
 
-    <h3>De kleine spullen</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Dekens</label></li>
-      <li><label><input type="checkbox"> Een fluitje</label></li>
-      <li><label><input type="checkbox"> Gereedschap: hamer, zaag en kniptang</label></li>
-      <li><label><input type="checkbox"> Een multifunctioneel zakmes</label></li>
-      <li><label><input type="checkbox"> Hygiëne: zakdoeken, vochtige doekjes, wc-papier, maandverband en handgel</label></li>
-      <li><label><input type="checkbox"> Wat jij extra nodig hebt: babyvoeding, luiers, eten en water voor je huisdier</label></li>
-    </ul>
+      <h3>De kleine spullen</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Dekens</label></li>
+        <li><label><input type="checkbox"> Een fluitje</label></li>
+        <li><label><input type="checkbox"> Gereedschap: hamer, zaag en kniptang</label></li>
+        <li><label><input type="checkbox"> Een multifunctioneel zakmes</label></li>
+        <li><label><input type="checkbox"> Hygiëne: zakdoeken, vochtige doekjes, wc-papier, maandverband en handgel</label></li>
+        <li><label><input type="checkbox"> Wat jij extra nodig hebt: babyvoeding, luiers, eten en water voor je huisdier</label></li>
+      </ul>
 
-    <h3>Waar je het bewaart</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Een waterdichte rugzak of tas, op een vaste, droge plek die iedereen in huis kent. Niet in de kelder of de garage.</label></li>
-      <li><label><input type="checkbox"> Afgesproken wie het elk half jaar controleert</label></li>
-    </ul>
+      <h3>Waar je het bewaart</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Een waterdichte rugzak of tas, op een vaste, droge plek die iedereen in huis kent. Niet in de kelder of de garage.</label></li>
+        <li><label><input type="checkbox"> Afgesproken wie het elk half jaar controleert</label></li>
+      </ul>
 
-    <p class="bron">Bron: <a href="https://www.denkvooruit.nl/documenten/2025/11/26/een-noodpakket-samenstellen">Denk Vooruit, een noodpakket samenstellen (NL)</a>, <a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen">Denk Vooruit, stel je noodpakket samen (NL)</a>, <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a>, <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a> en <a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a>. Radio: <a href="https://www.denkvooruit.nl/veelgestelde-vragen/noodpakket">Denk Vooruit, veelgestelde vragen (NL)</a>. EHBO-set: <a href="https://www.rodekruis.nl/ehbo/een-complete-ehbo-set/">Rode Kruis Nederland, een complete EHBO-set</a>. Kaarsen: <a href="https://brandweer.nl/brandveiligheid/december-brandveilige-feestmaand">Brandweer Nederland</a>. Nagekeken op 12 december 2026.</p>
+      <p class="bron">Bron: <a href="https://www.denkvooruit.nl/documenten/2025/11/26/een-noodpakket-samenstellen">Denk Vooruit, een noodpakket samenstellen (NL)</a>, <a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen">Denk Vooruit, stel je noodpakket samen (NL)</a>, <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a>, <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a> en <a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a>. Radio: <a href="https://www.denkvooruit.nl/veelgestelde-vragen/noodpakket">Denk Vooruit, veelgestelde vragen (NL)</a>. EHBO-set: <a href="https://www.rodekruis.nl/ehbo/een-complete-ehbo-set/">Rode Kruis Nederland, een complete EHBO-set</a>. Kaarsen: <a href="https://brandweer.nl/brandveiligheid/december-brandveilige-feestmaand">Brandweer Nederland</a>. Nagekeken op 12 december 2026.</p>
+    </details>
   </section>
 
   <section id="aflevering-2" class="lijst">
     <h2>Aflevering 2: water en eten op voorraad</h2>
     <p>Bouw het rustig op: neem bij elke boodschap één of twee dingen extra mee. Niet hamsteren.</p>
 
-    <h3>Water</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Water: 3 liter per persoon per dag (NL). Het Crisiscentrum zegt 3 tot 10 liter (BE). Voor 2 personen en 3 dagen: 9 flessen van 2 liter of 12 van 1,5 liter.</label></li>
-      <li><label><input type="checkbox"> Of zelf kraanwater bewaren: schone flessen of jerrycans met een schroefdop</label></li>
-      <li><label><input type="checkbox"> Een watervaste stift, voor de datum op de fles</label></li>
-    </ul>
-    <p>Zo bewaar je kraanwater: handen wassen, fles omspoelen, tot de rand vullen, dop meteen dicht, datum erop, koel en donker zetten. Ververs het elk half jaar.</p>
+    <details>
+      <summary><span class="dicht">Toon de lijst</span><span class="open">Verberg de lijst</span></summary>
+      <h3>Water</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Water: 3 liter per persoon per dag (NL). Het Crisiscentrum zegt 3 tot 10 liter (BE). Voor 2 personen en 3 dagen: 9 flessen van 2 liter of 12 van 1,5 liter.</label></li>
+        <li><label><input type="checkbox"> Of zelf kraanwater bewaren: schone flessen of jerrycans met een schroefdop</label></li>
+        <li><label><input type="checkbox"> Een watervaste stift, voor de datum op de fles</label></li>
+      </ul>
+      <p>Zo bewaar je kraanwater: handen wassen, fles omspoelen, tot de rand vullen, dop meteen dicht, datum erop, koel en donker zetten. Ververs het elk half jaar.</p>
 
-    <h3>Eten dat lang goed blijft</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Groente, fruit en peulvruchten in blik of pot</label></li>
-      <li><label><input type="checkbox"> Vis in blik</label></li>
-      <li><label><input type="checkbox"> Rijst, pasta, wraps en havermout</label></li>
-      <li><label><input type="checkbox"> Knäckebröd</label></li>
-      <li><label><input type="checkbox"> Noten en gedroogd fruit</label></li>
-      <li><label><input type="checkbox"> Houdbare melk, olie en beleg</label></li>
-      <li><label><input type="checkbox"> Koffie of thee</label></li>
-      <li><label><input type="checkbox"> Iets wat de kinderen lekker vinden, en flesvoeding als je een baby hebt</label></li>
-    </ul>
-    <p>Bewaar het koel (15 tot 20 graden), droog en donker. Zet de kortste datum vooraan, gebruik het en vul daarna aan. Loop alles twee keer per jaar na.</p>
+      <h3>Eten dat lang goed blijft</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Groente, fruit en peulvruchten in blik of pot</label></li>
+        <li><label><input type="checkbox"> Vis in blik</label></li>
+        <li><label><input type="checkbox"> Rijst, pasta, wraps en havermout</label></li>
+        <li><label><input type="checkbox"> Knäckebröd</label></li>
+        <li><label><input type="checkbox"> Noten en gedroogd fruit</label></li>
+        <li><label><input type="checkbox"> Houdbare melk, olie en beleg</label></li>
+        <li><label><input type="checkbox"> Koffie of thee</label></li>
+        <li><label><input type="checkbox"> Iets wat de kinderen lekker vinden, en flesvoeding als je een baby hebt</label></li>
+      </ul>
+      <p>Bewaar het koel (15 tot 20 graden), droog en donker. Zet de kortste datum vooraan, gebruik het en vul daarna aan. Loop alles twee keer per jaar na.</p>
 
-    <h3>Opwarmen en openen</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"> Een blikopener die met de hand werkt</label></li>
-      <li><label><input type="checkbox"> Een campingbrander met gas, alleen voor buiten</label></li>
-      <li><label><input type="checkbox"> Een pannetje of waterketeltje voor de brander</label></li>
-      <li><label><input type="checkbox"> Lucifers of een aansteker</label></li>
-    </ul>
-    <p>Kun je niet buiten koken? Kies dan eten dat je niet hoeft te verwarmen, zoals wraps, knäckebröd en groente uit blik.</p>
+      <h3>Opwarmen en openen</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> Een blikopener die met de hand werkt</label></li>
+        <li><label><input type="checkbox"> Een campingbrander met gas, alleen voor buiten</label></li>
+        <li><label><input type="checkbox"> Een pannetje of waterketeltje voor de brander</label></li>
+        <li><label><input type="checkbox"> Lucifers of een aansteker</label></li>
+      </ul>
+      <p>Kun je niet buiten koken? Kies dan eten dat je niet hoeft te verwarmen, zoals wraps, knäckebröd en groente uit blik.</p>
 
-    <h3>Extra, hoeft niet</h3>
-    <p>In de video laat Marcel een legerrantsoen voor 24 uur en vriesdroogmaaltijden zien. Ze zijn handig als reserve, maar niet nodig: de overheid noemt ze niet. Vriesdroogmaaltijden hebben heet water nodig, dus tel dat water mee. Volg altijd de gebruiksaanwijzing op de verpakking.</p>
+      <h3>Extra, hoeft niet</h3>
+      <p>In de video laat Marcel vriesdroogmaaltijden zien. Ze zijn handig als reserve, maar niet nodig: de overheid noemt ze niet. Ze hebben heet water nodig, dus tel dat water mee. Volg altijd de gebruiksaanwijzing op de verpakking.</p>
 
-    <p class="bron">Bron: <a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a>, <a href="https://wmd.nl/wp-content/uploads/2026/08/Stappenplan-Kraanwater-bewaren-noodpakket-met-WMD-logo.pdf">WMD Drinkwater, stappenplan kraanwater bewaren (NL)</a> en <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a>. Nagekeken op 12 december 2026.</p>
+      <p class="bron">Bron: <a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a>, <a href="https://wmd.nl/wp-content/uploads/2026/08/Stappenplan-Kraanwater-bewaren-noodpakket-met-WMD-logo.pdf">WMD Drinkwater, stappenplan kraanwater bewaren (NL)</a> en <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a>. Nagekeken op 12 december 2026.</p>
+    </details>
   </section>
 
 </main>
