@@ -68,6 +68,24 @@ h4{font-size:1.1rem;margin:1.2rem 0 .4rem}
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.6rem}
 .videos p{margin:.25rem 0 0;color:var(--zacht);font-size:1rem}
 
+/* Series: overzicht met een kaart per serie, daarna elke serie apart */
+.series-overzicht{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr))}
+.serie-kaart{display:flex;flex-direction:column;height:100%;background:var(--wit);border:2px solid var(--lijn);border-top:.4rem solid var(--bordeaux);color:var(--bruin);text-decoration:none;padding:0 0 1rem}
+.serie-kaart:hover{border-color:var(--bordeaux);color:var(--bruin)}
+.serie-kaart img,.serie-leeg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak)}
+.serie-leeg{display:grid;place-items:center;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;
+  background-color:var(--roze);background-image:conic-gradient(var(--bordeaux) 25%,transparent 0 50%,var(--bordeaux) 0 75%,transparent 0);background-size:1.5rem 1.5rem;}
+.serie-leeg span{background:var(--room);color:var(--bordeaux);padding:.35rem 1rem;border-radius:2rem}
+@media (max-width:40rem){.serie-kaart img,.serie-leeg{aspect-ratio:2/1}}
+.serie-kaart h3{color:var(--bordeaux);margin:.8rem 1rem .4rem}
+.serie-gerechten{margin:0 1rem .8rem;padding-left:1.1rem;font-size:.95rem;color:var(--zacht)}
+.serie-gerechten li{margin-bottom:.2rem}
+.serie-meer{margin:auto 1rem 0;color:var(--bordeaux);font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:.18em}
+.serie-binnenkort{margin:0 1rem;color:var(--zacht);font-size:.95rem}
+section.serie{border-top:2px solid var(--lijn);padding-top:2rem;margin-top:1rem;scroll-margin-top:1rem}
+section.serie .serie-binnenkort{margin:0}
+.terug{font-size:1rem}
+
 /* Recepten */
 .recept{border-top:2px solid var(--lijn);padding:1.75rem 0}
 .recept .feiten{margin:0 0 1rem;color:var(--zacht)}
@@ -91,7 +109,7 @@ footer p{margin:0}
   .bord{width:auto;aspect-ratio:auto;border:0;box-shadow:none}
   .bord-binnen{border:0}
   h1 span{display:inline}
-  .bestek,.binnenkort,#videos,#over,.volg,footer{display:none}
+  .bestek,.binnenkort,#series,#over,.volg,footer{display:none}
   h2,h3,h4{break-after:avoid}
   .recept li,.allergenen{break-inside:avoid}
 }
