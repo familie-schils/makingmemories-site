@@ -1,0 +1,70 @@
+/* Unplugged Hearts. Alleen voor deze map; los van de stijl van Arkamemo. */
+@font-face{font-family:"Lora";src:url("lora-italic.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+
+:root{
+  --blad:#dfab62;       /* bovenblad van een gitaar */
+  --palissander:#2a1512;/* donker hout */
+  --vlak:#3b211c;
+  --tekst:#fbeedd;
+  --zacht:#d5b9a4;
+  --lijn:#6b463b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--palissander);color:var(--tekst);font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--blad);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--blad);outline-offset:3px}
+img,svg{display:block}
+img{max-width:100%}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Lora",Georgia,serif;font-style:italic;line-height:1.15;margin:0}
+
+/* Kop: het bovenblad van een gitaar, met klankgat en snaren */
+.gitaar{background:var(--blad);color:var(--palissander);overflow:hidden}
+.gitaar .wrap{display:grid;gap:1.5rem;padding-top:2.75rem}
+h1{font-size:clamp(3.4rem,17vw,7rem);line-height:.95;letter-spacing:-.02em;font-weight:700}
+h1 span{display:block}
+.gitaar p{margin:1.2rem 0 0;font-size:1.25rem;line-height:1.45;max-width:24rem}
+.klankgat{width:min(78vw,22rem);margin:0 auto -4.5rem;overflow:visible;transform:rotate(90deg)}
+@media (min-width:62rem){
+  .gitaar .wrap{grid-template-columns:1fr 24rem;align-items:center;gap:2rem;padding-top:4rem;padding-bottom:4rem}
+  .klankgat{width:24rem;margin:0;transform:none}
+}
+
+.binnenkort{margin:2.5rem 0 1rem;font-size:1.25rem;font-weight:700}
+section{padding:2rem 0}
+h2{font-size:2.1rem;margin-bottom:1.2rem}
+h3{font-size:1.4rem}
+p{margin:0 0 1rem}
+.tekst{max-width:38rem}
+
+/* Nummers en video's: gewone link met voorbeeldbeeld */
+.nummers{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.nummers a{display:block;font-weight:700}
+.nummers img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.6rem}
+.nummers p{margin:.25rem 0 0;color:var(--zacht);font-size:1rem}
+
+/* Songteksten: open- en dichtklappen werkt zonder JavaScript */
+.songtekst{border-top:1px solid var(--lijn)}
+.songtekst:last-child{border-bottom:1px solid var(--lijn)}
+.songtekst summary{cursor:pointer;padding:.9rem 0}
+.songtekst summary h3{display:inline}
+.songtekst div{padding:.25rem 0 1.25rem;max-width:34rem}
+.songtekst .rechten{color:var(--zacht);font-size:1rem}
+
+.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
+
+footer{border-top:1px solid var(--lijn);margin-top:2.5rem;padding:1.25rem 0 2rem;font-size:1rem}
+footer p{margin:0}
+
+@media print{
+  :root{--palissander:#fff;--vlak:#fff;--tekst:#000;--zacht:#333;--blad:#000;--lijn:#777;color-scheme:light}
+  .gitaar{background:none;color:#000}
+  .gitaar .wrap{display:block;padding-top:0;padding-bottom:0}
+  h1{font-size:30pt}
+  h1 span{display:inline}
+  .klankgat,.binnenkort,footer{display:none}
+  h2,h3{break-after:avoid}
+  .songtekst p,.nummers li{break-inside:avoid}
+}

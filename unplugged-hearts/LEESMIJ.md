@@ -1,0 +1,65 @@
+---
+published: false
+---
+# Unplugged Hearts: zo vul je deze pagina
+
+Voor de Claude-sessie van het muziekproject "Unplugged Hearts". De pagina staat op https://arkamemo.be/unplugged-hearts/.
+
+## Waar je werkt
+
+- Repo: `familie-schils/makingmemories-site` (GitHub Pages). De branch `main` staat meteen live.
+- Wijzig alleen bestanden in de map `unplugged-hearts/`. Enige uitzondering: `sitemap.xml`, één keer, zie "Vindbaar maken".
+- Raak nooit `CNAME` of andere bestanden aan. Ze horen bij Arkamemo of bij een ander kanaal.
+- Werk op een eigen branch en open een pull request. Merge niet zelf: de regisseur van Arkamemo kijkt na en merget, of Marcel zelf.
+- Deze repo is openbaar. Zet hier en in het HTML-commentaar niets vertrouwelijks: geen wachtwoorden, sleutels, privégegevens of onuitgebrachte muziek en teksten.
+- Laat het blokje met `published: false` bovenaan dit bestand staan. Daardoor maakt GitHub Pages er geen webpagina van.
+
+## Wat waar komt
+
+| Bestand | Waarvoor |
+|---|---|
+| `index.html` | de pagina |
+| `style.css` | de opmaak, alleen van deze pagina |
+| `beelden/` | voorbeeldbeelden van nummers en video's (jpg, 640 x 360) |
+| `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
+| `lora-italic.woff`, `OFL-Lora.txt` | lettertype met licentie, samen laten staan |
+
+In `index.html` staan vijf vulplekken, elk met een voorbeeld in commentaar:
+
+1. `VUL: nummers en video's`
+2. `VUL: songteksten`
+3. `VUL: over Unplugged Hearts`
+4. `VUL: beluister op`
+5. `VUL: volg`
+
+Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen [vierkante haken]. Het voorbeeld zelf blijft staan voor de volgende keer. Een vak zonder inhoud blijft in commentaar, zodat bezoekers geen leeg vak zien. Staat het eerste nummer of de eerste video erop, haal dan de regel "binnenkort" weg.
+
+## Regels
+
+- Rechten: alleen eigen muziek, teksten en beelden, of met toestemming van de rechthebbende. Dat geldt ook voor covers, vertaalde songteksten en hoesfoto's. Twijfel je, zet het er dan niet op en vraag het aan Marcel.
+- AI: is de muziek, de stem, de tekst of het beeld met AI gemaakt, vermeld dat dan bij het nummer.
+- Marcel leest alles na voordat het online komt. Zet in de pull request dat hij het nagelezen heeft.
+- Verzin niets: geen artiest, bandleden, genre, nummers, links, aantallen of data die niet van Marcel komen.
+- Nummers en video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden.
+- Laad niets van andere sites: geen lettertypes, scripts of beelden. Bewaar beelden in `beelden/`.
+- De pagina is in het Nederlands, zonder emoji. Een songtekst blijft in zijn eigen taal; zet die taal erbij in de HTML, bijvoorbeeld `lang="en"`.
+
+## Vindbaar maken
+
+Zolang de pagina leeg is, staat ze op `noindex` en niet in de sitemap. Staat er minstens één echt nummer of één echte video op en is Marcel akkoord, doe dan in één pull request:
+
+1. Haal de regel `<meta name="robots" content="noindex">` weg, met het commentaar erboven.
+2. Voeg in `/sitemap.xml` voor `</urlset>` dit toe, en wijzig daar verder niets:
+
+```xml
+  <url>
+    <loc>https://arkamemo.be/unplugged-hearts/</loc>
+  </url>
+```
+
+## Controle voor elke pull request
+
+- Bekijk de pagina op 1280 px en op 390 px breed. Niets loopt buiten beeld en niets breekt lelijk af.
+- Open elke link en elke songtekst, en kijk of elk beeld verschijnt.
+- Zoek in de zichtbare tekst naar vergeten [vierkante haken].
+- Kijk met `git diff --stat main` of alleen deze map gewijzigd is (en eventueel `sitemap.xml`).
