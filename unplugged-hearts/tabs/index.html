@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speel mee: bas- en gitaartabs – Unplugged Hearts</title>
+<meta name="description" content="Gratis bas- en gitaartabs en backingtracks bij de vier nummers van Unplugged Hearts – The Analog Sessions.">
+<!-- Zolang de muziekpagina op noindex staat, blijft deze pagina dat ook. Zie ../LEESMIJ.md. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe9">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unplugged Hearts">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Speel mee met Unplugged Hearts">
+<meta property="og:description" content="Gratis bas- en gitaartabs en backingtracks bij de vier nummers van The Analog Sessions.">
+<meta property="og:url" content="https://arkamemo.be/unplugged-hearts/tabs/">
+<meta property="og:image" content="https://arkamemo.be/unplugged-hearts/beelden/deelbeeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Het klankgat en de snaren van een gitaar met de tekst Unplugged Hearts">
+<link rel="canonical" href="https://arkamemo.be/unplugged-hearts/tabs/">
+<style>
+@font-face{font-family:"Lora";src:url("../lora-italic.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+:root{--bg:#f4efe9;--card:#faf7f3;--ink:#191714;--mute:#6a6259;--body:#5a524a;--line:#e2d9ce;--line2:#ddd3c6;--acc:#d8571a;--acc-ink:#a63f0d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc-ink);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+img{display:block;max-width:100%}
+.serif,h1,h2,h3{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:74rem;margin:0 auto;padding-left:max(4vw,1rem);padding-right:max(4vw,1rem)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.logo{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.menu{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.9rem}.menu a{color:var(--mute);text-decoration:none}.menu a:hover{color:var(--ink)}
+header{border-top:1px solid var(--line);padding-top:3.5rem;padding-bottom:2.5rem;text-align:center}
+.tag{display:inline-block;font-size:.8rem;color:var(--mute);border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:.3rem .9rem;margin-bottom:1.4rem}
+h1{font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1;letter-spacing:-.01em;margin:0 auto 1.25rem;max-width:14ch}
+h1 span{color:#9a9086}
+.lead{font-size:1.125rem;line-height:1.6;color:var(--body);margin:0 auto 1.75rem;max-width:54ch}
+.ctas{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;padding:.75rem 1.25rem;border-radius:10px;min-height:44px;font-weight:500}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.dark:hover{color:#fff}
+.btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.covers{border-radius:20px;padding:clamp(1.25rem,4vw,3rem);background:radial-gradient(120% 90% at 50% 110%,#ee8a4f 0%,#f3c9a8 38%,var(--bg) 78%);border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:1rem}
+.covers img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 18px 40px #7a3b1426}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.formats div{padding:1.25rem 1.25rem 1.25rem 0}.formats b{display:block;font-weight:600;margin-bottom:.2rem}.formats span{font-size:.9rem;color:var(--mute)}
+.note{font-size:.85rem;color:var(--mute);margin:.9rem 0 0;max-width:70ch}
+h2{font-size:clamp(2.2rem,4vw,3rem);line-height:1.05;margin:0 0 1.75rem}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr));gap:1.1rem}
+.song{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;gap:1.1rem}
+.song .top{display:flex;gap:1.1rem;align-items:flex-start}
+.song .top img{width:6.5rem;height:6.5rem;object-fit:cover;border-radius:10px;flex:none}
+.song small{font-size:.75rem;color:var(--mute)}
+.song h3{font-size:1.9rem;line-height:1.05;margin:.2rem 0 .5rem}
+.song .meta{font-size:.82rem;margin-bottom:.35rem}
+.song p{margin:0;font-size:.9rem;color:var(--body)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
+.parts div{display:flex;flex-direction:column;gap:.4rem}
+.parts h4{font-size:.75rem;font-weight:600;color:var(--acc-ink);margin:0 0 .1rem}
+.dl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem .6rem;min-height:44px;padding:.5rem .75rem;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:.9rem;font-weight:500;text-decoration:none}
+.dl:hover{border-color:var(--ink);color:var(--ink)}
+.dl span{display:flex;align-items:center;gap:.5rem}.dl em{font-style:normal;font-size:.75rem;color:var(--mute);white-space:nowrap}
+.duo{display:flex;flex-wrap:wrap;gap:1.1rem;padding-bottom:4rem}
+.box{flex:1 1 26rem;border-radius:16px;padding:1.75rem}
+.box h2{font-size:2.1rem;margin:0 0 .5rem}
+.box p{font-size:.95rem;margin:0 0 1.25rem}
+.light-box{background:var(--card);border:1px solid var(--line)}.light-box p{color:var(--body)}
+.dark-box{background:var(--ink);color:var(--bg)}.dark-box p{color:#cfc6bc}
+.dark-box a{color:#f3c9a8}
+.pill{display:inline-block;font-size:.75rem;color:#f3c9a8;border:1px solid #4a423b;border-radius:999px;padding:.25rem .75rem;margin-bottom:.9rem}
+.btn.acc{background:var(--acc);color:#fff}
+footer{overflow:hidden;padding-bottom:1.75rem}
+.word{font-size:clamp(2.6rem,10vw,7.5rem);line-height:.95;color:#e3d9cc;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1.1rem;font-size:.82rem;color:var(--mute)}
+.foot span{display:flex;flex-wrap:wrap;gap:1.1rem}
+</style>
+</head>
+<body>
+
+<nav class="wrap" aria-label="Menu">
+  <a class="logo" href="../" lang="en">Unplugged Hearts</a>
+  <div class="menu">
+    <a href="../">Muziek</a>
+    <a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a>
+    <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>
+  </div>
+</nav>
+
+<header class="wrap">
+  <span class="tag"><span lang="en">Unplugged Hearts · The Analog Sessions</span></span>
+  <h1>Speel mee <span>met de band</span></h1>
+  <p class="lead">Per nummer een bastab en een gitaartab, plus een backingtrack zonder bas of zonder gitaar. Pak je instrument en speel de plaat mee. Gratis.</p>
+  <div class="ctas">
+    <a class="btn dark" href="#nummers">Naar de tabs</a>
+    <a class="btn light" href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw"><svg width="14" height="14" viewBox="0 0 24 24" fill="#d8571a" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>Album op YouTube</a>
+  </div>
+</header>
+
+<section class="wrap" aria-label="Hoezen" style="padding-bottom:3.5rem">
+  <div class="covers">
+    <img src="hoezen/switch.jpg" width="480" height="480" alt="Hoes van Switch It Off">
+    <img src="hoezen/heads.jpg" width="480" height="480" alt="Hoes van Heads Are Down">
+    <img src="hoezen/voices.jpg" width="480" height="480" alt="Hoes van Talk To A Screen">
+    <img src="hoezen/leave.jpg" width="480" height="480" alt="Hoes van Leave The Race Behind">
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="formats">
+    <div><b>PDF</b><span>Om te printen en naast je te leggen</span></div>
+    <div><b>MusicXML</b><span>Voor MuseScore (gratis), Guitar Pro of TuxGuitar</span></div>
+    <div><b>MIDI</b><span>De baslijn als MIDI-bestand</span></div>
+    <div><b>MP3</b><span>Backingtrack zonder jouw instrument</span></div>
+  </div>
+  <p class="note">De tabs zijn met software uit de opname gehaald. Akkoorden en grondtonen kloppen grotendeels; zie ritme en losse noten als een eerste versie.</p>
+  <p class="note">Gemaakt met AI: de muziek en de stem van deze nummers en de hoesbeelden. De teksten zijn van M.&nbsp;Schils.</p>
+</section>
+
+<section id="nummers" class="wrap" style="padding-top:4rem;padding-bottom:3.5rem">
+  <h2>De vier nummers</h2>
+  <div class="songs">
+    <article class="song">
+      <div class="top">
+        <img src="hoezen/switch.jpg" width="104" height="104" alt="" loading="lazy">
+        <div>
+          <small>Nummer 1</small>
+          <h3 lang="en">Switch It Off</h3>
+          <div class="meta">Bes-groot · ca. 129 bpm</div>
+          <p>Roots reggae, Bb – F – Gm – Eb. De gitaar speelt de skank op 2 en 4.</p>
+        </div>
+      </div>
+      <div class="parts">
+        <div>
+        <h4>Bas</h4>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 107 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
+        </div>
+        <div>
+        <h4>Gitaar</h4>
+        <a class="dl" href="bestanden/switch/switch-it-off-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 291 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
+        </div>
+      </div>
+    </article>
+    <article class="song">
+      <div class="top">
+        <img src="hoezen/heads.jpg" width="104" height="104" alt="" loading="lazy">
+        <div>
+          <small>Nummer 2</small>
+          <h3 lang="en">Heads Are Down</h3>
+          <div class="meta">Es-groot · ca. 112 bpm</div>
+          <p>Fm – Bb – Eb – Cm met een gesyncopeerde baslijn.</p>
+        </div>
+      </div>
+      <div class="parts">
+        <div>
+        <h4>Bas</h4>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 89 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
+        </div>
+        <div>
+        <h4>Gitaar</h4>
+        <a class="dl" href="bestanden/heads/heads-are-down-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 331 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
+        </div>
+      </div>
+    </article>
+    <article class="song">
+      <div class="top">
+        <img src="hoezen/voices.jpg" width="104" height="104" alt="" loading="lazy">
+        <div>
+          <small>Nummer 3</small>
+          <h3 lang="en">Talk To A Screen</h3>
+          <div class="meta">Es-groot · ca. 161 bpm</div>
+          <p>Lange aangehouden basnoten; de lage Es staat een octaaf hoger.</p>
+        </div>
+      </div>
+      <div class="parts">
+        <div>
+        <h4>Bas</h4>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 122 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 4,9 MB</em></a>
+        </div>
+        <div>
+        <h4>Gitaar</h4>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 262 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 4,9 MB</em></a>
+        </div>
+      </div>
+    </article>
+    <article class="song">
+      <div class="top">
+        <img src="hoezen/leave.jpg" width="104" height="104" alt="" loading="lazy">
+        <div>
+          <small>Nummer 4</small>
+          <h3 lang="en">Leave The Race Behind</h3>
+          <div class="meta">rond G, F en C · ca. 112 bpm</div>
+          <p>De bas valt in rond 0:20. Refrein G – F – C.</p>
+        </div>
+      </div>
+      <div class="parts">
+        <div>
+        <h4>Bas</h4>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 156 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 5 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 5,0 MB</em></a>
+        </div>
+        <div>
+        <h4>Gitaar</h4>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 371 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 5,0 MB</em></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap duo">
+  <div class="box light-box">
+    <h2>Heb je meegespeeld?</h2>
+    <p>Laat het weten op Facebook: welk instrument je speelt en of je iets aan de tabs had. Zo weet ik of ik hier meer tijd in moet steken.</p>
+    <a class="btn dark" href="https://www.facebook.com/profile.php?id=61596812326567">Naar Facebook</a>
+  </div>
+  <div class="box dark-box">
+    <span class="pill">Misschien later</span>
+    <h2>Je eigen nummer erin?</h2>
+    <p>Ik denk erover om dit ook voor jouw nummer te maken: upload een nummer en krijg zelf een bastab, gitaartab en backingtrack. Zou je dat gebruiken? Stuur een bericht via Facebook.</p>
+    <a class="btn acc" href="https://www.facebook.com/profile.php?id=61596812326567">Ja, dat wil ik</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="word serif" aria-hidden="true" lang="en">Unplugged Hearts</div>
+  <div class="foot">
+    <div>Teksten: M.&nbsp;Schils · <a href="/privacy.html">Privacyverklaring van Arkamemo</a></div>
+    <span><a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a><a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
