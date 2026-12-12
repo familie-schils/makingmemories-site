@@ -72,6 +72,15 @@ h2{font-size:clamp(2.2rem,4vw,3rem);line-height:1.05;margin:0 0 1.75rem}
 .dark-box a{color:#f3c9a8}
 .pill{display:inline-block;font-size:.75rem;color:#f3c9a8;border:1px solid #4a423b;border-radius:999px;padding:.25rem .75rem;margin-bottom:.9rem}
 .btn.acc{background:var(--acc);color:#fff}
+.poll{display:flex;flex-wrap:wrap;gap:.5rem}
+.poll button{min-height:44px;padding:.6rem 1.1rem;border-radius:10px;background:#fff;color:var(--ink);border:1px solid var(--line2);font:500 .95rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+.poll button:hover{border-color:var(--ink)}
+.poll button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.thanks{margin:1rem 0 0 !important;color:var(--acc-ink) !important;font-weight:500}
+.thanks.light{color:#f3c9a8 !important}
+.small{font-size:.85rem !important;margin:1rem 0 0 !important}
+button.btn{border:0;font:500 1rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+[hidden]{display:none !important}
 footer{overflow:hidden;padding-bottom:1.75rem}
 .word{font-size:clamp(2.6rem,10vw,7.5rem);line-height:.95;color:#e3d9cc;white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1.1rem;font-size:.82rem;color:var(--mute)}
@@ -135,16 +144,16 @@ footer{overflow:hidden;padding-bottom:1.75rem}
       <div class="parts">
         <div>
         <h4>Bas</h4>
-        <a class="dl" href="bestanden/switch/switch-it-off-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
-        <a class="dl" href="bestanden/switch/switch-it-off-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 107 kB</em></a>
-        <a class="dl" href="bestanden/switch/switch-it-off-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
-        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas-tab.pdf" download data-goatcounter-click="download-switch-it-off-bas-tab-pdf" data-goatcounter-title="Download switch-it-off-bas-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas.musicxml" download data-goatcounter-click="download-switch-it-off-bas-musicxml" data-goatcounter-title="Download switch-it-off-bas.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 107 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-bas.mid" download data-goatcounter-click="download-switch-it-off-bas-mid" data-goatcounter-title="Download switch-it-off-bas.mid"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-bas.mp3" download data-goatcounter-click="download-switch-it-off-backingtrack-zonder-bas-mp3" data-goatcounter-title="Download switch-it-off-backingtrack-zonder-bas.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
         </div>
         <div>
         <h4>Gitaar</h4>
-        <a class="dl" href="bestanden/switch/switch-it-off-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
-        <a class="dl" href="bestanden/switch/switch-it-off-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 291 kB</em></a>
-        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-gitaar-tab.pdf" download data-goatcounter-click="download-switch-it-off-gitaar-tab-pdf" data-goatcounter-title="Download switch-it-off-gitaar-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-gitaar.musicxml" download data-goatcounter-click="download-switch-it-off-gitaar-musicxml" data-goatcounter-title="Download switch-it-off-gitaar.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 291 kB</em></a>
+        <a class="dl" href="bestanden/switch/switch-it-off-backingtrack-zonder-gitaar.mp3" download data-goatcounter-click="download-switch-it-off-backingtrack-zonder-gitaar-mp3" data-goatcounter-title="Download switch-it-off-backingtrack-zonder-gitaar.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
         </div>
       </div>
     </article>
@@ -161,16 +170,16 @@ footer{overflow:hidden;padding-bottom:1.75rem}
       <div class="parts">
         <div>
         <h4>Bas</h4>
-        <a class="dl" href="bestanden/heads/heads-are-down-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
-        <a class="dl" href="bestanden/heads/heads-are-down-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 89 kB</em></a>
-        <a class="dl" href="bestanden/heads/heads-are-down-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
-        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas-tab.pdf" download data-goatcounter-click="download-heads-are-down-bas-tab-pdf" data-goatcounter-title="Download heads-are-down-bas-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 42 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas.musicxml" download data-goatcounter-click="download-heads-are-down-bas-musicxml" data-goatcounter-title="Download heads-are-down-bas.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 89 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-bas.mid" download data-goatcounter-click="download-heads-are-down-bas-mid" data-goatcounter-title="Download heads-are-down-bas.mid"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-bas.mp3" download data-goatcounter-click="download-heads-are-down-backingtrack-zonder-bas-mp3" data-goatcounter-title="Download heads-are-down-backingtrack-zonder-bas.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 3,7 MB</em></a>
         </div>
         <div>
         <h4>Gitaar</h4>
-        <a class="dl" href="bestanden/heads/heads-are-down-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
-        <a class="dl" href="bestanden/heads/heads-are-down-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 331 kB</em></a>
-        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-gitaar-tab.pdf" download data-goatcounter-click="download-heads-are-down-gitaar-tab-pdf" data-goatcounter-title="Download heads-are-down-gitaar-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-gitaar.musicxml" download data-goatcounter-click="download-heads-are-down-gitaar-musicxml" data-goatcounter-title="Download heads-are-down-gitaar.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 331 kB</em></a>
+        <a class="dl" href="bestanden/heads/heads-are-down-backingtrack-zonder-gitaar.mp3" download data-goatcounter-click="download-heads-are-down-backingtrack-zonder-gitaar-mp3" data-goatcounter-title="Download heads-are-down-backingtrack-zonder-gitaar.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 3,7 MB</em></a>
         </div>
       </div>
     </article>
@@ -187,16 +196,16 @@ footer{overflow:hidden;padding-bottom:1.75rem}
       <div class="parts">
         <div>
         <h4>Bas</h4>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 46 kB</em></a>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 122 kB</em></a>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 4,9 MB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas-tab.pdf" download data-goatcounter-click="download-talk-to-a-screen-bas-tab-pdf" data-goatcounter-title="Download talk-to-a-screen-bas-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.musicxml" download data-goatcounter-click="download-talk-to-a-screen-bas-musicxml" data-goatcounter-title="Download talk-to-a-screen-bas.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 122 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-bas.mid" download data-goatcounter-click="download-talk-to-a-screen-bas-mid" data-goatcounter-title="Download talk-to-a-screen-bas.mid"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 3 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-bas.mp3" download data-goatcounter-click="download-talk-to-a-screen-backingtrack-zonder-bas-mp3" data-goatcounter-title="Download talk-to-a-screen-backingtrack-zonder-bas.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 4,9 MB</em></a>
         </div>
         <div>
         <h4>Gitaar</h4>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 262 kB</em></a>
-        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 4,9 MB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar-tab.pdf" download data-goatcounter-click="download-talk-to-a-screen-gitaar-tab-pdf" data-goatcounter-title="Download talk-to-a-screen-gitaar-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-gitaar.musicxml" download data-goatcounter-click="download-talk-to-a-screen-gitaar-musicxml" data-goatcounter-title="Download talk-to-a-screen-gitaar.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 262 kB</em></a>
+        <a class="dl" href="bestanden/voices/talk-to-a-screen-backingtrack-zonder-gitaar.mp3" download data-goatcounter-click="download-talk-to-a-screen-backingtrack-zonder-gitaar-mp3" data-goatcounter-title="Download talk-to-a-screen-backingtrack-zonder-gitaar.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 4,9 MB</em></a>
         </div>
       </div>
     </article>
@@ -213,16 +222,16 @@ footer{overflow:hidden;padding-bottom:1.75rem}
       <div class="parts">
         <div>
         <h4>Bas</h4>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 44 kB</em></a>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 156 kB</em></a>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.mid" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 5 kB</em></a>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-bas.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 5,0 MB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas-tab.pdf" download data-goatcounter-click="download-leave-the-race-behind-bas-tab-pdf" data-goatcounter-title="Download leave-the-race-behind-bas-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Bastab</span><em>PDF · 44 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.musicxml" download data-goatcounter-click="download-leave-the-race-behind-bas-musicxml" data-goatcounter-title="Download leave-the-race-behind-bas.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 156 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-bas.mid" download data-goatcounter-click="download-leave-the-race-behind-bas-mid" data-goatcounter-title="Download leave-the-race-behind-bas.mid"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Baslijn</span><em>MIDI · 5 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-bas.mp3" download data-goatcounter-click="download-leave-the-race-behind-backingtrack-zonder-bas-mp3" data-goatcounter-title="Download leave-the-race-behind-backingtrack-zonder-bas.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder bas</span><em>MP3 · 5,0 MB</em></a>
         </div>
         <div>
         <h4>Gitaar</h4>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar-tab.pdf" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar.musicxml" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 371 kB</em></a>
-        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-gitaar.mp3" download><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 5,0 MB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar-tab.pdf" download data-goatcounter-click="download-leave-the-race-behind-gitaar-tab-pdf" data-goatcounter-title="Download leave-the-race-behind-gitaar-tab.pdf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Gitaartab</span><em>PDF · 46 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-gitaar.musicxml" download data-goatcounter-click="download-leave-the-race-behind-gitaar-musicxml" data-goatcounter-title="Download leave-the-race-behind-gitaar.musicxml"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Voor MuseScore</span><em>MusicXML · 371 kB</em></a>
+        <a class="dl" href="bestanden/leave/leave-the-race-behind-backingtrack-zonder-gitaar.mp3" download data-goatcounter-click="download-leave-the-race-behind-backingtrack-zonder-gitaar-mp3" data-goatcounter-title="Download leave-the-race-behind-backingtrack-zonder-gitaar.mp3"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8571a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Backingtrack zonder gitaar</span><em>MP3 · 5,0 MB</em></a>
         </div>
       </div>
     </article>
@@ -231,15 +240,24 @@ footer{overflow:hidden;padding-bottom:1.75rem}
 
 <section class="wrap duo">
   <div class="box light-box">
-    <h2>Heb je meegespeeld?</h2>
-    <p>Laat het weten op Facebook: welk instrument je speelt en of je iets aan de tabs had. Zo weet ik of ik hier meer tijd in moet steken.</p>
-    <a class="btn dark" href="https://www.facebook.com/profile.php?id=61596812326567">Naar Facebook</a>
+    <h2>Even kort: wat speel jij?</h2>
+    <p>Eén klik, geen account. Zo weet ik of ik hier meer tijd in moet steken.</p>
+    <div class="poll" id="poll">
+      <button type="button" aria-pressed="false" data-goatcounter-click="poll-bas" data-goatcounter-title="Poll: Bas">Bas</button>
+      <button type="button" aria-pressed="false" data-goatcounter-click="poll-gitaar" data-goatcounter-title="Poll: Gitaar">Gitaar</button>
+      <button type="button" aria-pressed="false" data-goatcounter-click="poll-allebei" data-goatcounter-title="Poll: Allebei">Allebei</button>
+      <button type="button" aria-pressed="false" data-goatcounter-click="poll-luister-alleen" data-goatcounter-title="Poll: Ik luister alleen">Ik luister alleen</button>
+    </div>
+    <p class="thanks" id="pollThanks" hidden>Dank je! Je stem is geteld.</p>
+    <p class="small">Heb je meegespeeld? Laat het ook weten op <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>.</p>
+    <p class="small">We tellen bezoeken, downloads en stemmen met GoatCounter, zonder cookies. Je browser onthoudt alleen je stem. Meer uitleg staat in de <a href="/privacy.html">privacyverklaring</a>.</p>
   </div>
   <div class="box dark-box">
     <span class="pill">Misschien later</span>
     <h2>Je eigen nummer erin?</h2>
-    <p>Ik denk erover om dit ook voor jouw nummer te maken: upload een nummer en krijg zelf een bastab, gitaartab en backingtrack. Zou je dat gebruiken? Stuur een bericht via Facebook.</p>
-    <a class="btn acc" href="https://www.facebook.com/profile.php?id=61596812326567">Ja, dat wil ik</a>
+    <p>Ik denk erover om dit ook voor jouw nummer te maken: upload een nummer en krijg zelf een bastab, gitaartab en backingtrack. Zou je dat gebruiken?</p>
+    <button type="button" class="btn acc" id="wantUpload" data-goatcounter-click="wil-eigen-nummer" data-goatcounter-title="Ja, dat wil ik (eigen nummer)">Ja, dat wil ik</button>
+    <p class="thanks light" id="uploadThanks" hidden>Genoteerd, dank je! Ideeën of vragen? Stuur een bericht via <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>.</p>
   </div>
 </section>
 
@@ -251,5 +269,23 @@ footer{overflow:hidden;padding-bottom:1.75rem}
   </div>
 </footer>
 
+<!-- Teller zonder cookies: GoatCounter telt bezoeken, downloads, stemmen en "Ja, dat wil ik". -->
+<script data-goatcounter="https://unpluggedhearts.goatcounter.com/count" async src="count.js"></script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('#poll button'), thanks=document.getElementById('pollThanks');
+  var voted=null; try{voted=localStorage.getItem('uh-poll')}catch(e){}
+  function mark(b){btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});thanks.hidden=false}
+  btns.forEach(function(b){
+    if(voted===b.textContent)mark(b);
+    b.addEventListener('click',function(e){
+      try{if(localStorage.getItem('uh-poll')){e.stopImmediatePropagation();return}localStorage.setItem('uh-poll',b.textContent)}catch(err){}
+      mark(b);
+    },true);
+  });
+  var up=document.getElementById('wantUpload');
+  up.addEventListener('click',function(){up.hidden=true;document.getElementById('uploadThanks').hidden=false});
+})();
+</script>
 </body>
 </html>
