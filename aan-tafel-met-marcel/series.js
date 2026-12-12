@@ -8,7 +8,7 @@
    over = een korte zin over de serie */
 const SERIES = [
   { id: "lactose-glutenvrij", naam: "Lactose- en glutenvrij", over: "Lekker eten zonder lactose en zonder gluten. Altijd met tips voor wat je wel kunt nemen." },
-  { id: "makkelijk",          naam: "Makkelijk",              over: "Weinig gedoe, bijvoorbeeld met een verspakket uit de supermarkt." },
+  { id: "makkelijk",          naam: "Makkelijk",              over: "Simpele dingen met weinig gedoe, zoals een eitje bakken of pannenkoeken." },
   { id: "snel-klaar",         naam: "Snel klaar",             over: "Voor de dagen dat het vlug moet." },
   { id: "omas-keuken",        naam: "Oma's keuken",           over: "Gerechten van vroeger, zoals oma ze maakte." },
 ];
@@ -24,7 +24,7 @@ const GERECHTEN = [
     naam: "Fusilli salsa rossa met kip",
     beeld: "fusilli-salsa-rossa.jpg",
     over: "Een verspakket van Jumbo, met glutenvrije fusilli en lactosevrije room.",
-    series: ["lactose-glutenvrij", "makkelijk"],
+    series: ["lactose-glutenvrij"],
     video: "",
     recept: "#fusilli-salsa-rossa",
     status: "Video komt binnenkort op YouTube",
@@ -33,7 +33,7 @@ const GERECHTEN = [
     naam: "Goulashsoep",
     beeld: "goulashsoep.jpg",
     over: "Een warme soep van een verspakket van Albert Heijn, deze keer zonder vlees.",
-    series: ["lactose-glutenvrij", "makkelijk"],
+    series: ["lactose-glutenvrij"],
     video: "",
     recept: "",
     status: "Binnenkort: video en recept",
@@ -42,7 +42,7 @@ const GERECHTEN = [
     naam: "Beef teriyaki zonder beef, met een eitje",
     beeld: "beef-teriyaki.jpg",
     over: "Een verspakket van Albert Heijn, deze keer met een gebakken eitje in plaats van vlees.",
-    series: ["lactose-glutenvrij", "makkelijk"],
+    series: ["lactose-glutenvrij"],
     video: "",
     recept: "",
     status: "Binnenkort: video en recept",
