@@ -22,6 +22,34 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `style.css` | de opmaak, alleen van deze pagina |
 | `beelden/` | voorbeeldbeelden van video's (jpg, 640 x 360, hoogstens 40 kB) |
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
+| `draaiboek/index.html` | het contactdraaiboek om online in te vullen (zonder JavaScript), met de downloads |
+| `draaiboek/contactdraaiboek.pdf` | het contactdraaiboek om te printen (A4) |
+| `draaiboek/contactdraaiboek.png` | het contactdraaiboek als afbeelding om te delen |
+
+## Vaste link: contactdraaiboek
+
+In aflevering 1 belooft Marcel dat het contactdraaiboek hier te downloaden is. De link in de YouTube-beschrijving is:
+
+https://arkamemo.be/dagen-zonder-stroom/draaiboek/
+
+Het draaiboek bestaat in drie versies die er hetzelfde uitzien: online invullen (`draaiboek/index.html`), pdf en afbeelding. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek". Verander je het draaiboek, pas dan alle drie de versies aan.
+
+Verplaats of hernoem de map `draaiboek/` en de bestanden `contactdraaiboek.pdf` en `contactdraaiboek.png` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
+
+## Kleuren
+
+De pagina gebruikt het kanaalpalet van Dagen Zonder Stroom. Gebruik geen andere kleuren, behalve rustige grijstinten voor lijnen en bronvermeldingen.
+
+| Naam | Kleur | Waarvoor op de pagina |
+|---|---|---|
+| Nachtblauw | `#0F1B2D` | kop, tekst, achtergrond op een donker toestel |
+| Avondblauw | `#1C2E4A` | huizen in de kop, links, vlakken op een donker toestel |
+| Signaalgeel | `#FFB020` | het verlichte raam, de downloadknop, accentstrepen, links op een donker toestel |
+| Kaarsoranje | `#F2762E` | de downloadknop als je erover gaat |
+| Crème | `#F5F1E8` | achtergrond op een licht toestel, tekst op een donker toestel |
+| Veilig-groen | `#2FA36B` | vrij, voor goed nieuws of "veilig" |
+
+De kleuren staan als variabelen bovenaan `style.css`. Pas ze daar aan, niet los in de pagina. Gebruik signaalgeel en kaarsoranje niet voor tekst op een lichte achtergrond: dat is slecht leesbaar. Het kanaal gebruikt het lettertype Inter, maar de pagina laadt geen lettertypes (zie Regels): ze gebruikt het lettertype van het toestel.
 
 In `index.html` staan zeven vulplekken, elk met een voorbeeld in commentaar:
 

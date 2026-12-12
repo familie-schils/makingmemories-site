@@ -1,19 +1,24 @@
 /* Dagen zonder stroom. Alleen voor deze map; los van de stijl van Arkamemo.
    Bewust licht: geen webfont, geen JavaScript, geen achtergrondbeelden. */
 :root{
-  --nacht:#14262f;
-  --lamp:#ffc940;
-  --grond:#fff;
-  --vlak:#edf2f3;
-  --inkt:#14262f;
-  --zacht:#47606b;
-  --lijn:#a9bcc3;
-  --link:#0b5670;
+  /* Kanaalpalet (zie LEESMIJ.md): nachtblauw #0F1B2D, avondblauw #1C2E4A,
+     signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8, veilig-groen #2FA36B. */
+  --nacht:#0F1B2D;
+  --avond:#1C2E4A;
+  --lamp:#FFB020;
+  --kaars:#F2762E;
+  --groen:#2FA36B;
+  --grond:#F5F1E8;
+  --vlak:#fff;
+  --inkt:#0F1B2D;
+  --zacht:#4a5568;
+  --lijn:#c9c2b2;
+  --link:#1C2E4A;
   color-scheme:light dark;
 }
 /* Donker toestel: donkere pagina. Aangenamer in een donkere kamer. */
 @media screen and (prefers-color-scheme:dark){
-  :root{--grond:#0d1a20;--vlak:#182a33;--inkt:#edf2f3;--zacht:#a9bcc3;--lijn:#3d5662;--link:#8fd3ea}
+  :root{--grond:#0F1B2D;--vlak:#1C2E4A;--inkt:#F5F1E8;--zacht:#b9c2cf;--lijn:#34496a;--link:#FFB020}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -30,6 +35,11 @@ h1{margin:0 0 1rem;font-size:clamp(2.6rem,12vw,5.2rem);line-height:.98;letter-sp
 /* Smal scherm: de straat schuift op, zodat het verlichte raam in beeld blijft. */
 .huizen{width:max(100%,44rem);max-width:none;height:auto;margin:2rem 0 0 calc((100% - max(100%,44rem)) * .56)}
 
+.straat.klein{padding-bottom:2rem}
+.straat.klein h1{font-size:clamp(2.2rem,9vw,3.6rem)}
+.terug{margin:0 0 .8rem!important;font-size:1rem!important}
+.terug a{color:var(--lamp)}
+
 .binnenkort{margin:2rem 0;padding-left:1rem;border-left:.4rem solid var(--lamp);font-size:1.25rem;font-weight:700}
 section{padding:1.5rem 0}
 h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.015em;margin:0 0 1rem}
@@ -38,12 +48,13 @@ p{margin:0 0 1rem}
 li{margin-bottom:.5rem}
 
 /* Inhoud */
+.inhoud{margin-top:2rem}
 .inhoud ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--lijn)}
 .inhoud li{margin:0;border-bottom:1px solid var(--lijn)}
 .inhoud a{display:block;padding:.75rem 0;font-weight:700}
 
 /* Video's: gewone link met voorbeeldbeeld */
-.videos{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.videos{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 .videos li{margin:0}
 .videos a{display:block;font-weight:700}
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.5rem}
@@ -59,23 +70,98 @@ li{margin-bottom:.5rem}
 .nummers th,.nummers td{text-align:left;vertical-align:top;padding:.7rem .75rem .7rem 0;border-bottom:1px solid var(--lijn);font-weight:400}
 .nummers td{font-weight:800;font-size:1.3rem;text-align:right;padding-right:0;white-space:nowrap}
 
+/* Contactdraaiboek op de hoofdpagina */
+.draaiboek{border-left:.4rem solid var(--lamp);padding-left:1rem;margin-top:1.5rem}
+.videos .video{display:block;font-weight:700}
+.binnenkort-klein{font-weight:700;color:var(--inkt)!important}
+.disclaimer{color:var(--zacht);font-size:1rem;border-top:1px solid var(--lijn);padding-top:1rem}
+
 .bron{color:var(--zacht);font-size:1rem}
 .volg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.8rem}
 
 footer{border-top:1px solid var(--lijn);margin-top:2rem;padding:1.25rem 0 2rem;font-size:1rem}
 footer p{margin:0}
 
+/* ===== Contactdraaiboek (draaiboek/index.html): het A4-blad, invulbaar zonder JavaScript ===== */
+.draaiboekpagina .terug a{color:var(--link)}
+.draaiboekpagina .scherm .terug{margin-top:1.5rem!important}
+.downloads{list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.downloads li{margin:0}
+.downloads a{display:inline-block;background:var(--lamp);color:#0F1B2D;font-weight:800;text-decoration:none;padding:.7rem 1.1rem;border-radius:.4rem}
+.downloads a:hover{background:var(--kaars)}
+/* Het blad blijft altijd wit met nachtblauw, ook op een donker toestel: het is papier. */
+.blad{color-scheme:light;background:#fff;color:#0F1B2D;max-width:52rem;margin:0 auto 1.5rem;padding:2rem 2.2rem 1.4rem;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1rem;line-height:1.4;box-shadow:0 1px 6px rgba(15,27,45,.15)}
+.blad p{margin:0}
+.blad section{padding:0;margin-top:1.2rem}
+.blad-kop{display:flex;align-items:center;gap:1rem;padding-bottom:.9rem;border-bottom:.3rem solid #FFB020}
+.blad-kop svg{width:4rem;height:4rem;flex:none}
+.blad h1{font-size:2rem;margin:0;letter-spacing:-.02em;line-height:1.05}
+.blad .sub{margin-top:.2rem}
+.blad .kanaal{margin-left:auto;text-align:right;font-size:.85rem;line-height:1.3}
+.blad-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-top:1rem}
+.blad-intro p{max-width:32rem}
+.blad h2{font-size:1.3rem;margin:0 0 .3rem;display:flex;align-items:center;gap:.6rem;letter-spacing:0}
+.blad .nr{display:inline-flex;width:1.8rem;height:1.8rem;border-radius:50%;border:.15rem solid #FFB020;align-items:center;justify-content:center;font-size:1rem;flex:none}
+.blad .uitleg{font-size:.92rem;color:#3a4658;margin:0 0 .5rem 2.4rem}
+.blad .twee{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.blad .kaart{border:1px solid #9AA3AF;border-radius:.5rem;padding:.6rem .8rem .4rem}
+.blad h3{font-size:1rem;margin:0}
+.blad .s{font-size:.85rem;color:#3a4658}
+.blad .veld{display:flex;align-items:flex-end;gap:.5rem;white-space:nowrap;margin-top:.2rem}
+.blad input{flex:1;min-width:0;width:100%;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid #9AA3AF;border-radius:0;height:1.9rem;padding:0 .25rem}
+.blad input:focus{outline:none;background:#FFF6E0;border-bottom-color:#0F1B2D}
+.invultabel{width:100%;border-collapse:collapse;table-layout:fixed}
+.invultabel th{text-align:left;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#3a4658;padding:0 .4rem .25rem 0;border-bottom:2px solid #0F1B2D}
+.invultabel td{padding:0 .4rem 0 0;border-bottom:1px solid #9AA3AF}
+.invultabel input{border-bottom:0;height:2rem}
+.blad-nummers{display:flex;gap:1rem;align-items:flex-end;margin-top:1.1rem}
+.blad-nummers .vast{white-space:nowrap}
+.blad-nummers .veld{flex:1}
+.blad .tip{border-left:.25rem solid #2FA36B;padding:.35rem .8rem;margin-top:1rem;font-size:.92rem}
+.blad .tip b{color:#2FA36B}
+.blad-voet{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem;padding:.5rem 0 0;border-top:1px solid #9AA3AF;font-size:.78rem;color:#3a4658}
+.blad a{color:inherit}
+
+/* Smal scherm: kaarten onder elkaar, elke tabelrij wordt een klein blok met labels. */
+@media screen and (max-width:40rem){
+  .blad{padding:1.2rem 1rem 1rem;box-shadow:none}
+  .blad-kop{flex-wrap:wrap}
+  .blad-kop svg{width:3rem;height:3rem}
+  .blad h1{font-size:1.6rem}
+  .blad .kanaal{margin-left:0;text-align:left;flex-basis:100%}
+  .blad-intro,.blad-nummers{flex-direction:column;align-items:stretch;gap:.6rem}
+  .blad .twee{grid-template-columns:1fr}
+  .blad .uitleg{margin-left:0}
+  .invultabel colgroup,.invultabel thead{display:none}
+  .invultabel,.invultabel tbody,.invultabel tr,.invultabel td{display:block;width:100%}
+  .invultabel tr{border:1px solid #9AA3AF;border-radius:.5rem;padding:.3rem .7rem .5rem;margin-bottom:.6rem}
+  .invultabel td{display:flex;align-items:flex-end;gap:.5rem;border:0;padding:0}
+  .invultabel td::before{content:attr(data-label);white-space:nowrap;font-size:.9rem}
+  .invultabel input{border-bottom:1px solid #9AA3AF}
+  .blad-voet{flex-direction:column;gap:.2rem}
+}
+
 /* Afdrukken: zwart op wit, zonder beelden, met het adres achter elke bron */
 @media print{
   @page{margin:1.6cm}
-  :root{--grond:#fff;--vlak:#fff;--inkt:#000;--zacht:#000;--lijn:#777;--link:#000}
+  :root{--grond:#fff;--vlak:#fff;--inkt:#000;--zacht:#000;--lijn:#777;--link:#000;--lamp:#000}
   body{font-size:11.5pt}
   .wrap{max-width:none;padding:0}
   .straat{background:none;color:#000;padding:0}
   h1{font-size:26pt}
   .straat p{font-size:12pt}
-  .huizen,.inhoud,#videos,.volg,footer{display:none}
+  .huizen,.inhoud,#videos,.volg,footer,.terug{display:none}
+  .draaiboek{border-left:2pt solid #000}
+  .downloads{display:none}
+  .draaiboek .bron::before{content:"Online invullen of downloaden: https://arkamemo.be/dagen-zonder-stroom/draaiboek/";display:block;color:#000;font-weight:700;margin-bottom:.5em}
   h2,h3{break-after:avoid}
   li,tr{break-inside:avoid}
   .bron a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
+  /* Draaiboek: alleen het blad, op één A4 */
+  .draaiboekpagina .scherm{display:none}
+  .blad-voet{display:flex!important}
+  html.dbk{font-size:11.5px}
+  html.dbk body{font-size:1rem}
+  .blad{box-shadow:none;max-width:none;margin:0;padding:0}
+  .blad .kaart,.blad-kop,.blad-nummers{break-inside:avoid}
 }
