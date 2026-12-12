@@ -27,16 +27,15 @@
 
 <header class="tafel">
   <svg class="bestek" viewBox="0 0 40 220" aria-hidden="true"><path d="M6 4v52c0 12 5 18 10 20l-3 128c0 16 14 16 14 0l-3-128c5-2 10-8 10-20V4h-5v46h-5V4h-8v46h-5V4z"/></svg>
-  <div class="bord"><div class="bord-binnen"><h1><span>Aan tafel </span><span>met Marcel</span></h1></div></div>
+  <div class="bord"><div class="bord-binnen"><h1><span class="h1-klein">Aan tafel met </span><span class="h1-naam">Marcel</span></h1></div></div>
   <svg class="bestek" viewBox="0 0 40 220" aria-hidden="true"><path d="M14 4c14 10 18 60 14 108h-5l4 92c0 16-14 16-14 0z"/></svg>
 </header>
 
 <main class="wrap">
 
   <div class="intro">
-    <p class="groot">Marcel kookt, jij schuift aan. Op dit kookkanaal is alles gluten- en lactosevrij.</p>
-    <!-- Haal deze regel weg zodra de eerste video of het eerste recept erop staat. -->
-    <p class="binnenkort">De eerste video's en recepten komen hier binnenkort.</p>
+    <p class="groot">Marcel kookt, jij schuift aan. Gewoon koken in een gewone keuken, lactose- en glutenvrij.</p>
+    <ul class="labels" aria-label="Kenmerken"><li>Lactosevrij</li><li>Glutenvrij</li></ul>
   </div>
 
   <!-- =====================================================================
@@ -49,6 +48,29 @@
 
 
   <!-- VUL: video's -->
+  <section id="videos">
+    <h2>Video's</h2>
+    <p class="uitleg">Elke week komt er een nieuwe video op YouTube. Het recept zet Marcel hier erbij zodra de video er is.</p>
+    <ul class="videos">
+      <!-- LINK VOLGT: zodra video 3 op YouTube staat, de <div class="video-beeld"> vervangen door
+           <a href="[link naar de video]"> ... </a> zoals in het voorbeeld hieronder. -->
+      <li>
+        <div class="video-beeld"><img src="beelden/fusilli-salsa-rossa.jpg" width="640" height="360" alt="" loading="lazy">Fusilli salsa rossa met kip</div>
+        <p>Een verspakket van Jumbo, met glutenvrije fusilli en lactosevrije room. <a href="#fusilli-salsa-rossa">Naar het recept</a></p>
+        <p class="status">Video komt binnenkort op YouTube</p>
+      </li>
+      <li>
+        <div class="video-beeld"><img src="beelden/goulashsoep.jpg" width="640" height="360" alt="" loading="lazy">Goulashsoep</div>
+        <p>Een warme soep van een verspakket van Albert Heijn, deze keer zonder vlees.</p>
+        <p class="status">Binnenkort: video en recept</p>
+      </li>
+      <li>
+        <div class="video-beeld"><img src="beelden/beef-teriyaki.jpg" width="640" height="360" alt="" loading="lazy">Beef teriyaki zonder beef, met een eitje</div>
+        <p>Een verspakket van Albert Heijn, deze keer met een gebakken eitje in plaats van vlees.</p>
+        <p class="status">Binnenkort: video en recept</p>
+      </li>
+    </ul>
+  </section>
   <!-- VOORBEELD video's (een <li> per video; nieuwste eerst)
   <section id="videos">
     <h2>Video's</h2>
@@ -63,6 +85,43 @@
 
 
   <!-- VUL: recepten -->
+  <section id="recepten">
+    <h2>Recepten</h2>
+    <article class="recept" id="fusilli-salsa-rossa">
+      <h3>Fusilli salsa rossa met kip</h3>
+      <p class="feiten">Met het verspakket Fusilli salsa rossa van Jumbo. Het pakket is voor 4 personen, met 300 g fusilli. Marcel kookte 250 g fusilli voor 2 personen. Lactose- en glutenvrij.</p>
+      <div class="recept-delen">
+        <div>
+          <h4>Ingrediënten</h4>
+          <ul>
+            <li>Jumbo verspakket Fusilli salsa rossa (groenten zoals courgette, tomaat, sperziebonen, paprika en ui, met een kruidenmix)</li>
+            <li>kipfilethaasjes</li>
+            <li>glutenvrije fusilli (Marcel gebruikt die van Jumbo, ongeveer 250 g voor 2 personen)</li>
+            <li>125 ml Balade crème culinaire 0% lactose, of een andere lactosevrije room</li>
+            <li>knoflook</li>
+            <li>olie</li>
+            <li>150 ml water</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Bereiding</h4>
+          <ol>
+            <li>Bak de kip in olie. Geen boter: boter bevat lactose.</li>
+            <li>Snijd de groenten klein en bak ze ongeveer 12 minuten mee.</li>
+            <li>Kook de glutenvrije fusilli 10 à 12 minuten.</li>
+            <li>Voeg de tomaat, 150 ml water en de kruiden toe.</li>
+            <li>Roer de lactosevrije crème erdoor en laat het daarna niet meer koken.</li>
+          </ol>
+          <p class="tip">Andere lactosevrije room kan ook, bijvoorbeeld Arla Lactofree crème fraîche, Blue Band kookroom lactosevrij of MinusL slagroom lactosevrij.</p>
+        </div>
+      </div>
+      <div class="allergenen">
+        <h4>Allergenen</h4>
+        <p>Bevat: melk. De crème is lactosevrij, maar het blijft een melkproduct. Let op bij: het verspakket, want op dit pakket staat niet duidelijk of er gluten of lactose in zit. Lees altijd de verpakking, recepten kunnen veranderen.</p>
+      </div>
+    </article>
+    <!-- Goulashsoep (video 2) en beef teriyaki (video 1): recept erbij zetten in de week dat de video op YouTube komt, na controle door Marcel. -->
+  </section>
   <!-- VOORBEELD recepten (een <article> per recept; allergenen eerst laten nakijken door Marcel)
   <section id="recepten">
     <h2>Recepten</h2>
@@ -95,6 +154,10 @@
 
 
   <!-- VUL: over het kanaal -->
+  <section id="over" class="tekst">
+    <h2>Over het kanaal</h2>
+    <p>Gewoon koken in een gewone keuken. Marcel maakt eenvoudige maaltijden, stap voor stap, ook voor wie alleen eet. Met extra aandacht voor lactose- en glutenvrij eten. Smakelijk eten, en zorg goed voor jezelf.</p>
+  </section>
   <!-- VOORBEELD over het kanaal
   <section id="over" class="tekst">
     <h2>Over het kanaal</h2>
@@ -104,6 +167,14 @@
 
 
   <!-- VUL: volg het kanaal -->
+  <section id="volg" class="volg">
+    <h2>Volg het kanaal</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/@aantafelmetmarcel">YouTube</a></li>
+      <li><a href="https://www.facebook.com/aantafelmetmarcel">Facebook</a></li>
+      <li><a href="https://www.instagram.com/aantafelmetmarcel/">Instagram</a></li>
+    </ul>
+  </section>
   <!-- VOORBEELD volg het kanaal (alleen kanalen die echt bestaan)
   <section id="volg" class="volg">
     <h2>Volg het kanaal</h2>

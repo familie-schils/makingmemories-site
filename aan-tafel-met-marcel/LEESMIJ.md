@@ -33,6 +33,32 @@ In `index.html` staan vier vulplekken, elk met een voorbeeld in commentaar:
 
 Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen [vierkante haken]. Het voorbeeld zelf blijft staan voor de volgende keer. Een vak zonder inhoud blijft in commentaar, zodat bezoekers geen leeg vak zien. Staat de eerste video of het eerste recept erop, haal dan de regel "binnenkort" weg.
 
+## Merkkleuren (vast, goedgekeurd door Marcel)
+
+De kleuren van Aan Tafel Met Marcel komen uit het bordeaux logo en de banners (Facebook, Instagram, YouTube). Gebruik op deze pagina alleen deze kleuren. Geen blauw: dat was het eerste raamwerk. Houd ze los van de kleuren van Arkamemo.
+
+| Naam in `style.css` | Kleur | Waarvoor |
+|---|---|---|
+| `--bordeaux` | `#801828` | hoofdkleur: koppen, labels, links, ruit van het tafelkleed |
+| `--bordeaux-diep` | `#5e1019` | links bij hover |
+| `--room` | `#f6eee2` | achtergrond (roomwit) |
+| `--roze` | `#e2bebe` | lichte ruit van het tafelkleed |
+| `--bruin` | `#3b2a20` | tekst, bestek, de naam "Marcel" |
+| `--wit` | `#ffffff` | het bord |
+| `--zacht` | `#6a5546` | rustige tekst |
+| `--lijn` | `#dccdbe` | lijnen, binnenrand van het bord |
+| `--vlak` | `#efe3d3` | licht vlak, bv. allergenen |
+
+Stijl zoals de banners: "AAN TAFEL MET" in hoofdletters in bordeaux, "Marcel" schuin en vet in bruin, labels LACTOSEVRIJ en GLUTENVRIJ als bordeaux pil, geblokt tafelkleed in bordeaux en roze. Schrijf altijd "lactose- en glutenvrij".
+
+## Video's en recepten: 1 per week
+
+De video's komen een voor een op YouTube, 1 per week: eerst video 3 (fusilli salsa rossa), dan video 2 (goulashsoep), dan video 1 (beef teriyaki).
+
+- Een video die nog niet op YouTube staat, krijgt geen link, maar een `<div class="video-beeld">` met de regel "Video komt binnenkort op YouTube" of "Binnenkort: video en recept".
+- Het recept komt erbij in de week dat de video online komt, en pas als Marcel het heeft nagekeken.
+- Staat de video op YouTube, vervang dan de `<div class="video-beeld">` door een `<a href="...">` met de echte link, en zet in het recept een link "Bekijk de video".
+
 ## Regels
 
 - Allergenen: laat Marcel de ingrediënten en de allergenen van elk recept nakijken voordat het online komt. Altijd, ook bij een kleine wijziging. Zet in de pull request dat hij het nagekeken heeft.
