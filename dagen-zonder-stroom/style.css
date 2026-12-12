@@ -141,6 +141,9 @@ footer p{margin:0}
   .blad-voet{flex-direction:column;gap:.2rem}
 }
 
+/* Lijstjes: reclameregel bij affiliatelinks */
+.reclame{font-size:1rem;color:var(--zacht);border-left:.25rem solid var(--lijn);padding-left:.8rem}
+
 /* Lijstjes per aflevering: inklapbaar zonder JavaScript */
 .lijst details{margin-top:.5rem}
 .lijst summary{display:inline-block;cursor:pointer;font-weight:800;background:var(--lamp);color:#0F1B2D;padding:.55rem 1rem;border-radius:.4rem;list-style:none}
