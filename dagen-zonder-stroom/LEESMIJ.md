@@ -75,16 +75,9 @@ Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tusse
 
 ## Vindbaar maken
 
-Zolang de pagina leeg is, staat ze op `noindex` en niet in de sitemap. Staat er minstens één echte video of één vak met bron op en is Marcel akkoord, doe dan in één pull request:
+Sinds 12 december 2026 is de pagina vindbaar (Marcel akkoord): de regel `noindex` is weg en `/sitemap.xml` bevat de hoofdpagina en `draaiboek/`. Komt er een nieuwe pagina in deze map bij, voeg die dan op dezelfde manier toe aan `/sitemap.xml`, voor `</urlset>`, en wijzig daar verder niets.
 
-1. Haal de regel `<meta name="robots" content="noindex">` weg, met het commentaar erboven.
-2. Voeg in `/sitemap.xml` voor `</urlset>` dit toe, en wijzig daar verder niets:
-
-```xml
-  <url>
-    <loc>https://arkamemo.be/dagen-zonder-stroom/</loc>
-  </url>
-```
+Houd per pagina een eigen `<title>` (hoogstens 60 tekens) en een `description` (hoogstens 160 tekens) die zegt wat erop staat.
 
 ## Controle voor elke pull request
 
