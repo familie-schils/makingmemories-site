@@ -2,21 +2,24 @@
 @font-face{font-family:"Lora";src:url("lora.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{
-  --doek:#1f4690;       /* blauw van de keukenhanddoek */
-  --doek-diep:#15326a;
-  --wit:#fff;
-  --servet:#eef2fa;     /* licht vlak */
-  --inkt:#1c2436;
-  --zacht:#4c566b;
-  --lijn:#c3cee4;
+  /* Merkkleuren Aan Tafel Met Marcel: zie LEESMIJ.md, "Merkkleuren". */
+  --bordeaux:#801828;      /* hoofdkleur, uit logo en banners */
+  --bordeaux-diep:#5e1019; /* donkerder, voor hover */
+  --room:#f6eee2;          /* achtergrond, roomwit */
+  --roze:#e2bebe;          /* lichte ruit van het tafelkleed */
+  --bruin:#3b2a20;         /* tekst, bestek, "Marcel" */
+  --wit:#fff;              /* bord */
+  --zacht:#6a5546;         /* rustige tekst */
+  --lijn:#dccdbe;          /* lijnen, rand van het bord */
+  --vlak:#efe3d3;          /* licht vlak, bv. allergenen */
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wit);color:var(--inkt);font-family:"Lora",Georgia,serif;font-size:1.125rem;line-height:1.6}
-a{color:var(--doek);text-underline-offset:.18em}
-a:hover{color:var(--doek-diep)}
-:focus-visible{outline:3px solid var(--doek);outline-offset:3px}
+body{margin:0;background:var(--room);color:var(--bruin);font-family:"Lora",Georgia,serif;font-size:1.125rem;line-height:1.6}
+a{color:var(--bordeaux);text-underline-offset:.18em}
+a:hover{color:var(--bordeaux-diep)}
+:focus-visible{outline:3px solid var(--bordeaux);outline-offset:3px}
 img,svg{display:block;max-width:100%}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
 
@@ -24,36 +27,37 @@ img,svg{display:block;max-width:100%}
 .tafel{
   display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,3vw,2.5rem);
   padding:clamp(2rem,6vw,4rem) .75rem;overflow:hidden;
-  background-color:var(--wit);
-  background-image:
-    repeating-linear-gradient(0deg,rgba(31,70,144,.55) 0 1.5rem,transparent 1.5rem 3rem),
-    repeating-linear-gradient(90deg,rgba(31,70,144,.55) 0 1.5rem,transparent 1.5rem 3rem);
+  /* geblokt tafelkleed in bordeaux en roze, zoals op de banners */
+  background-color:var(--roze);
+  background-image:conic-gradient(var(--bordeaux) 25%,transparent 0 50%,var(--bordeaux) 0 75%,transparent 0);
+  background-size:3rem 3rem;
+  border-bottom:.5rem solid var(--bruin);
 }
 .bord{
   flex:none;width:min(72vw,30rem);aspect-ratio:1;border-radius:50%;
   display:grid;place-items:center;text-align:center;background:var(--wit);
-  box-shadow:0 .4rem 1.4rem rgba(16,32,70,.4);
+  box-shadow:0 .4rem 1.4rem rgba(59,42,32,.45);
   border:clamp(1.1rem,4vw,2.6rem) solid var(--wit);
 }
 .bord-binnen{width:100%;height:100%;border-radius:50%;border:2px solid var(--lijn);display:grid;place-items:center}
-h1{margin:0;font-size:clamp(1.9rem,8.2vw,3.9rem);line-height:1.08;letter-spacing:-.015em;color:var(--doek-diep)}
+h1{margin:0;font-size:clamp(1.9rem,8.2vw,3.9rem);line-height:1.08;letter-spacing:-.015em;color:var(--bruin)}
 h1 span{display:block}
-.bestek{flex:none;width:clamp(1.7rem,6vw,3.2rem);height:auto;fill:var(--wit);stroke:var(--doek-diep);stroke-width:1.5}
+.bestek{flex:none;width:clamp(1.7rem,6vw,3.2rem);height:auto;fill:var(--wit);stroke:var(--bruin);stroke-width:1.5}
 
 /* Tekst */
 .intro{padding:2.5rem 0 1rem;max-width:38rem;margin:0 auto}
 .intro p{margin:0 0 1rem}
 .intro .groot{font-size:1.4rem;line-height:1.4}
-.binnenkort{border-top:2px solid var(--doek);border-bottom:2px solid var(--doek);padding:1rem 0;font-weight:700;color:var(--doek-diep)}
+.binnenkort{border-top:2px solid var(--bordeaux);border-bottom:2px solid var(--bordeaux);padding:1rem 0;font-weight:700;color:var(--bordeaux)}
 section{padding:2rem 0}
-h2{font-size:1.9rem;line-height:1.2;margin:0 0 1.2rem;color:var(--doek-diep)}
+h2{font-size:1.9rem;line-height:1.2;margin:0 0 1.2rem;color:var(--bordeaux)}
 h3{font-size:1.35rem;line-height:1.3;margin:0 0 .6rem}
 h4{font-size:1.1rem;margin:1.2rem 0 .4rem}
 
 /* Video's: gewone link met voorbeeldbeeld */
 .videos{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
 .videos a{display:block;font-weight:700}
-.videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--servet);margin-bottom:.6rem}
+.videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.6rem}
 .videos p{margin:.25rem 0 0;color:var(--zacht);font-size:1rem}
 
 /* Recepten */
@@ -63,7 +67,7 @@ h4{font-size:1.1rem;margin:1.2rem 0 .4rem}
 @media (min-width:48rem){.recept-delen{grid-template-columns:17rem 1fr}}
 .recept ul,.recept ol{margin:0;padding-left:1.3rem}
 .recept li{margin-bottom:.4rem}
-.allergenen{background:var(--servet);padding:1rem 1.2rem;margin-top:1.4rem}
+.allergenen{background:var(--vlak);padding:1rem 1.2rem;margin-top:1.4rem}
 .allergenen h4{margin-top:0}
 .allergenen p{margin:0}
 
