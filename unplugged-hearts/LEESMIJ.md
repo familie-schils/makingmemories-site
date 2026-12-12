@@ -7,12 +7,12 @@ Voor de Claude-sessie van het muziekproject "Unplugged Hearts". De pagina staat 
 
 ## Waar je werkt
 
-- Repo: `familie-schils/makingmemories-site` (GitHub Pages). De branch `main` staat meteen live.
+- Repo: `familie-schils/makingmemories-site`. Wat op `main` komt, staat enkele minuten later live (hosting: zie `README.md` in de hoofdmap).
 - Wijzig alleen bestanden in de map `unplugged-hearts/`. Enige uitzondering: `sitemap.xml`, één keer, zie "Vindbaar maken".
 - Raak nooit `CNAME` of andere bestanden aan. Ze horen bij Arkamemo of bij een ander kanaal.
 - Werk op een eigen branch en open een pull request. Merge niet zelf: de regisseur van Arkamemo kijkt na en merget, of Marcel zelf.
 - Deze repo is openbaar. Zet hier en in het HTML-commentaar niets vertrouwelijks: geen wachtwoorden, sleutels, privégegevens of onuitgebrachte muziek en teksten.
-- Laat het blokje met `published: false` bovenaan dit bestand staan. Daardoor maakt GitHub Pages er geen webpagina van.
+- Laat het blokje met `published: false` bovenaan dit bestand staan. Daardoor wordt het op GitHub Pages geen webpagina; Cloudflare Pages slaat `.md`-bestanden altijd over. Zet zo'n blokje nooit in een HTML-bestand.
 
 ## Wat waar komt
 
