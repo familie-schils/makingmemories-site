@@ -1,0 +1,13 @@
+# Alleen voor Cloudflare Pages. GitHub Pages slaat dit bestand over.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'
+  Strict-Transport-Security: max-age=2592000
+
+# Het tijdelijke adres en de voorbeelden van andere branches: niet in zoekmachines.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:versie.:project.pages.dev/*
+  X-Robots-Tag: noindex
