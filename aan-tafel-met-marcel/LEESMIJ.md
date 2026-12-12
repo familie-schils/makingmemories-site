@@ -77,6 +77,7 @@ De video's komen een voor een op YouTube, 1 per week: eerst video 3 (fusilli sal
 ## Regels
 
 - Allergenen: laat Marcel de ingrediënten en de allergenen van elk recept nakijken voordat het online komt. Altijd, ook bij een kleine wijziging. Zet in de pull request dat hij het nagekeken heeft.
+- Noem een gerecht pas lactosevrij of glutenvrij als Marcel dat van elk product op de verpakking heeft nagekeken, ook van het verspakket en de zakjes erin. Is één product niet zeker, zeg dan welke producten het wel zijn en dat de rest niet zeker is.
 - Lactosevrij is niet hetzelfde als melkvrij. Zit er een lactosevrij melkproduct in, vermeld dan melk bij de allergenen.
 - Verzin niets: geen recepten, hoeveelheden, links, aantallen of data die niet van Marcel komen.
 - Video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden.

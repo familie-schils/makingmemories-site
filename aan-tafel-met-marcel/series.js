@@ -7,7 +7,7 @@
    naam = zoals bezoekers het lezen
    over = een korte zin over de serie */
 const SERIES = [
-  { id: "lactose-glutenvrij", naam: "Lactose- en glutenvrij", over: "Lekker eten zonder lactose en zonder gluten. Altijd met tips voor wat je wel kunt nemen." },
+  { id: "lactose-glutenvrij", naam: "Lactose- en glutenvrij", over: "Koken met lactosevrije en glutenvrije producten, met tips voor wat je wel kunt nemen. Lees altijd zelf de verpakking: niet van elk product is het zeker." },
   { id: "makkelijk",          naam: "Makkelijk",              over: "Simpele dingen met weinig gedoe, zoals een eitje bakken of pannenkoeken." },
   { id: "snel-klaar",         naam: "Snel klaar",             over: "Voor de dagen dat het vlug moet." },
   { id: "omas-keuken",        naam: "Oma's keuken",           over: "Gerechten van vroeger, zoals oma ze maakte." },
@@ -32,7 +32,7 @@ const GERECHTEN = [
   {
     naam: "Goulashsoep",
     beeld: "goulashsoep.jpg",
-    over: "Een warme soep van een verspakket van Albert Heijn, deze keer zonder vlees.",
+    over: "Een warme soep van een verspakket van Albert Heijn, deze keer zonder vlees. Of het pakket lactose- en glutenvrij is, kijken we nog na.",
     series: ["lactose-glutenvrij"],
     video: "",
     recept: "",
@@ -41,7 +41,7 @@ const GERECHTEN = [
   {
     naam: "Beef teriyaki zonder beef, met een eitje",
     beeld: "beef-teriyaki.jpg",
-    over: "Een verspakket van Albert Heijn, deze keer met een gebakken eitje in plaats van vlees.",
+    over: "Een verspakket van Albert Heijn, deze keer met een gebakken eitje in plaats van vlees. Of het pakket lactose- en glutenvrij is, kijken we nog na.",
     series: ["lactose-glutenvrij"],
     video: "",
     recept: "",
