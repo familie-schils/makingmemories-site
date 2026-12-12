@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aan tafel met Marcel – koken zonder gluten en lactose</title>
-<meta name="description" content="Aan tafel met Marcel is een kookkanaal waar alles gluten- en lactosevrij is.">
+<title>Aan tafel met Marcel – gewoon koken, in series</title>
+<meta name="description" content="Aan tafel met Marcel: gewoon koken in een gewone keuken, in series zoals lactose- en glutenvrij, makkelijk, snel klaar en oma's keuken.">
 <!-- Zolang de pagina leeg is, blijft noindex staan. Zie LEESMIJ.md. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#801828">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Aan tafel met Marcel">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Aan tafel met Marcel">
-<meta property="og:description" content="Een kookkanaal waar alles gluten- en lactosevrij is.">
+<meta property="og:description" content="Gewoon koken in een gewone keuken, in series: lactose- en glutenvrij, makkelijk, snel klaar en oma's keuken.">
 <meta property="og:url" content="https://arkamemo.be/aan-tafel-met-marcel/">
 <meta property="og:image" content="https://arkamemo.be/aan-tafel-met-marcel/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
@@ -34,8 +34,7 @@
 <main class="wrap">
 
   <div class="intro">
-    <p class="groot">Marcel kookt, jij schuift aan. Gewoon koken in een gewone keuken, lactose- en glutenvrij.</p>
-    <ul class="labels" aria-label="Kenmerken"><li>Lactosevrij</li><li>Glutenvrij</li></ul>
+    <p class="groot">Marcel kookt, jij schuift aan. Gewoon koken in een gewone keuken, in series: van lactose- en glutenvrij tot snel klaar en oma's keuken.</p>
   </div>
 
   <!-- =====================================================================
@@ -47,41 +46,14 @@
        ===================================================================== -->
 
 
-  <!-- VUL: video's -->
-  <section id="videos">
-    <h2>Video's</h2>
-    <p class="uitleg">Elke week komt er een nieuwe video op YouTube. Het recept zet Marcel hier erbij zodra de video er is.</p>
-    <ul class="videos">
-      <!-- LINK VOLGT: zodra video 3 op YouTube staat, de <div class="video-beeld"> vervangen door
-           <a href="[link naar de video]"> ... </a> zoals in het voorbeeld hieronder. -->
-      <li>
-        <div class="video-beeld"><img src="beelden/fusilli-salsa-rossa.jpg" width="640" height="360" alt="" loading="lazy">Fusilli salsa rossa met kip</div>
-        <p>Een verspakket van Jumbo, met glutenvrije fusilli en lactosevrije room. <a href="#fusilli-salsa-rossa">Naar het recept</a></p>
-        <p class="status">Video komt binnenkort op YouTube</p>
-      </li>
-      <li>
-        <div class="video-beeld"><img src="beelden/goulashsoep.jpg" width="640" height="360" alt="" loading="lazy">Goulashsoep</div>
-        <p>Een warme soep van een verspakket van Albert Heijn, deze keer zonder vlees.</p>
-        <p class="status">Binnenkort: video en recept</p>
-      </li>
-      <li>
-        <div class="video-beeld"><img src="beelden/beef-teriyaki.jpg" width="640" height="360" alt="" loading="lazy">Beef teriyaki zonder beef, met een eitje</div>
-        <p>Een verspakket van Albert Heijn, deze keer met een gebakken eitje in plaats van vlees.</p>
-        <p class="status">Binnenkort: video en recept</p>
-      </li>
-    </ul>
+  <!-- SERIES: de inhoud komt uit series.js (twee lijsten: SERIES en GERECHTEN).
+       Een serie of gerecht toevoegen doe je daar, niet hier. Zie LEESMIJ.md, "Series". -->
+  <section id="series">
+    <h2>Series</h2>
+    <p class="uitleg">Elke week komt er een nieuwe video op YouTube. Kies een serie en zie alle gerechten. Een gerecht kan in meer dan een serie staan.</p>
+    <div id="series-inhoud"></div>
+    <noscript><p>De series zie je als JavaScript aanstaat. Alle video's staan ook op <a href="https://www.youtube.com/@aantafelmetmarcel">YouTube</a>.</p></noscript>
   </section>
-  <!-- VOORBEELD video's (een <li> per video; nieuwste eerst)
-  <section id="videos">
-    <h2>Video's</h2>
-    <ul class="videos">
-      <li>
-        <a href="[link naar de video]"><img src="beelden/[naam-van-de-video].jpg" width="640" height="360" alt="" loading="lazy">[Titel van de video]</a>
-        <p>[Eén zin over de video]</p>
-      </li>
-    </ul>
-  </section>
-  EINDE VOORBEELD video's -->
 
 
   <!-- VUL: recepten -->
@@ -89,7 +61,7 @@
     <h2>Recepten</h2>
     <article class="recept" id="fusilli-salsa-rossa">
       <h3>Fusilli salsa rossa met kip</h3>
-      <p class="feiten">Met het verspakket Fusilli salsa rossa van Jumbo. Voor 4 personen. Lactose- en glutenvrij.</p>
+      <p class="feiten">Met het verspakket Fusilli salsa rossa van Jumbo. Voor 4 personen. Met glutenvrije fusilli en lactosevrije room. Kijk het verspakket zelf na, zie Allergenen.</p>
       <div class="recept-delen">
         <div>
           <h4>Ingrediënten</h4>
@@ -117,7 +89,7 @@
       </div>
       <div class="allergenen">
         <h4>Allergenen</h4>
-        <p>Lactosevrij en glutenvrij. Let op bij: het verspakket, want op dit pakket staat niet duidelijk of er gluten of lactose in zit. Lees altijd de verpakking, recepten kunnen veranderen.</p>
+        <p>De fusilli is glutenvrij en de room is lactosevrij. Van het verspakket weten we het niet zeker: op het pakket staat niet duidelijk of er gluten of lactose in zit. Daarom noemen we het hele gerecht niet lactose- en glutenvrij. Heb je coeliakie, een allergie of een intolerantie? Lees dan eerst de verpakking van elk product. De samenstelling kan veranderen.</p>
       </div>
     </article>
     <!-- Goulashsoep (video 2) en beef teriyaki (video 1): recept erbij zetten in de week dat de video op YouTube komt, na controle door Marcel. -->
@@ -156,12 +128,12 @@
   <!-- VUL: over het kanaal -->
   <section id="over" class="tekst">
     <h2>Over het kanaal</h2>
-    <p>Gewoon koken in een gewone keuken. Marcel maakt eenvoudige maaltijden, stap voor stap, ook voor wie alleen eet. Met extra aandacht voor lactose- en glutenvrij eten. Smakelijk eten, en zorg goed voor jezelf.</p>
+    <p>Gewoon koken in een gewone keuken. Marcel maakt eenvoudige maaltijden, stap voor stap, ook voor wie alleen eet. Hij kookt in series, zoals lactose- en glutenvrij, makkelijk, snel klaar en oma's keuken. Smakelijk eten, en zorg goed voor jezelf.</p>
   </section>
   <!-- VOORBEELD over het kanaal
   <section id="over" class="tekst">
     <h2>Over het kanaal</h2>
-    <p>[Wie is Marcel en waarom kookt hij zonder gluten en lactose]</p>
+    <p>[Wie is Marcel en wat kookt hij]</p>
   </section>
   EINDE VOORBEELD over het kanaal -->
 
@@ -185,6 +157,8 @@
   EINDE VOORBEELD volg het kanaal -->
 
 </main>
+
+<script src="series.js" defer></script>
 
 <footer><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 

@@ -22,6 +22,7 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `style.css` | de opmaak, alleen van deze pagina |
 | `beelden/` | voorbeeldbeelden van video's (jpg, 640 x 360, hoogstens 40 kB) |
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
+| `lijsten/index.html` | lijstjes per aflevering (afvinken of printen); groeit met elke aflevering, uitleg bovenaan in het bestand |
 | `draaiboek/index.html` | het contactdraaiboek om online in te vullen (zonder JavaScript), met de downloads |
 | `draaiboek/contactdraaiboek.pdf` | het contactdraaiboek om te printen (A4) |
 | `draaiboek/contactdraaiboek.png` | het contactdraaiboek als afbeelding om te delen |
@@ -35,6 +36,10 @@ https://arkamemo.be/dagen-zonder-stroom/draaiboek/
 Het draaiboek bestaat in drie versies die er hetzelfde uitzien: online invullen (`draaiboek/index.html`), pdf en afbeelding. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek". Verander je het draaiboek, pas dan alle drie de versies aan.
 
 Verplaats of hernoem de map `draaiboek/` en de bestanden `contactdraaiboek.pdf` en `contactdraaiboek.png` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
+
+## Vaste link: lijstjes
+
+De lijstjes uit de video's staan op https://arkamemo.be/dagen-zonder-stroom/lijsten/ en elke aflevering heeft een eigen adres, bijvoorbeeld `.../lijsten/#aflevering-2`. Dat adres komt in beeld en in de YouTube-beschrijving, dus verander een `id` nooit meer. Een nieuwe aflevering komt bovenaan (nieuwste eerst), met het voorbeeld onderaan in het commentaar van `lijsten/index.html`. Geen prijzen. Affiliatelinks pas als Marcel aangemeld is, altijd gemarkeerd met * en met de regel "Reclame".
 
 ## Kleuren
 
@@ -75,16 +80,9 @@ Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tusse
 
 ## Vindbaar maken
 
-Zolang de pagina leeg is, staat ze op `noindex` en niet in de sitemap. Staat er minstens één echte video of één vak met bron op en is Marcel akkoord, doe dan in één pull request:
+Sinds 12 december 2026 is de pagina vindbaar (Marcel akkoord): de regel `noindex` is weg en `/sitemap.xml` bevat de hoofdpagina en `draaiboek/`. Komt er een nieuwe pagina in deze map bij, voeg die dan op dezelfde manier toe aan `/sitemap.xml`, voor `</urlset>`, en wijzig daar verder niets.
 
-1. Haal de regel `<meta name="robots" content="noindex">` weg, met het commentaar erboven.
-2. Voeg in `/sitemap.xml` voor `</urlset>` dit toe, en wijzig daar verder niets:
-
-```xml
-  <url>
-    <loc>https://arkamemo.be/dagen-zonder-stroom/</loc>
-  </url>
-```
+Houd per pagina een eigen `<title>` (hoogstens 60 tekens) en een `description` (hoogstens 160 tekens) die zegt wat erop staat.
 
 ## Controle voor elke pull request
 
