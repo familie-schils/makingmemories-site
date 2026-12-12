@@ -1,19 +1,24 @@
 /* Dagen zonder stroom. Alleen voor deze map; los van de stijl van Arkamemo.
    Bewust licht: geen webfont, geen JavaScript, geen achtergrondbeelden. */
 :root{
-  --nacht:#14262f;
-  --lamp:#ffc940;
-  --grond:#fff;
-  --vlak:#edf2f3;
-  --inkt:#14262f;
-  --zacht:#47606b;
-  --lijn:#a9bcc3;
-  --link:#0b5670;
+  /* Kanaalpalet (zie LEESMIJ.md): nachtblauw #0F1B2D, avondblauw #1C2E4A,
+     signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8, veilig-groen #2FA36B. */
+  --nacht:#0F1B2D;
+  --avond:#1C2E4A;
+  --lamp:#FFB020;
+  --kaars:#F2762E;
+  --groen:#2FA36B;
+  --grond:#F5F1E8;
+  --vlak:#fff;
+  --inkt:#0F1B2D;
+  --zacht:#4a5568;
+  --lijn:#c9c2b2;
+  --link:#1C2E4A;
   color-scheme:light dark;
 }
 /* Donker toestel: donkere pagina. Aangenamer in een donkere kamer. */
 @media screen and (prefers-color-scheme:dark){
-  :root{--grond:#0d1a20;--vlak:#182a33;--inkt:#edf2f3;--zacht:#a9bcc3;--lijn:#3d5662;--link:#8fd3ea}
+  :root{--grond:#0F1B2D;--vlak:#1C2E4A;--inkt:#F5F1E8;--zacht:#b9c2cf;--lijn:#34496a;--link:#FFB020}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -30,6 +35,11 @@ h1{margin:0 0 1rem;font-size:clamp(2.6rem,12vw,5.2rem);line-height:.98;letter-sp
 /* Smal scherm: de straat schuift op, zodat het verlichte raam in beeld blijft. */
 .huizen{width:max(100%,44rem);max-width:none;height:auto;margin:2rem 0 0 calc((100% - max(100%,44rem)) * .56)}
 
+.straat.klein{padding-bottom:2rem}
+.straat.klein h1{font-size:clamp(2.2rem,9vw,3.6rem)}
+.terug{margin:0 0 .8rem!important;font-size:1rem!important}
+.terug a{color:var(--lamp)}
+
 .binnenkort{margin:2rem 0;padding-left:1rem;border-left:.4rem solid var(--lamp);font-size:1.25rem;font-weight:700}
 section{padding:1.5rem 0}
 h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.015em;margin:0 0 1rem}
@@ -38,12 +48,13 @@ p{margin:0 0 1rem}
 li{margin-bottom:.5rem}
 
 /* Inhoud */
+.inhoud{margin-top:2rem}
 .inhoud ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--lijn)}
 .inhoud li{margin:0;border-bottom:1px solid var(--lijn)}
 .inhoud a{display:block;padding:.75rem 0;font-weight:700}
 
 /* Video's: gewone link met voorbeeldbeeld */
-.videos{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.videos{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 .videos li{margin:0}
 .videos a{display:block;font-weight:700}
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.5rem}
@@ -59,6 +70,14 @@ li{margin-bottom:.5rem}
 .nummers th,.nummers td{text-align:left;vertical-align:top;padding:.7rem .75rem .7rem 0;border-bottom:1px solid var(--lijn);font-weight:400}
 .nummers td{font-weight:800;font-size:1.3rem;text-align:right;padding-right:0;white-space:nowrap}
 
+/* Contactdraaiboek: een duidelijke downloadknop */
+.draaiboek{border-left:.4rem solid var(--lamp);padding-left:1rem;margin-top:1.5rem}
+.knop a{display:inline-block;background:var(--lamp);color:#0F1B2D;font-weight:800;text-decoration:none;padding:.8rem 1.2rem;border-radius:.4rem}
+.knop a:hover{background:var(--kaars)}
+.videos .video{display:block;font-weight:700}
+.binnenkort-klein{font-weight:700;color:var(--inkt)!important}
+.disclaimer{color:var(--zacht);font-size:1rem;border-top:1px solid var(--lijn);padding-top:1rem}
+
 .bron{color:var(--zacht);font-size:1rem}
 .volg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.8rem}
 
@@ -68,13 +87,16 @@ footer p{margin:0}
 /* Afdrukken: zwart op wit, zonder beelden, met het adres achter elke bron */
 @media print{
   @page{margin:1.6cm}
-  :root{--grond:#fff;--vlak:#fff;--inkt:#000;--zacht:#000;--lijn:#777;--link:#000}
+  :root{--grond:#fff;--vlak:#fff;--inkt:#000;--zacht:#000;--lijn:#777;--link:#000;--lamp:#000}
   body{font-size:11.5pt}
   .wrap{max-width:none;padding:0}
   .straat{background:none;color:#000;padding:0}
   h1{font-size:26pt}
   .straat p{font-size:12pt}
-  .huizen,.inhoud,#videos,.volg,footer{display:none}
+  .huizen,.inhoud,#videos,.volg,footer,.terug{display:none}
+  .draaiboek{border-left:2pt solid #000}
+  .knop a{background:none;color:#000;padding:0;font-weight:700}
+  .knop a::after{content:" (https://arkamemo.be/dagen-zonder-stroom/draaiboek/)";font-weight:400}
   h2,h3{break-after:avoid}
   li,tr{break-inside:avoid}
   .bron a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
