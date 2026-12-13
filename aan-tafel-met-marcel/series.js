@@ -25,9 +25,9 @@ const GERECHTEN = [
     beeld: "fusilli-salsa-rossa.jpg",
     over: "Een verspakket van Jumbo, met glutenvrije fusilli en lactosevrije room.",
     series: ["lactose-glutenvrij"],
-    video: "",
+    video: "https://www.youtube.com/watch?v=qqU9GDHycUk",
     recept: "#fusilli-salsa-rossa",
-    status: "Video komt binnenkort op YouTube",
+    status: "",
   },
   {
     naam: "Goulashsoep",
