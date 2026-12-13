@@ -57,6 +57,7 @@ li{margin-bottom:.5rem}
 .videos{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
 .videos li{margin:0}
 .videos a{display:block;font-weight:700}
+.videos p a{display:inline;font-weight:inherit}
 .videos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.5rem}
 .videos p{margin:.2rem 0 0;color:var(--zacht);font-size:1rem}
 
@@ -141,6 +142,20 @@ footer p{margin:0}
   .blad-voet{flex-direction:column;gap:.2rem}
 }
 
+/* Lijstjes: reclameregel bij affiliatelinks */
+.reclame{font-size:1rem;color:var(--zacht);border-left:.25rem solid var(--lijn);padding-left:.8rem}
+
+/* Lijstjes per aflevering: inklapbaar zonder JavaScript */
+.lijst details{margin-top:.5rem}
+.lijst summary{display:inline-block;cursor:pointer;font-weight:800;background:var(--lamp);color:#0F1B2D;padding:.55rem 1rem;border-radius:.4rem;list-style:none}
+.lijst summary::-webkit-details-marker{display:none}
+.lijst summary::before{content:"+ "}
+.lijst details[open] summary::before{content:"\2212  "}
+.lijst summary .open,.lijst details[open] summary .dicht{display:none}
+.lijst details[open] summary .open{display:inline}
+.lijst details[open] summary{margin-bottom:.5rem}
+.lijst summary:hover{background:var(--kaars)}
+
 /* Afdrukken: zwart op wit, zonder beelden, met het adres achter elke bron */
 @media print{
   @page{margin:1.6cm}
@@ -164,4 +179,7 @@ footer p{margin:0}
   html.dbk body{font-size:1rem}
   .blad{box-shadow:none;max-width:none;margin:0;padding:0}
   .blad .kaart,.blad-kop,.blad-nummers{break-inside:avoid}
+  /* Lijstjes: bij afdrukken alles open, zonder knop */
+  .lijst summary{display:none}
+  .lijst details::details-content{content-visibility:visible;display:block}
 }
