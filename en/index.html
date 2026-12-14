@@ -77,7 +77,17 @@
   </header>
 
   <main>
-    <div class="hero">
+    <p class="welkom">Welcome to Arkamemo. A travel log for the road, one photo album for your party and a place of their own for rental businesses.</p>
+    <nav class="tegels" aria-label="What brings you here?">
+      <p class="kicker">What brings you here?</p>
+      <ul>
+      <li><a class="tegel" href="feesten.html"><span class="naam">Parties</span><span class="label">Free until 27 December</span><span class="sub">All the photos of your party in one album. Guests scan a QR code.</span><span class="pijl" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="tegel" href="#reizen"><span class="naam">Travel log</span><span class="label">By invitation</span><span class="sub">The app for campervan, motorbike, bike, boat and hiking.</span><span class="pijl" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="tegel" href="mailto:info@arkamemo.be?subject=Rental"><span class="naam">Rental businesses</span><span class="label">Coming soon</span><span class="sub">For those who rent out campervans, motorbikes or bikes. Interested? Email us.</span><span class="pijl" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="hero compact" id="reizen">
       <div>
         <h1>Your travel log, made digital.</h1>
         <p class="lead">Arkamemo is the travel log for your campervan, car, motorbike, bike, boat or hike: where you stayed, how far you went, what it cost, and the photos you upload yourself and keep in the app. Just for you, your travel companions and the friends you choose.</p>
@@ -151,7 +161,8 @@
     </section>
 
     <section aria-labelledby="wat">
-      <h2 id="wat">What you keep track of</h2>
+      <details class="inklap" open>
+        <summary><h2 id="wat">What you keep track of</h2></summary>
       <dl class="log">
         <div><dt>Overnight stays and breaks</dt><dd>Place and country, how many nights and the price per night or stay, your rating and what you thought of it.</dd></div>
         <div><dt>Odometer</dt><dd>At departure and at every arrival. The app suggests the last reading, and you adjust it.</dd></div>
@@ -160,6 +171,7 @@
         <div><dt>Photos</dt><dd>Saved for every stop in print quality, ready to be turned into a photo album or travel book.</dd></div>
         <div><dt>Trip report</dt><dd>Every finished trip as a PDF with photos, or as an Excel file.</dd></div>
       </dl>
+      </details>
     </section>
 
     <section aria-labelledby="prive">
@@ -180,7 +192,8 @@
     </section>
 
     <section aria-labelledby="meer">
-      <h2 id="meer">And there's more</h2>
+      <details class="inklap" open>
+        <summary><h2 id="meer">And there's more</h2></summary>
       <ul class="features">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
@@ -218,6 +231,7 @@
           <p>In your profile you can choose larger text and a colour-blind-friendly display. If you travel in a wheelchair, you note for each place how accessible it is: steps, toilet, shower, ramp or lift, parking.</p>
         </li>
       </ul>
+      </details>
     </section>
 
     <section aria-labelledby="feesten">
@@ -296,6 +310,16 @@
     <p>© 2026 Arkamemo</p>
   </footer>
 </div>
+<script>
+(function(){
+  var mq=window.matchMedia("(max-width:51.99rem)");
+  var dl=document.querySelectorAll("details.inklap");
+  function zet(){for(var i=0;i<dl.length;i++){dl[i].open=!mq.matches;}}
+  zet();
+  if(mq.addEventListener)mq.addEventListener("change",zet);
+  for(var i=0;i<dl.length;i++){dl[i].querySelector("summary").addEventListener("click",function(e){if(!mq.matches)e.preventDefault();});}
+})();
+</script>
 <script>
 (function(){
   var form=document.getElementById('aanvraagForm');
