@@ -128,8 +128,8 @@ footer p{margin:0}
 .tegels{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start;margin:1rem 0}
 .tegel{background:var(--vlak);border:1px solid var(--lijn);border-top:.35rem solid var(--lamp);border-radius:.5rem;padding:.2rem 1.1rem .4rem}
 .tegel h3{margin-top:.9rem}
-.tegel .downloads{margin-bottom:1rem}
-.alleen-breed{display:none}
+.tegel .downloads{margin-bottom:1.1rem}
+.tegel p{margin:.4rem 0 1.1rem}
 /* Brede schermen: de tegels staan bovenaan in de lege kantlijn, België links en Nederland rechts, naast de inhoud. */
 @media screen and (min-width:88rem){
   main.wrap{position:relative}
@@ -137,7 +137,6 @@ footer p{margin:0}
   .tegel{position:absolute;top:2rem;width:min(20rem,calc((100vw - 46rem)/2 - 4rem));font-size:1rem;box-sizing:border-box}
   .tegel-be{right:calc(100% + 2rem)}
   .tegel-nl{left:calc(100% + 2rem)}
-  .alleen-breed{display:block}
 }
 
 @media screen and (max-width:40rem){
@@ -176,6 +175,9 @@ footer p{margin:0}
 /* Afdrukken: zwart op wit, zonder beelden, met het adres achter elke bron */
 @media print{
   .tegel{border:1pt solid #777;border-top:2pt solid #000;break-inside:avoid}
+  .tegel .downloads{display:block}
+  .tegel .downloads a{background:none;padding:0;color:#000}
+  .tegel .downloads a::after{content:" (www.be-alert.be)"}
   @page{margin:1.6cm}
   :root{--grond:#fff;--vlak:#fff;--inkt:#000;--zacht:#000;--lijn:#777;--link:#000;--lamp:#000}
   body{font-size:11.5pt}
