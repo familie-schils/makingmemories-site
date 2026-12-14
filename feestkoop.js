@@ -8,6 +8,17 @@
 (function(){
   var form=document.getElementById('koopForm');
   if(!form)return;
+  // Herkomst: een gast die na het opladen "Zelf een feest?" kiest, komt binnen met ?via=gast&f=<feest>.
+  // Alleen deze twee waarden gaan mee met de bestelling; niets wordt in de browser bewaard.
+  var vraagdeel=new URLSearchParams(location.search), herkomst=null;
+  if(vraagdeel.get('via')==='gast'){
+    herkomst={via:'gast'};
+    var f=vraagdeel.get('f')||'';
+    if(/^[1-9]\d*$/.test(f)&&Number.isSafeInteger(Number(f)))herkomst.f=Number(f);
+    // De andere taal houdt de herkomst vast.
+    var taallink=document.querySelector('.lang a');
+    if(taallink)taallink.href=taallink.getAttribute('href')+'?via=gast'+(herkomst.f?'&f='+herkomst.f:'');
+  }
   // Op de eigen computer (localhost) gaat het naar de testdatabase.
   var lokaal=location.hostname==='localhost';
   var adres='https://'+(lokaal?'whebrmytlidfzvcickdh':'hktczewqpevvgxqcswov')+'.supabase.co/functions/v1/feest-koop';
@@ -193,6 +204,7 @@
       .concat(gratis?[]:['familienaam','straat','postcode','gemeente','land'])
       .forEach(function(n){gegevens[n]=form[n].value.trim();});
     if(!gratis&&pakketten)gegevens.pakket=gekozen();
+    if(herkomst){gegevens.via=herkomst.via;if(herkomst.f)gegevens.f=herkomst.f;}
     knop.disabled=true;meld(gratis?t.klaarzetten:t.wachten);
     fetch(adres,{method:'POST',headers:{'Content-Type':'application/json','apikey':sleutel},body:JSON.stringify(gegevens)})
     .then(function(r){return r.json().catch(function(){return {};});})
