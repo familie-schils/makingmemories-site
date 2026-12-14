@@ -75,7 +75,7 @@ Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tusse
 - Laat Marcel elk advies en elk nummer nalezen voordat het online komt.
 - Verzin niets: geen tips, links, aantallen of data zonder bron.
 - Houd de pagina licht. Geen JavaScript, geen lettertypes, niets van andere sites. Mensen openen ze misschien met zwak bereik. De tekst moet ook zonder beelden volledig zijn.
-- Video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden.
+- Video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden. Video's staan op volgorde: aflevering 1 bovenaan, een nieuwe aflevering komt onderaan (wens van Marcel, 14 december 2026).
 - Nederlands, zonder emoji.
 
 ## Vindbaar maken
