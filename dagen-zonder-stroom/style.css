@@ -131,6 +131,19 @@ footer p{margin:0}
 .tegel h3{margin-top:.9rem}
 .tegel .downloads{margin-bottom:1.1rem}
 .tegel p{margin:.4rem 0 1.1rem}
+/* Heel brede schermen: de video's in een smalle kolom helemaal links, links van BE-Alert. */
+@media screen and (min-width:104rem){
+  main.wrap{--kant:calc((100vw - 46rem)/2 - 5rem)}
+  .tegels .kolom-be{width:min(18rem,calc((var(--kant) - 1rem)*.55))}
+  #videos{position:absolute;top:2rem;right:calc(100% + 3rem + min(18rem,calc((var(--kant) - 1rem)*.55)));width:min(15rem,calc((var(--kant) - 1rem)*.45));box-sizing:border-box;background:var(--vlak);border:1px solid var(--lijn);border-top:.35rem solid var(--lamp);border-radius:.5rem;padding:.2rem 1rem .6rem;font-size:1rem}
+  #videos h2{font-size:1.17rem;margin:.9rem 0 .7rem}
+  #videos .videos{display:block;margin:0 0 .6rem}
+  #videos .videos li{margin:0 0 1rem}
+  #videos .videos a{font-size:.9rem;line-height:1.35}
+  #videos .videos img{margin-bottom:.3rem}
+  #videos .videos li p{display:none}
+  #videos > p{font-size:.85rem;margin:.4rem 0}
+}
 /* Brede schermen: de tegels staan bovenaan in de lege kantlijn, naast de inhoud. */
 @media screen and (min-width:88rem){
   main.wrap{position:relative}
