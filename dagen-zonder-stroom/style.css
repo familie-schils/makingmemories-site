@@ -129,6 +129,16 @@ footer p{margin:0}
 .tegel{background:var(--vlak);border:1px solid var(--lijn);border-top:.35rem solid var(--lamp);border-radius:.5rem;padding:.2rem 1.1rem .4rem}
 .tegel h3{margin-top:.9rem}
 .tegel .downloads{margin-bottom:1rem}
+.alleen-breed{display:none}
+/* Brede schermen: de tegels staan bovenaan in de lege kantlijn, België links en Nederland rechts, naast de inhoud. */
+@media screen and (min-width:88rem){
+  main.wrap{position:relative}
+  .tegels{display:block;margin:0}
+  .tegel{position:absolute;top:2rem;width:min(20rem,calc((100vw - 46rem)/2 - 4rem));font-size:1rem;box-sizing:border-box}
+  .tegel-be{right:calc(100% + 2rem)}
+  .tegel-nl{left:calc(100% + 2rem)}
+  .alleen-breed{display:block}
+}
 
 @media screen and (max-width:40rem){
   .tegels{grid-template-columns:1fr}
