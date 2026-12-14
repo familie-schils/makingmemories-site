@@ -183,3 +183,7 @@ footer p{margin:0}
   .lijst summary{display:none}
   .lijst details::details-content{content-visibility:visible;display:block}
 }
+
+/* Lijstjes: zichtbare bol-links per aflevering */
+.bol-links{margin:.4rem 0 1rem;padding-left:1.2rem}
+.bol-links li{margin:.35rem 0}
