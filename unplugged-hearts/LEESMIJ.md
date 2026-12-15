@@ -43,6 +43,16 @@ Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tusse
 - Nummers en video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden.
 - Laad niets van andere sites: geen lettertypes, scripts of beelden. Bewaar beelden in `beelden/`.
 - De pagina is in het Nederlands, zonder emoji. Een songtekst blijft in zijn eigen taal; zet die taal erbij in de HTML, bijvoorbeeld `lang="en"`.
+- Uitzondering: `tabs/` opent in het Engels, met een taalknop EN / NL. Zie "Talen op de tabs-pagina".
+
+## Talen op de tabs-pagina
+
+- Engels staat gewoon in `tabs/index.html`. Elk stuk tekst dat vertaald wordt, heeft een naam in `data-t="..."`.
+- De andere talen staan in `tabs/teksten.js`, één blok per taal, met dezelfde namen. `tabs/taal.js` maakt de knoppen en wisselt de tekst; daar hoef je niets aan te veranderen.
+- Een taal toevoegen (bijvoorbeeld Duits): kopieer in `teksten.js` het blok `nl`, noem het `de`, zet `knop: "DE"`, `naam: "Deutsch"`, `html: "de"` en vertaal de teksten. De knop DE verschijnt vanzelf. Een tekst die ontbreekt, blijft Engels.
+- Nieuwe tekst op de pagina: schrijf hem in het Engels in `index.html` met een `data-t`-naam, en zet dezelfde naam met de vertaling in elk blok van `teksten.js`.
+- Een link naar een bepaalde taal: `https://arkamemo.be/unplugged-hearts/tabs/?lang=nl`. Zonder `?lang=` krijgt een bezoeker zijn vorige keuze, anders Engels.
+- De peiling bewaart de Nederlandse waarde uit `data-stem`, en de namen voor GoatCounter blijven Nederlands, zodat de tellingen doorlopen. Vertaal die niet.
 
 ## Vindbaar maken
 
