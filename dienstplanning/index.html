@@ -41,6 +41,16 @@ button.sm{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .v{display:none}.v.on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
+.tile{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:44px}
+.tile b{font-size:17px}
+.tile span{font-size:15px;color:var(--mut)}
+.tile .go{color:var(--blue);font-weight:700;font-size:14px;margin-top:auto}
+.tile:hover,.tile:focus-visible{border-color:var(--band)}
+.stap{background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.stap summary{font-weight:700;cursor:pointer;min-height:32px}
+.stap ol{margin:8px 0 4px;padding-left:20px}
+.stap li{margin:6px 0}
 .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .tc{background:var(--card);border-radius:14px;padding:18px}
 .tc .lbl{font-size:14px;color:var(--mut);font-weight:600}
@@ -131,6 +141,23 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 <div class="today" id="today"></div>
 <h2>Aandacht nodig</h2>
 <div id="alarms"></div>
+<h2>Waar vind je wat?</h2>
+<div class="tiles">
+<a class="tile" href="#wacht"><b>Telefoonwacht</b><span>Wie wanneer de telefoon heeft, met telefoonnummer. Tik op een dag om de dienst aan iemand anders te geven.</span><span class="go">Openen →</span></a>
+<a class="tile" href="#werk"><b>Werkrooster</b><span>Wie er welke dag werkt en wie vrij is. Tik op een vakje om één dag te wisselen.</span><span class="go">Openen →</span></a>
+<a class="tile" href="#verlof"><b>Verlof</b><span>Verlof of afwezigheid invoeren. Je ziet meteen wie kan overnemen.</span><span class="go">Openen →</span></a>
+<a class="tile" href="#instellingen"><b>Instellingen</b><span>Namen, telefoonnummers en mailadressen, en wie meedraait in de wacht.</span><span class="go">Openen →</span></a>
+<a class="tile" href="#opmerkingen"><b>Opmerkingen</b><span>Vragen en opmerkingen die binnenkwamen via het vak onderaan elke pagina.</span><span class="go">Openen →</span></a>
+</div>
+<details class="stap"><summary>Zo werkt het, stap voor stap</summary>
+<ol>
+<li><b>Wie heeft vandaag wacht?</b> Kijk bovenaan deze pagina: naam en telefoonnummer staan er.</li>
+<li><b>Verlof nemen:</b> open Verlof, kies je naam en de datums, en tik op ＋. Valt er een gat, dan staat het hierboven bij "Aandacht nodig", met een knop om het met één klik over te laten nemen.</li>
+<li><b>Ruilen:</b> open Telefoonwacht of Werkrooster en tik op de dag. Kies wie het overneemt.</li>
+<li><b>Iemand verwittigen:</b> na een wijziging verschijnt een knop "Mail openen". Die opent je eigen mailprogramma met een ingevulde mail.</li>
+<li><b>Iets klopt niet of je hebt een wens?</b> Schrijf het in het vak "Opmerking of vraag" onderaan de pagina.</li>
+</ol>
+</details>
 <h2>Laatste wijzigingen</h2>
 <ul class="log" id="log"></ul>
 </div>
@@ -460,7 +487,7 @@ function render(){
   if(!$('opmnaam').value)try{$('opmnaam').value=localStorage.getItem('dp-naam')||''}catch(e){}}
 function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
   $('opmlist').innerHTML=L.length?L.map(o=>{const t=new Date(o.t);return`<div class="om${o.klaar?' klaar':''}"><b>${esc(o.van||'Onbekend')}</b> <span class="note">· ${t.getDate()} ${MAAND[t.getMonth()]} ${pad(t.getHours())}:${pad(t.getMinutes())} · pagina ${esc(o.pagina)}</span><p>${esc(o.tekst)}</p><div class="acts" style="margin:6px 0 0"><button class="sm" data-opmklaar="${o.id}">${o.klaar?'Terug open zetten':'Afgehandeld'}</button><button class="sm" data-opmdel="${o.id}">Verwijderen</button></div></div>`}).join(''):'<p class="note">Nog geen opmerkingen.</p>'}
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
 function openSheet(d){sheet=d;const p=pid(S.plan[d]);const m=mon(d);const rust=weP(add(m,-7));const b=BLK.includes(wd(d));
   $('sheetin').innerHTML=`<h2 style="margin:0">${esc(nice(d))}</h2><p class="note" style="margin:2px 0 8px">Nu: ${p?esc(p.naam)+(p.tel?' · '+esc(p.tel):''):'niemand'}</p>
