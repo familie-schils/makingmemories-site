@@ -100,9 +100,14 @@ button:disabled{opacity:.5;cursor:default}
 #pinbox .pc{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;max-width:380px;width:100%}
 #pinbox form{display:flex;gap:8px}
 #save{font-size:13px;color:var(--mut);margin-top:30px}
+#opmbox{margin-top:36px;padding-top:6px;border-top:1px solid var(--line)}
+.v-opmerkingen #opmbox{display:none}
+.om{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.om.klaar{opacity:.55}
+.om p{margin:4px 0;white-space:pre-wrap}
 #ro{display:none;background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
 .ro #ro{display:block}
-.ro .edit,.ro [data-zet],.ro [data-act],.ro .acts [data-open],.ro nav a[href="#verlof"],.ro nav a[href="#instellingen"],.ro #save{display:none!important}
+.ro #opmbox,.ro nav a[href="#opmerkingen"],.ro .edit,.ro [data-zet],.ro [data-act],.ro .acts [data-open],.ro nav a[href="#verlof"],.ro nav a[href="#instellingen"],.ro #save{display:none!important}
 .ro .c,.ro .wt button{pointer-events:none}
 </style>
 </head>
@@ -111,7 +116,7 @@ button:disabled{opacity:.5;cursor:default}
 <header><div class="wrap">
 <h1>Dienstplanning</h1>
 <nav id="nav">
-<a href="#overzicht">Overzicht</a><a href="#wacht">Telefoonwacht</a><a href="#werk">Werkrooster</a><a href="#verlof">Verlof</a><a href="#instellingen">Instellingen</a>
+<a href="#overzicht">Overzicht</a><a href="#wacht">Telefoonwacht</a><a href="#werk">Werkrooster</a><a href="#verlof">Verlof</a><a href="#instellingen">Instellingen</a><a href="#opmerkingen">Opmerkingen</a>
 </nav>
 </div></header>
 
@@ -159,6 +164,12 @@ button:disabled{opacity:.5;cursor:default}
 <div id="vlist"></div>
 </div>
 
+<div class="v" id="v-opmerkingen">
+<h2>Opmerkingen</h2>
+<p class="hint">Alles wat via het vak "Opmerking of vraag" binnenkwam, nieuwste eerst. Zet een opmerking op afgehandeld als ze verwerkt is.</p>
+<div id="opmlist"></div>
+</div>
+
 <div class="v" id="v-instellingen">
 <h2>Telefoonwacht: wie draait mee</h2>
 <p class="hint">Voeg mensen toe of haal ze weg; de planning houdt er rekening mee bij verlengen of opnieuw berekenen. Met minder dan 5 mensen lukt de rustweek na het weekend niet altijd.</p>
@@ -187,6 +198,15 @@ button:disabled{opacity:.5;cursor:default}
 <div class="acts"><button id="bkset">Terugzetten</button><span id="bkmsg" class="note"></span></div>
 </div>
 
+<div id="opmbox">
+<h2>Opmerking of vraag</h2>
+<p class="hint">Mis je iets, klopt er iets niet of heb je een wens? Schrijf het hier. Het komt bij de beheerder terecht.</p>
+<div class="three" style="max-width:none;grid-template-columns:minmax(0,12em) minmax(0,1fr)">
+<div><label for="opmnaam">Je naam</label><input id="opmnaam" autocomplete="name"></div>
+<div><label for="opmtekst">Opmerking</label><textarea id="opmtekst" rows="2" style="min-height:44px"></textarea></div>
+</div>
+<div class="acts"><button class="main" id="opmstuur">Versturen</button><span id="opmmsg" class="note"></span></div>
+</div>
 <div id="save"></div>
 </div></main>
 
@@ -223,13 +243,14 @@ function standaard(){
       mw:['A','B','C','D'],
       pat:[{wie:'A',d:[0,1,0,0,0,0,0]},{wie:'B',d:[0,0,1,0,0,0,0]},{wie:'C',d:[0,0,0,1,0,0,0]},{wie:'D',d:[0,0,0,0,1,1,1]}],
       wacht:['A','B','C','D','E'].map(n=>({id:uid(),naam:n,tel:''}))},
-    plan:{},verlof:[],ov:{},log:[]};
+    plan:{},verlof:[],ov:{},log:[],opm:[]};
 }
 let S=null,db=null,dbReady=false,tmr=null,nW=8,nWerk=6,sheet=null,regenOk=0,claudeVoorstel=null;
 let SNAP=null,RO=false;try{SNAP=JSON.parse($('snap').textContent)}catch(e){}
 try{S=JSON.parse(localStorage.getItem('dienstplanning-web')||'null')}catch(e){}
 if((!S||S.v!==2)&&SNAP&&SNAP.v===2){S=SNAP;zetRO(true)}
 if(!S||S.v!==2)S=standaard();
+const PAG={overzicht:'Overzicht',wacht:'Telefoonwacht',werk:'Werkrooster',verlof:'Verlof',instellingen:'Instellingen'};
 function zetRO(on){RO=on;document.body.classList.toggle('ro',on);
   if(on){const t=new Date(SNAP&&SNAP.gedeeld||Date.now());$('ro').textContent='Alleen bekijken · stand van '+t.getDate()+' '+MAAND[t.getMonth()]+' '+pad(t.getHours())+':'+pad(t.getMinutes())+'. Verlof of een ruil? Geef het door aan de planner.';
     if(['verlof','instellingen'].includes((location.hash||'').slice(1)))location.hash='#overzicht'}}
@@ -407,11 +428,17 @@ function rInst(){
 
 function huidige(){return(location.hash||'#overzicht').slice(1)}
 function render(){
-  const v=['overzicht','wacht','werk','verlof','instellingen'].includes(huidige())?huidige():'overzicht';
+  if(!S.opm)S.opm=[];
+  const v=['overzicht','wacht','werk','verlof','instellingen','opmerkingen'].includes(huidige())?huidige():'overzicht';
+  document.body.classList.toggle('v-opmerkingen',v==='opmerkingen');
   document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   rAlarms();
-  if(v==='overzicht')rToday();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen')rInst()}
+  if(v==='overzicht')rToday();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen')rInst();if(v==='opmerkingen')rOpm();
+  const no=S.opm.filter(o=>!o.klaar).length;document.querySelector('nav a[href="#opmerkingen"]').innerHTML='Opmerkingen'+(no?`<span class="n">${no}</span>`:'');
+  if(!$('opmnaam').value)try{$('opmnaam').value=localStorage.getItem('dp-naam')||''}catch(e){}}
+function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
+  $('opmlist').innerHTML=L.length?L.map(o=>{const t=new Date(o.t);return`<div class="om${o.klaar?' klaar':''}"><b>${esc(o.van||'Onbekend')}</b> <span class="note">· ${t.getDate()} ${MAAND[t.getMonth()]} ${pad(t.getHours())}:${pad(t.getMinutes())} · pagina ${esc(o.pagina)}</span><p>${esc(o.tekst)}</p><div class="acts" style="margin:6px 0 0"><button class="sm" data-opmklaar="${o.id}">${o.klaar?'Terug open zetten':'Afgehandeld'}</button><button class="sm" data-opmdel="${o.id}">Verwijderen</button></div></div>`}).join(''):'<p class="note">Nog geen opmerkingen.</p>'}
 addEventListener('hashchange',render);
 
 function openSheet(d){sheet=d;const p=pid(S.plan[d]);const m=mon(d);const rust=weP(add(m,-7));const b=BLK.includes(wd(d));
@@ -454,6 +481,12 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   if(ds.cp){try{await navigator.clipboard.writeText(ds.cp);t.textContent='Gekopieerd'}catch(_){t.textContent='Lukt niet'}return}
   if(t.id==='cpx'){try{await navigator.clipboard.writeText(tabel('\t'));$('cpmsg').textContent='Gekopieerd. Plak in Excel.'}catch(_){$('cpmsg').textContent='Kopiëren lukte niet.'}return}
   if(t.id==='ask')return vraag();
+  if(t.id==='opmstuur'){const tekst=$('opmtekst').value.trim(),van=$('opmnaam').value.trim();if(!tekst){$('opmmsg').textContent='Schrijf eerst je opmerking.';return}
+    try{localStorage.setItem('dp-naam',van)}catch(_){}
+    if(!S.opm)S.opm=[];S.opm.push({id:uid(),t:Date.now(),van,pagina:PAG[huidige()]||'Overzicht',tekst:tekst.slice(0,2000),klaar:0});S.opm=S.opm.slice(-200);
+    logw('Opmerking van '+(van||'onbekend'));changed();$('opmtekst').value='';$('opmmsg').textContent='Verstuurd. Bedankt!';return render()}
+  if(ds.opmklaar){const o=S.opm.find(x=>x.id===ds.opmklaar);if(o){o.klaar=o.klaar?0:1;changed();render()}return}
+  if(ds.opmdel){S.opm=S.opm.filter(x=>x.id!==ds.opmdel);changed();return render()}
   if(t.id==='bkcp'){try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkmsg').textContent='Gekopieerd.'}catch(_){$('bkin').value=JSON.stringify(S);$('bkmsg').textContent='Kopiëren lukte niet: de gegevens staan in het vak, kopieer ze zelf.'}return}
   if(t.id==='bkset'){let o=null;try{o=JSON.parse($('bkin').value)}catch(_){}
     if(!o||o.v!==2||!o.cfg||!o.plan){$('bkmsg').textContent='Dit is geen geldig blok met gegevens.';return}
