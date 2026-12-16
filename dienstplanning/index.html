@@ -10,8 +10,8 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6570,#9aa5b1);
---line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f4f6f8,#171d23);--field:light-dark(#fff,#0c1014);
---band:#ffd84a;--bandink:#101418;
+--line:light-dark(#dbe5f5,#2a3445);--card:light-dark(#eef4ff,#141c2b);--field:light-dark(#fff,#0c1014);
+--band:#0a5cff;--bandink:#ffffff;
 --alarm:light-dark(#c8321b,#ff7a5c);--alarmbg:light-dark(#fdebe7,#3a1d17);
 --warn:light-dark(#8a5a00,#f3c053);--warnbg:light-dark(#fff4d6,#33290f);
 --ok:light-dark(#1f6f43,#6fd39b);--blue:light-dark(#1f4fd1,#7da2ff)}
@@ -25,6 +25,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 14px;font-weight:8
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:var(--bandink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px}
 nav a.on{background:var(--bg);color:var(--ink)}
+nav a:focus-visible{outline-color:#fff}
 nav a .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--alarm);color:#fff;font-size:12px;text-align:center}
 main .wrap{padding-top:22px;padding-bottom:60px}
 h2{font-size:22px;line-height:1.2;margin:26px 0 8px}
@@ -128,7 +129,7 @@ button:disabled{opacity:.5;cursor:default}
 <div class="v" id="v-wacht">
 <h2>Telefoonwacht</h2>
 <p class="hint">Wie maandag wacht heeft, heeft ook het weekend (vrijdag, zaterdag, zondag) en de week daarna geen wacht. Dinsdag, woensdag en donderdag gaan elk naar iemand anders. Tik op een dag om die dienst aan iemand anders te geven.</p>
-<p class="leg">Grijze vakjes = weekendblok (ma, vr, za, zo). Rood = gat (verlof of niemand). Oranje rand = regel gebroken (wacht in de rustweek).</p>
+<p class="leg">Lichtblauwe vakjes = weekendblok (ma, vr, za, zo). Rood = gat (verlof of niemand). Oranje rand = regel gebroken (wacht in de rustweek).</p>
 <div id="weken"></div>
 <div class="acts"><button id="meer">Meer weken tonen</button><button class="main edit" id="verleng">Planning 8 weken verlengen</button></div>
 <div class="edit"><h2>Opnieuw berekenen</h2>
@@ -179,6 +180,11 @@ button:disabled{opacity:.5;cursor:default}
 <p class="hint" style="margin-top:8px">Op de meeste gsm's en bij Belgische operatoren stel je doorschakelen in door op het toestel <span class="code">**21*nummer#</span> te bellen en stop je het met <span class="code">##21#</span>. De pagina toont bij Overzicht de juiste code voor wie wacht heeft. Kijk best eenmalig na bij jullie operator of dit werkt.</p>
 <h2>Naar Excel</h2>
 <div class="acts"><button id="cpx">Kopieer voor Excel</button><button id="dl" style="display:none">Download .csv voor Excel</button><span id="cpmsg" class="note"></span></div>
+<h2>Back-up en overzetten</h2>
+<p class="hint">Alle gegevens in één blok tekst: om te bewaren, of om over te zetten naar een andere opslag.</p>
+<div class="acts"><button id="bkcp">Kopieer alle gegevens</button></div>
+<textarea id="bkin" placeholder="Plak hier een eerder gekopieerd blok om het terug te zetten"></textarea>
+<div class="acts"><button id="bkset">Terugzetten</button><span id="bkmsg" class="note"></span></div>
 </div>
 
 <div id="save"></div>
@@ -448,6 +454,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   if(ds.cp){try{await navigator.clipboard.writeText(ds.cp);t.textContent='Gekopieerd'}catch(_){t.textContent='Lukt niet'}return}
   if(t.id==='cpx'){try{await navigator.clipboard.writeText(tabel('\t'));$('cpmsg').textContent='Gekopieerd. Plak in Excel.'}catch(_){$('cpmsg').textContent='Kopiëren lukte niet.'}return}
   if(t.id==='ask')return vraag();
+  if(t.id==='bkcp'){try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkmsg').textContent='Gekopieerd.'}catch(_){$('bkin').value=JSON.stringify(S);$('bkmsg').textContent='Kopiëren lukte niet: de gegevens staan in het vak, kopieer ze zelf.'}return}
+  if(t.id==='bkset'){let o=null;try{o=JSON.parse($('bkin').value)}catch(_){}
+    if(!o||o.v!==2||!o.cfg||!o.plan){$('bkmsg').textContent='Dit is geen geldig blok met gegevens.';return}
+    if(regenOk<Date.now()){regenOk=Date.now()+6000;$('bkmsg').textContent='Alles wordt vervangen. Klik nogmaals op Terugzetten om te bevestigen.';return}
+    regenOk=0;S=o;S.log=S.log||[];S.ov=S.ov||{};S.verlof=S.verlof||[];logw('Gegevens teruggezet');changed();$('bkin').value='';$('bkmsg').textContent='Teruggezet.';return render()}
   if(t.id==='apply'&&claudeVoorstel){let n=0;claudeVoorstel.forEach(c=>{if(!/^\d{4}-\d\d-\d\d$/.test(c.datum||''))return;const p=P().find(q=>q.naam.trim().toLowerCase()===String(c.persoon||'').trim().toLowerCase());if(p){S.plan[c.datum]=p.id;n++}else if(!c.persoon){delete S.plan[c.datum];n++}});
     logw('Voorstel van Claude toegepast ('+n+' dagen)');claudeVoorstel=null;$('ansch').innerHTML='';changed();return render()}
 });
