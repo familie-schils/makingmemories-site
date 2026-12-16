@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dienstplanning</title>
+<meta name="claude:search" content="Een planner voor een werkrooster van vier medewerkers met een vrije dag in een cyclus van vier weken, en een telefoonwachtdienst met een instelbare groep en een weekendblok. Verlof invoeren geeft meteen een alarm voor de gaten, met voorstellen wie kan overnemen en een klik om de dienst over te zetten. Toont wie vandaag wacht heeft met telefoonnummer en doorschakelcode, en exporteert naar Excel; lijkt op een wachtdienstrooster of beurtrol.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6570,#9aa5b1);
+--line:light-dark(#dbe5f5,#2a3445);--card:light-dark(#eef4ff,#141c2b);--field:light-dark(#fff,#0c1014);
+--band:#0a5cff;--bandink:#ffffff;
+--alarm:light-dark(#c8321b,#ff7a5c);--alarmbg:light-dark(#fdebe7,#3a1d17);
+--warn:light-dark(#8a5a00,#f3c053);--warnbg:light-dark(#fff4d6,#33290f);
+--ok:light-dark(#1f6f43,#6fd39b);--blue:light-dark(#1f4fd1,#7da2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:var(--bandink)}
+header .wrap{padding-top:22px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 14px;font-weight:800}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--bandink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink)}
+nav a:focus-visible{outline-color:#fff}
+nav a .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--alarm);color:#fff;font-size:12px;text-align:center}
+main .wrap{padding-top:22px;padding-bottom:60px}
+h2{font-size:22px;line-height:1.2;margin:26px 0 8px}
+h2:first-child{margin-top:0}
+.hint{color:var(--mut);margin:0 0 12px;font-size:15px;max-width:70ch}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:0}
+:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.v{display:none}.v.on{display:block}
+.tourdim{position:fixed;inset:0;background:rgba(10,20,40,.6);z-index:30}
+nav a.tourhi{position:relative;z-index:31;background:#fff!important;color:#0a5cff!important;box-shadow:0 0 0 4px #ffd400;border-radius:10px}
+#tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:32;background:#fff;color:#101418;border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:6px solid #0a5cff}
+#tour .stp{font-size:13px;color:#5b6570;font-weight:700}
+#tour h3{margin:2px 0 6px;font-size:20px}
+#tour p{margin:0 0 6px;font-size:15px}
+#tour .acts{margin:12px 0 0}
+#tour .acts .sp{flex:1}
+#tour button{background:#eef4ff;color:#101418;border-color:#dbe5f5}
+#tour button.main{background:#0a5cff;color:#fff;border-color:#0a5cff}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tc{background:var(--card);border-radius:14px;padding:18px}
+.tc .lbl{font-size:14px;color:var(--mut);font-weight:600}
+.tc .who{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.1;margin:4px 0}
+.tc .tel{font-size:18px;font-weight:700}
+.code{font-family:inherit;font-weight:800;background:var(--field);border:1px dashed var(--line);border-radius:6px;padding:2px 8px}
+.al{border-left:5px solid var(--alarm);background:var(--alarmbg);border-radius:8px;padding:12px 14px;margin:8px 0}
+.al.w{border-color:var(--warn);background:var(--warnbg)}
+.al b{display:block}
+.al .acts{margin:8px 0 0}
+.okmsg{color:var(--ok);font-weight:700}
+.log{font-size:14px;color:var(--mut);margin:0;padding-left:18px}
+.wk{margin:0 0 14px}
+.wkh{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin-bottom:4px}
+.wkh span{color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.c{border:1px solid var(--line);border-radius:8px;padding:6px 6px 8px;background:var(--bg);text-align:left;font-weight:600;min-height:64px;display:flex;flex-direction:column;gap:2px;cursor:pointer;color:var(--ink)}
+.c small{font-size:12px;color:var(--mut);font-weight:600}
+.c .nm{font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:4px solid var(--pc,transparent);padding-left:5px}
+.c.blk{background:var(--card)}
+.c.bad{border:2px solid var(--alarm);background:var(--alarmbg)}
+.c.rule{border:2px solid var(--warn)}
+.c.past{opacity:.55}
+.c.now{outline:3px solid var(--ink);outline-offset:-1px}
+.leg{font-size:13px;color:var(--mut);margin:6px 0 14px}
+.wt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.wt th,.wt td{border-bottom:1px solid var(--line);padding:4px 2px;text-align:center}
+.wt th:first-child,.wt td:first-child{text-align:left;width:4.5em;font-weight:700}
+.wt td button{width:100%;min-height:36px;padding:0;font-size:13px;border-radius:6px}
+.st-werkt{background:var(--bg)!important}
+.st-vrij{background:light-dark(#e6efff,#1b2846)!important;color:var(--blue)!important}
+.st-verlof{background:var(--alarmbg)!important;color:var(--alarm)!important}
+.st-dicht{opacity:.4}
+.st-ov{border-style:dashed!important;border-color:var(--ink)!important}
+.cnt.low{color:var(--alarm);font-weight:800}
+.row{display:grid;gap:8px;align-items:end;background:var(--card);border-radius:10px;padding:10px;margin-bottom:8px}
+.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) 44px}
+#mailbar .al{border-color:var(--blue);background:var(--card)}
+a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none}
+.r4{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 44px}
+.x{width:44px;padding:0;color:var(--mut);background:transparent}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 11px;min-height:36px;cursor:pointer}
+.pat{display:grid;grid-template-columns:5em minmax(0,8em) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:640px}
+@media(max-width:640px){.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r3 .x{grid-column:2;justify-self:end}.r4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r4 .n{grid-column:1/-1}.r4 .x,.r4 #vadd{grid-column:2;justify-self:end}.pat{grid-template-columns:4em minmax(0,1fr)}.pat .days{grid-column:1/-1}.c{min-height:56px;padding:4px}.c .nm{font-size:13px;padding-left:3px;border-left-width:3px}}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:9}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:85vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:18px 16px 26px;display:none;z-index:10;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#sheet .in{max-width:560px;margin:0 auto}
+.pick{display:grid;gap:6px;margin:10px 0}
+.pick button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:700}
+.pick button span{font-weight:600;font-size:13px;color:var(--mut)}
+.pick button.cur{border:2px solid var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:8px 0}
+#ans{white-space:pre-wrap;background:var(--card);border-radius:10px;padding:12px 14px;display:none}
+.note{font-size:13px;color:var(--mut)}
+#pinbox{position:fixed;inset:0;background:var(--band);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+#pinbox .pc{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;max-width:380px;width:100%}
+#pinbox form{display:flex;gap:8px}
+#pinbox input{flex:1;min-width:0;font-size:20px;letter-spacing:4px}
+#save{font-size:13px;color:var(--mut);margin-top:30px}
+#opmbox{margin-top:36px;padding-top:6px;border-top:1px solid var(--line)}
+.v-opmerkingen #opmbox{display:none}
+.om{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.om.klaar{opacity:.55}
+.om p{margin:4px 0;white-space:pre-wrap}
+#ro{display:none;background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.ro #ro{display:block}
+.ro #opmbox,.ro nav a[href="#opmerkingen"],.ro .edit,.ro [data-zet],.ro [data-act],.ro .acts [data-open],.ro nav a[href="#verlof"],.ro nav a[href="#instellingen"],.ro #save{display:none!important}
+.ro .c,.ro .wt button{pointer-events:none}
+</style>
+</head>
+<body>
+<div id="pinbox"><div class="pc"><h1>Dienstplanning</h1><p id="pinmsg">Laden…</p><form id="pinform" style="display:none"><input id="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" aria-label="Pincode"><button class="main">Openen</button></form></div></div>
+<header><div class="wrap">
+<h1>Dienstplanning</h1>
+<nav id="nav">
+<a href="#overzicht">Overzicht</a><a href="#wacht">Telefoonwacht</a><a href="#werk">Werkrooster</a><a href="#verlof">Verlof</a><a href="#instellingen">Instellingen</a><a href="#opmerkingen">Opmerkingen</a>
+</nav>
+</div></header>
+
+<main><div class="wrap">
+<p id="ro"></p>
+<div id="mailbar"></div>
+
+<div class="v" id="v-overzicht">
+<div class="today" id="today"></div>
+<h2>Aandacht nodig</h2>
+<div id="alarms"></div>
+<div class="acts"><button id="tourstart">Uitleg: rondleiding door de pagina</button></div>
+<h2>Laatste wijzigingen</h2>
+<ul class="log" id="log"></ul>
+</div>
+
+<div class="v" id="v-wacht">
+<h2>Telefoonwacht</h2>
+<p class="hint">Wie maandag wacht heeft, heeft ook het weekend (vrijdag, zaterdag, zondag) en de week daarna geen wacht. Dinsdag, woensdag en donderdag gaan elk naar iemand anders. Tik op een dag om die dienst aan iemand anders te geven.</p>
+<p class="leg">Lichtblauwe vakjes = weekendblok (ma, vr, za, zo). Rood = gat (verlof of niemand). Oranje rand = regel gebroken (wacht in de rustweek).</p>
+<div id="weken"></div>
+<div class="acts"><button id="meer">Meer weken tonen</button><button class="main edit" id="verleng">Planning 8 weken verlengen</button></div>
+<div class="edit"><h2>Opnieuw berekenen</h2>
+<p class="hint">Maakt de telefoonwacht vanaf een gekozen maandag opnieuw, rekening houdend met verlof en eerlijke verdeling. Manuele wijzigingen vanaf die datum gaan dan verloren.</p>
+<div class="acts"><div style="width:12em"><label for="regenvan">Vanaf</label><input type="date" id="regenvan"></div><button id="regen" style="align-self:end">Opnieuw berekenen</button></div>
+</div></div>
+
+<div class="v" id="v-werk">
+<h2>Werkrooster</h2>
+<p class="hint">Iedereen werkt elke maandag. In de cyclus van 4 weken heeft telkens één medewerker vrij (instelbaar bij Instellingen). Tik op een vakje om voor die ene dag te wisselen tussen werkt en vrij; een stippelrand betekent manueel aangepast.</p>
+<div id="werkweken"></div>
+<div class="acts"><button id="werkmeer">Meer weken tonen</button></div>
+</div>
+
+<div class="v" id="v-verlof">
+<h2>Verlof of afwezigheid invoeren</h2>
+<p class="hint">Na het opslaan zie je meteen of er gaten vallen in de telefoonwacht of het werkrooster, met een voorstel wie kan overnemen.</p>
+<div class="row r4">
+<div class="n"><label for="vw">Wie</label><select id="vw"></select></div>
+<div><label for="vv">Van</label><input type="date" id="vv"></div>
+<div><label for="vt">Tot en met</label><input type="date" id="vt"></div>
+<div><label for="vr">Reden (mag leeg)</label><input id="vr" placeholder="verlof, ziek, afspraak…"></div>
+<button class="main" id="vadd" style="padding:0" aria-label="Opslaan">＋</button>
+</div>
+<div id="vmsg"></div>
+<h2>Ingevoerd verlof</h2>
+<div id="vlist"></div>
+</div>
+
+<div class="v" id="v-opmerkingen">
+<h2>Opmerkingen</h2>
+<p class="hint">Alles wat via het vak "Opmerking of vraag" binnenkwam, nieuwste eerst. Zet een opmerking op afgehandeld als ze verwerkt is.</p>
+<div id="opmlist"></div>
+</div>
+
+<div class="v" id="v-instellingen">
+<h2>Telefoonwacht: wie draait mee</h2>
+<p class="hint">Voeg mensen toe of haal ze weg; de planning houdt er rekening mee bij verlengen of opnieuw berekenen. Met minder dan 5 mensen lukt de rustweek na het weekend niet altijd.</p>
+<div id="wg"></div>
+<button id="wgadd">+ Persoon toevoegen</button>
+<h2>Werkrooster</h2>
+<div class="three">
+<div><label for="cstart">Week 1 van de cyclus begint op (maandag)</label><input type="date" id="cstart"></div>
+<div><label for="cmin">Minimum aanwezig per dag</label><input id="cmin" inputmode="numeric"></div>
+</div>
+<label style="margin-top:12px">Medewerkers</label>
+<div id="mw"></div>
+<label style="margin-top:12px">Open op</label>
+<div class="days" id="wdagen"></div>
+<label style="margin-top:14px">Vrije dagen in de cyclus</label>
+<div id="pat"></div>
+<h2>Doorschakelen</h2>
+<div class="three"><div><label for="cent">Nummer dat doorgeschakeld wordt (optioneel)</label><input id="cent" inputmode="tel" placeholder="bv. 089 00 00 00"></div></div>
+<h2>E-mail</h2>
+<p class="hint">Bij een overname of een opmerking toont de pagina een knop die je eigen mailprogramma (bv. Outlook) opent met een ingevulde mail. Je kijkt ze na en drukt zelf op Verzenden. Vul hierboven per persoon een e-mailadres in.</p>
+<div class="three"><div><label for="bmail">E-mail van de beheerder (voor opmerkingen)</label><input id="bmail" type="email" inputmode="email"></div></div>
+<p class="hint" style="margin-top:8px">Op de meeste gsm's en bij Belgische operatoren stel je doorschakelen in door op het toestel <span class="code">**21*nummer#</span> te bellen en stop je het met <span class="code">##21#</span>. De pagina toont bij Overzicht de juiste code voor wie wacht heeft. Kijk best eenmalig na bij jullie operator of dit werkt.</p>
+<h2>Naar Excel</h2>
+<div class="acts"><button id="cpx">Kopieer voor Excel</button><button id="dl" style="display:none">Download .csv voor Excel</button><span id="cpmsg" class="note"></span></div>
+<h2>Back-up en overzetten</h2>
+<p class="hint">Alle gegevens in één blok tekst: om te bewaren, of om over te zetten naar een andere opslag.</p>
+<div class="acts"><button id="bkcp">Kopieer alle gegevens</button></div>
+<textarea id="bkin" placeholder="Plak hier een eerder gekopieerd blok om het terug te zetten"></textarea>
+<div class="acts"><button id="bkset">Terugzetten</button><span id="bkmsg" class="note"></span></div>
+</div>
+
+<div id="opmbox">
+<h2>Opmerking of vraag</h2>
+<p class="hint">Mis je iets, klopt er iets niet of heb je een wens? Schrijf het hier. Het komt bij de beheerder terecht.</p>
+<div class="three" style="max-width:none;grid-template-columns:minmax(0,12em) minmax(0,1fr)">
+<div><label for="opmnaam">Je naam</label><input id="opmnaam" autocomplete="name"></div>
+<div><label for="opmtekst">Opmerking</label><textarea id="opmtekst" rows="2" style="min-height:44px"></textarea></div>
+</div>
+<div class="acts"><button class="main" id="opmstuur">Versturen</button><span id="opmmsg" class="note"></span></div>
+</div>
+<div id="save"></div>
+</div></main>
+
+<script type="application/json" id="snap">null</script>
+<div id="ov"></div>
+<div id="sheet"><div class="in" id="sheetin"></div></div>
+
+<script>
+{
+const DAG=['ma','di','wo','do','vr','za','zo'];
+const MAAND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const BLK=[0,4,5,6];
+const KL=['#e4572e','#1f4fd1','#17a398','#b04ad0','#e0a400','#5b8c2a','#d63d7a','#6b6b6b'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const wd=s=>(parse(s).getDay()+6)%7;
+const mon=s=>add(s,-wd(s));
+const nice=s=>{const d=parse(s);return DAG[wd(s)]+' '+d.getDate()+' '+MAAND[d.getMonth()]};
+const kort=s=>{const d=parse(s);return d.getDate()+' '+MAAND[d.getMonth()]};
+const wkn=s=>{const d=parse(add(s,3-wd(s)));const j=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-j)/864e5-3+((j.getDay()+6)%7))/7)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+const $=id=>document.getElementById(id);
+const VANDAAG=ymd(new Date());
+const cuse=()=>Promise.resolve(null);
+
+function standaard(){
+  const m=mon(VANDAAG);
+  return{v:2,stamp:0,
+    cfg:{start:m,min:3,open:[1,1,1,1,1,1,0],centrale:'',
+      mw:['A','B','C','D'],
+      pat:[{wie:'A',d:[0,1,0,0,0,0,0]},{wie:'B',d:[0,0,1,0,0,0,0]},{wie:'C',d:[0,0,0,1,0,0,0]},{wie:'D',d:[0,0,0,0,1,1,1]}],
+      wacht:['A','B','C','D','E'].map(n=>({id:uid(),naam:n,tel:''}))},
+    plan:{},verlof:[],ov:{},log:[],opm:[]};
+}
+let S=null,db=null,dbReady=false,tmr=null,nW=8,nWerk=6,sheet=null,regenOk=0,claudeVoorstel=null;
+let SNAP=null,RO=false;try{SNAP=JSON.parse($('snap').textContent)}catch(e){}
+try{S=JSON.parse(localStorage.getItem('dienstplanning-web')||'null')}catch(e){}
+if((!S||S.v!==2)&&SNAP&&SNAP.v===2){S=SNAP;zetRO(true)}
+if(!S||S.v!==2)S=standaard();
+const PAG={overzicht:'Overzicht',wacht:'Telefoonwacht',werk:'Werkrooster',verlof:'Verlof',instellingen:'Instellingen'};
+function zetRO(on){RO=on;document.body.classList.toggle('ro',on);
+  if(on){const t=new Date(SNAP&&SNAP.gedeeld||Date.now());$('ro').textContent='Alleen bekijken · stand van '+t.getDate()+' '+MAAND[t.getMonth()]+' '+pad(t.getHours())+':'+pad(t.getMinutes())+'. Verlof of een ruil? Geef het door aan de planner.';
+    if(['verlof','instellingen'].includes((location.hash||'').slice(1)))location.hash='#overzicht'}}
+
+const P=()=>S.cfg.wacht.filter(p=>p.naam.trim());
+const pid=id=>S.cfg.wacht.find(p=>p.id===id);
+const kleur=id=>KL[Math.max(0,S.cfg.wacht.findIndex(p=>p.id===id))%KL.length];
+const afw=(naam,d)=>S.verlof.find(v=>v.wie===naam&&d>=v.van&&d<=v.tot);
+const alleNamen=()=>[...new Set([...S.cfg.mw,...P().map(p=>p.naam)].map(n=>n.trim()).filter(Boolean))];
+const laatste=()=>Object.keys(S.plan).sort().pop()||null;
+const weP=m=>S.plan[add(m,5)]||S.plan[m];
+
+function logw(t){S.log.unshift({t:Date.now(),x:t});S.log=S.log.slice(0,40)}
+function changed(){S.stamp=Date.now();try{localStorage.setItem('dienstplanning-web',JSON.stringify(S))}catch(e){}
+  clearTimeout(tmr);tmr=setTimeout(bewaar,800);$('save').textContent='Bewaren…'}
+const API_URL='/api/dienstplanning';
+let tok='',srv=0,bezigSave=false;try{tok=localStorage.getItem('dp-token')||''}catch(e){}
+async function api(b){
+  const r=await fetch(API_URL,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:JSON.stringify(b)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!j)throw new Error(String(r.status));return j}
+const FOUT={PIN:'Die pincode klopt niet.',NIET_INGESTELD:'De beheerder moet de opslag en de pincode nog instellen.',PIN_INSTELLING:'De beheerder moet een pincode van 6 cijfers instellen.',TE_GROOT:'De planning is te groot om te bewaren. Verwijder oude opmerkingen of oud verlof.'};
+function wachtTekst(s){return 'Te veel foute pogingen op dit toestel. Probeer opnieuw over '+(s>=60?Math.ceil(s/60)+' minuten':s+' seconden')+'. Collega\'s kunnen gewoon verder werken.'}
+function lokaal(){try{localStorage.setItem('dienstplanning-web',JSON.stringify(S))}catch(e){}}
+function vergeetToken(){tok='';try{localStorage.removeItem('dp-token')}catch(e){}}
+async function bewaar(){
+  if(!dbReady)return;
+  if(bezigSave){clearTimeout(tmr);tmr=setTimeout(bewaar,800);return}
+  bezigSave=true;const st=S.stamp;
+  try{const r=await api({actie:'bewaren',data:S,basis:srv});
+    if(r.ok){srv=r.stamp||st;if(S.stamp===st)S.stamp=srv;$('save').textContent=S.stamp>st?'Bewaren…':'Bewaard. Iedereen ziet deze wijziging.'}
+    else if(r.conflict){S=r.data;srv=S.stamp||0;lokaal();render();$('save').textContent='Iemand anders wijzigde net ook iets. Je ziet nu de nieuwste stand; doe je laatste wijziging zo nodig opnieuw.'}
+    else if(r.fout==='TOKEN'){vergeetToken();dbReady=false;toonPin('De pincode is gewijzigd. Geef de nieuwe pincode.')}
+    else $('save').textContent=FOUT[r.fout]||('Bewaren lukte niet ('+r.fout+').')}
+  catch(e){$('save').textContent='Geen verbinding: nog niet bewaard. Nieuwe poging over 15 seconden.';clearTimeout(tmr);tmr=setTimeout(bewaar,15000)}
+  finally{bezigSave=false}}
+function toonPin(msg){$('pinbox').style.display='flex';$('pinmsg').textContent=msg||'Geef de pincode van het team (6 cijfers).';$('pinform').style.display='flex';$('pinin').value='';$('pinin').focus()}
+$('pinform').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinin').value.replace(/\\D/g,'');
+  if(pin.length!==6){$('pinmsg').textContent='De pincode heeft 6 cijfers.';return}
+  $('pinform').style.display='none';$('pinmsg').textContent='Controleren…';
+  try{const r=await api({actie:'login',pin});
+    if(r.ok){tok=r.token;try{localStorage.setItem('dp-token',tok)}catch(e){}return start()}
+    if(r.fout==='WACHT')return toonPin(wachtTekst(r.seconden||30));
+    toonPin(FOUT[r.fout]||('Fout: '+r.fout))}
+  catch(e){toonPin('Geen verbinding. Controleer je internet en probeer opnieuw.')}});
+async function poll(){
+  if(!dbReady||bezigSave||sheet||document.hidden||(S.stamp||0)>srv)return;
+  try{const r=await api({actie:'laden'});
+    if(r.fout==='TOKEN'){vergeetToken();dbReady=false;return toonPin('De pincode is gewijzigd. Geef de nieuwe pincode.')}
+    if(r.ok&&r.data&&r.data.v===2&&(r.stamp||0)>srv&&(S.stamp||0)<=srv){S=r.data;srv=r.stamp;lokaal();
+      if(!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}}catch(e){}}
+async function start(){
+  if(!tok)return toonPin();
+  $('pinform').style.display='none';$('pinmsg').textContent='Laden…';
+  try{const r=await api({actie:'laden'});
+    if(!r.ok){if(r.fout==='TOKEN'){vergeetToken();return toonPin()}
+      $('pinmsg').textContent=FOUT[r.fout]||('Fout: '+r.fout);return}
+    if(r.data&&r.data.v===2){S=r.data;srv=r.stamp||0}else{S=standaard();srv=r.stamp||0}
+    dbReady=true;lokaal();$('pinbox').style.display='none';render();
+    $('save').textContent='Verbonden. Wijzigingen worden voor iedereen bewaard.';
+    if(!r.data){S.stamp=Date.now();bewaar()}
+    if(!window._poll){window._poll=setInterval(poll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
+  }catch(e){$('pinmsg').textContent='Kon de planning niet laden. Controleer je internet en herlaad de pagina.'}}
+
+function cyc(d){const w=Math.round((parse(mon(d))-parse(S.cfg.start))/6048e5);return((w%4)+4)%4}
+function basis(n,d){if(!S.cfg.open[wd(d)])return'dicht';const p=S.cfg.pat[cyc(d)];return p&&p.wie===n&&p.d[wd(d)]?'vrij':'werkt'}
+function werk(n,d){if(afw(n,d))return'verlof';const o=S.ov[d+'|'+n];return o||basis(n,d)}
+
+function genereer(van,weken){
+  const L=P();if(L.length<2)return'Voeg eerst minstens twee mensen toe aan de telefoonwacht.';
+  const eind=add(van,7*weken);
+  for(const k of Object.keys(S.plan))if(k>=van&&k<eind)delete S.plan[k];
+  const cnt={},we={};L.forEach(p=>{cnt[p.id]=0;we[p.id]=0});
+  for(const[k,id]of Object.entries(S.plan))if(k<van&&cnt[id]!=null&&k>=add(van,-7*16)){cnt[id]++;if(wd(k)===5)we[id]++}
+  let last=weP(add(van,-7))||null;
+  let rot=L.findIndex(p=>p.id===last);
+  const rd=id=>(L.findIndex(p=>p.id===id)-rot-1+2*L.length)%L.length;
+  const ok=(p,d)=>!afw(p.naam,d);
+  for(let w=0;w<weken;w++){
+    const m=add(van,7*w),dag=i=>add(m,i);
+    const sc=p=>[BLK.filter(i=>!ok(p,dag(i))).length,we[p.id],cnt[p.id],rd(p.id)];
+    const kand=L.filter(p=>p.id!==last).sort((a,b)=>cmp(sc(a),sc(b)));
+    const wp=kand[0]||L[0];const used=new Set([wp.id]);
+    const kies=(d,uit)=>{const tiers=[p=>ok(p,d)&&!uit.includes(p.id)&&!used.has(p.id),p=>ok(p,d)&&!uit.includes(p.id),p=>ok(p,d)&&p.id!==last,p=>ok(p,d)];
+      for(const t of tiers){const c=L.filter(t).sort((a,b)=>cmp([cnt[a.id],rd(a.id)],[cnt[b.id],rd(b.id)]));if(c.length)return c[0]}return null};
+    BLK.forEach(i=>{const d=dag(i);const p=ok(wp,d)?wp:kies(d,[last,wp.id]);if(p){S.plan[d]=p.id;cnt[p.id]++;used.add(p.id)}});
+    [1,2,3].forEach(i=>{const d=dag(i);const p=kies(d,[last,wp.id]);if(p){S.plan[d]=p.id;cnt[p.id]++;used.add(p.id)}});
+    we[wp.id]++;last=wp.id;rot=L.findIndex(p=>p.id===wp.id);
+  }
+  return''}
+
+function voorstel(d,blok){
+  const cur=S.plan[d];const m=mon(d);const rust=weP(add(m,-7));
+  const dagen=blok?BLK.map(i=>add(m,i)).filter(x=>S.plan[x]===cur):[d];
+  const cnt={};P().forEach(p=>cnt[p.id]=0);
+  for(const[k,id]of Object.entries(S.plan))if(k>=add(m,-28)&&k<add(m,28)&&cnt[id]!=null)cnt[id]++;
+  return P().filter(p=>p.id!==cur&&dagen.every(x=>!afw(p.naam,x)&&S.plan[x]!==p.id)&&p.id!==rust)
+    .sort((a,b)=>cnt[a.id]-cnt[b.id]).slice(0,3)}
+function zet(d,id,blok){
+  const m=mon(d),cur=S.plan[d];const dagen=blok?BLK.map(i=>add(m,i)).filter(x=>S.plan[x]===cur||x===d):[d];
+  dagen.forEach(x=>{if(id)S.plan[x]=id;else delete S.plan[x]});
+  const p=pid(id);logw((blok?'Weekendblok week '+wkn(d):nice(d))+': telefoonwacht → '+(p?p.naam:'niemand'));
+  changed();render();
+  const oud=pid(cur);const naar=[p,oud].filter(x=>x&&okMail(x.mail));
+  if(p&&naar.length){const wat=dagen.map(nice).join(', ');
+    const body=[p.naam+' neemt de telefoonwacht over.','','Wanneer: '+wat,...(oud?['In plaats van: '+oud.naam]:[]),...(p.tel?['Telefoon: '+p.tel,'Doorschakelen: **21*'+p.tel.replace(/[^\d+]/g,'')+'#']:[]),'','Planning:',link()].join('\n');
+    toonMail(okMail(p.mail)?p.mail:'',oud&&okMail(oud.mail)?oud.mail:'','Telefoonwacht: '+p.naam+' op '+wat,body,'Laat '+esc(p.naam)+(oud?' en '+esc(oud.naam):'')+' het weten')}}
+const link=()=>location.href.split('#')[0];
+const okMail=m=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(m||'').trim());
+function mailto(to,cc,sub,body){return'mailto:'+encodeURI(to||'')+'?'+(cc?'cc='+encodeURI(cc)+'&':'')+'subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+function toonMail(to,cc,sub,body,titel){if(RO)return;$('mailbar').innerHTML=`<div class="al"><b>${titel}</b><div class="acts"><a class="knop" href="${esc(mailto(to,cc,sub,body))}">Mail openen</a><button class="sm" data-mailweg="1">Sluiten</button></div><div class="note">Opent je eigen mailprogramma met een ingevulde mail. Je verstuurt ze zelf.</div></div>`;$('mailbar').scrollIntoView({block:'nearest'})}
+
+function alarmen(){
+  const out=[];const L=laatste();const tot=L&&L<add(VANDAAG,84)?L:add(VANDAAG,84);
+  if(!L)out.push({k:'start'});
+  else if(L<add(VANDAAG,28))out.push({k:'kort',d:L});
+  for(let d=VANDAAG;L&&d<=tot;d=add(d,1)){
+    const id=S.plan[d],p=pid(id);
+    if(!p)out.push({k:'gat',d,x:'Niemand heeft telefoonwacht op '+nice(d)+'.'});
+    else{const v=afw(p.naam,d);
+      if(v)out.push({k:'gat',d,x:p.naam+' heeft '+(v.reden||'verlof')+' op '+nice(d)+' maar staat op telefoonwacht.'});
+      else if(weP(add(mon(d),-7))===id)out.push({k:'regel',d,x:p.naam+' had vorig weekend wacht en staat '+nice(d)+' opnieuw op telefoonwacht (rustweek).'})}
+  }
+  for(let d=VANDAAG;d<=add(VANDAAG,56);d=add(d,1)){
+    if(!S.cfg.open[wd(d)])continue;
+    const weg=S.cfg.mw.filter(n=>werk(n,d)!=='werkt');const er=S.cfg.mw.length-weg.length;
+    if(er<(+S.cfg.min||0))out.push({k:'werk',d,x:'Op '+nice(d)+' zijn maar '+er+' medewerkers aanwezig ('+weg.map(n=>n+' '+werk(n,d)).join(', ')+').'})}
+  return out}
+
+function rToday(){
+  const kaart=(lbl,d)=>{const p=pid(S.plan[d]);const v=p&&afw(p.naam,d);
+    if(!p||v)return`<div class="tc" style="background:var(--alarmbg)"><div class="lbl">${lbl} · ${esc(nice(d))}</div><div class="who" style="color:var(--alarm)">${p?esc(p.naam)+' is afwezig':'Niemand'}</div><div>${laatste()?'Kies hieronder wie overneemt.':'Maak eerst de planning (hieronder).'}</div></div>`;
+    const nr=p.tel.replace(/[^\d+]/g,'');
+    return`<div class="tc"><div class="lbl">${lbl} telefoonwacht · ${esc(nice(d))}</div><div class="who">${esc(p.naam)}</div>
+    ${p.tel?`<div class="tel">${esc(p.tel)}</div><div class="note" style="margin-top:6px">Doorschakelen${S.cfg.centrale?' van '+esc(S.cfg.centrale):''}: bel <span class="code">**21*${esc(nr)}#</span></div><div class="acts"><button class="sm" data-cp="**21*${esc(nr)}#">Kopieer code</button></div>`:`<div class="note">Nog geen telefoonnummer (zie Instellingen).</div>`}</div>`};
+  const aw=S.cfg.mw.filter(n=>werk(n,VANDAAG)==='werkt');
+  $('today').innerHTML=kaart('Vandaag',VANDAAG)+kaart('Morgen',add(VANDAAG,1))+
+    `<div class="tc"><div class="lbl">Aan het werk vandaag</div><div class="who">${S.cfg.open[wd(VANDAAG)]?aw.length+' van '+S.cfg.mw.length:'Gesloten'}</div><div>${esc(S.cfg.mw.filter(n=>!aw.includes(n)).map(n=>n+' ('+werk(n,VANDAAG)+')').join(', ')||'Iedereen is er.')}</div></div>`}
+
+function knoppen(d){const b=BLK.includes(wd(d));
+  const v=voorstel(d,false);const vb=b?voorstel(d,true):[];
+  return`<div class="acts">${v.map(p=>`<button class="sm" data-zet="${d}" data-id="${p.id}">${esc(p.naam)} neemt over</button>`).join('')}
+  ${vb.map(p=>`<button class="sm" data-zet="${d}" data-id="${p.id}" data-blok="1">${esc(p.naam)}: heel weekendblok</button>`).join('')}
+  <button class="sm" data-open="${d}">Andere keuze…</button></div>`}
+function rAlarms(){
+  const a=alarmen();
+  $('alarms').innerHTML=a.length?a.map(x=>{
+    if(x.k==='start')return`<div class="al w"><b>Er is nog geen telefoonwacht gepland.</b><div class="acts"><button class="main sm" data-act="verleng">Maak planning voor 8 weken</button></div></div>`;
+    if(x.k==='kort')return`<div class="al w"><b>De telefoonwacht is maar gepland tot ${esc(nice(x.d))}.</b><div class="acts"><button class="main sm" data-act="verleng">Verleng met 8 weken</button></div></div>`;
+    if(x.k==='werk')return`<div class="al w"><b>${esc(x.x)}</b><div class="note">Pas het werkrooster aan of vraag het Claude.</div></div>`;
+    return`<div class="al${x.k==='regel'?' w':''}"><b>${esc(x.x)}</b>${knoppen(x.d)}</div>`}).join('')
+  :'<p class="okmsg">Alles is ingevuld voor de komende weken.</p>';
+  const n=a.filter(x=>x.k==='gat').length;
+  document.querySelector('nav a[href="#overzicht"]').innerHTML='Overzicht'+(n?`<span class="n">${n}</span>`:'');
+  $('log').innerHTML=S.log.length?S.log.slice(0,10).map(l=>{const t=new Date(l.t);return`<li>${t.getDate()} ${MAAND[t.getMonth()]} ${pad(t.getHours())}:${pad(t.getMinutes())} · ${esc(l.x)}</li>`}).join(''):'<li>Nog niets gewijzigd.</li>'}
+
+function rWacht(){
+  const m0=mon(VANDAAG);const L=laatste();let h='';
+  for(let w=-1;w<nW;w++){const m=add(m0,7*w);const rust=weP(add(m,-7));
+    h+=`<div class="wk"><div class="wkh">Week ${wkn(m)} <span>${kort(m)} – ${kort(add(m,6))}${w>=0?` · <button class="sm edit" data-weekmail="${m}" style="min-height:28px;padding:0 8px;font-size:13px">Mail week</button>`:''}</span></div><div class="grid">`;
+    for(let i=0;i<7;i++){const d=add(m,i),p=pid(S.plan[d]);
+      const bad=(p&&afw(p.naam,d))||(!p&&L&&d<=L&&d>=VANDAAG);const rule=p&&!bad&&rust===p.id;
+      h+=`<button class="c${BLK.includes(i)?' blk':''}${bad?' bad':''}${rule?' rule':''}${d<VANDAAG?' past':''}${d===VANDAAG?' now':''}" data-open="${d}"><small>${DAG[i]} ${parse(d).getDate()}</small><span class="nm" style="--pc:${p?kleur(p.id):'transparent'}">${p?esc(p.naam):'–'}</span></button>`}
+    h+='</div></div>'}
+  $('weken').innerHTML=h;
+  if(!$('regenvan').value)$('regenvan').value=add(mon(VANDAAG),7)}
+
+function rWerk(){
+  const m0=mon(VANDAAG);let h='';
+  for(let w=0;w<nWerk;w++){const m=add(m0,7*w);
+    h+=`<div class="wk"><div class="wkh">Week ${wkn(m)} · cyclusweek ${cyc(m)+1}<span>${kort(m)} – ${kort(add(m,6))}</span></div><table class="wt"><thead><tr><th></th>${DAG.map((x,i)=>`<th>${x} ${parse(add(m,i)).getDate()}</th>`).join('')}</tr></thead><tbody>`;
+    S.cfg.mw.forEach(n=>{h+=`<tr><td>${esc(n)}</td>${DAG.map((_,i)=>{const d=add(m,i),s=werk(n,d);return`<td><button class="st-${s}${S.ov[d+'|'+n]&&s!=='verlof'?' st-ov':''}" data-werk="${d}" data-n="${esc(n)}"${s==='verlof'?' disabled':''}>${s==='werkt'?'✓':s==='dicht'?'–':s}</button></td>`}).join('')}</tr>`});
+    h+=`<tr><td class="note">aanwezig</td>${DAG.map((_,i)=>{const d=add(m,i);if(!S.cfg.open[i])return'<td></td>';const c=S.cfg.mw.filter(n=>werk(n,d)==='werkt').length;return`<td class="cnt${c<(+S.cfg.min||0)?' low':''}">${c}</td>`}).join('')}</tr></tbody></table></div>`}
+  $('werkweken').innerHTML=h}
+
+function rVerlof(){
+  const keep=$('vw').value;
+  $('vw').innerHTML=alleNamen().map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join('');
+  if(!$('vv').value){$('vv').value=VANDAAG;$('vt').value=VANDAAG}
+  const L=[...S.verlof].sort((a,b)=>a.van<b.van?-1:1);
+  $('vlist').innerHTML=L.length?L.map(v=>`<div class="row r2" style="${v.tot<VANDAAG?'opacity:.55':''}"><div><b>${esc(v.wie)}</b> · ${esc(nice(v.van))}${v.tot!==v.van?' t/m '+esc(nice(v.tot)):''}</div><div class="note">${esc(v.reden||'verlof')}</div><button class="x" data-vdel="${v.id}" aria-label="Verwijder">✕</button></div>`).join(''):'<p class="note">Nog geen verlof ingevoerd.</p>'}
+
+function rInst(){
+  $('wg').innerHTML=S.cfg.wacht.map((p,i)=>`<div class="row r3"><div><label>Naam</label><input data-wg="${i}" data-f="naam" value="${esc(p.naam)}" style="border-left:6px solid ${kleur(p.id)}"></div><div><label>Telefoon</label><input data-wg="${i}" data-f="tel" inputmode="tel" value="${esc(p.tel)}"></div><div><label>E-mail</label><input data-wg="${i}" data-f="mail" type="email" inputmode="email" value="${esc(p.mail||'')}"></div><button class="x" data-wgdel="${i}" aria-label="Verwijder">✕</button></div>`).join('');
+  $('cstart').value=S.cfg.start;$('cmin').value=S.cfg.min;$('cent').value=S.cfg.centrale||'';$('bmail').value=S.cfg.beheerMail||'';
+  $('mw').innerHTML=`<div class="three" style="grid-template-columns:repeat(4,minmax(0,1fr))">${S.cfg.mw.map((n,i)=>`<input data-mw="${i}" value="${esc(n)}" aria-label="Medewerker ${i+1}">`).join('')}</div>`;
+  $('wdagen').innerHTML=DAG.map((x,i)=>`<label><input type="checkbox" data-open-d="${i}"${S.cfg.open[i]?' checked':''}>${x}</label>`).join('');
+  $('pat').innerHTML=S.cfg.pat.map((p,k)=>`<div class="pat"><b>Week ${k+1}</b><select data-pat="${k}">${S.cfg.mw.map(n=>`<option${n===p.wie?' selected':''}>${esc(n)}</option>`).join('')}</select><div class="days">${DAG.map((x,i)=>`<label><input type="checkbox" data-patd="${k}" data-i="${i}"${p.d[i]?' checked':''}>${x}</label>`).join('')}</div></div>`).join('')}
+
+function huidige(){return(location.hash||'#overzicht').slice(1)}
+function render(){
+  if(!S.opm)S.opm=[];
+  const v=['overzicht','wacht','werk','verlof','instellingen','opmerkingen'].includes(huidige())?huidige():'overzicht';
+  document.body.classList.toggle('v-opmerkingen',v==='opmerkingen');
+  document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  rAlarms();
+  if(v==='overzicht')rToday();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen')rInst();if(v==='opmerkingen')rOpm();
+  if(tourI<0)tourAuto();
+  const no=S.opm.filter(o=>!o.klaar).length;document.querySelector('nav a[href="#opmerkingen"]').innerHTML='Opmerkingen'+(no?`<span class="n">${no}</span>`:'');
+  if(!$('opmnaam').value)try{$('opmnaam').value=localStorage.getItem('dp-naam')||''}catch(e){}}
+function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
+  $('opmlist').innerHTML=L.length?L.map(o=>{const t=new Date(o.t);return`<div class="om${o.klaar?' klaar':''}"><b>${esc(o.van||'Onbekend')}</b> <span class="note">· ${t.getDate()} ${MAAND[t.getMonth()]} ${pad(t.getHours())}:${pad(t.getMinutes())} · pagina ${esc(o.pagina)}</span><p>${esc(o.tekst)}</p><div class="acts" style="margin:6px 0 0"><button class="sm" data-opmklaar="${o.id}">${o.klaar?'Terug open zetten':'Afgehandeld'}</button><button class="sm" data-opmdel="${o.id}">Verwijderen</button></div></div>`}).join(''):'<p class="note">Nog geen opmerkingen.</p>'}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const TOUR=[
+ ['overzicht','Overzicht','Hier zie je in één oogopslag wie vandaag en morgen telefoonwacht heeft, met telefoonnummer, en hoeveel mensen er werken.','Onder "Aandacht nodig" staan gaten in de planning, met een knop om ze met één klik op te lossen. Hier vul je niets in.'],
+ ['wacht','Telefoonwacht','De planning van de telefoonwacht, week per week. Wie maandag heeft, heeft ook vrijdag, zaterdag en zondag, en de week erna geen wacht.','Ruilen? Tik op een dag en kies wie overneemt. Met "Planning 8 weken verlengen" maak je de volgende weken aan.'],
+ ['werk','Werkrooster','Wie er welke dag werkt en wie vrij is. Iedereen werkt op maandag; in de cyclus van 4 weken heeft telkens iemand een vaste vrije dag.','Tik op een vakje om één dag te wisselen tussen werkt en vrij. Een stippelrand betekent: met de hand aangepast.'],
+ ['verlof','Verlof','Vul hier verlof of afwezigheid in: kies je naam, de eerste en de laatste dag, en tik op ＋.','De pagina toont meteen of iemand je telefoonwacht of je dienst moet overnemen, met een voorstel wie dat kan.'],
+ ['instellingen','Instellingen','Vul hier per persoon de naam, het telefoonnummer en het mailadres in, en wie meedraait in de telefoonwacht.','Dit doe je één keer. Pas het aan als er iets verandert, bijvoorbeeld een nieuw nummer.'],
+ ['opmerkingen','Opmerkingen','Onderaan elke pagina staat het vak "Opmerking of vraag". Wat daar geschreven wordt, komt hier binnen.','Zet een opmerking op afgehandeld als ze verwerkt is.']];
+let tourI=-1;
+function tourToon(i){
+  tourI=i;const [v,t,a,b]=TOUR[i];
+  if(!$('tourdim')){document.body.insertAdjacentHTML('beforeend','<div class="tourdim" id="tourdim"></div><div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourt"></div>')}
+  if(location.hash!=='#'+v)location.hash='#'+v;else{render();scrollTo(0,0)}
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('tourhi',x.getAttribute('href')==='#'+v));
+  const hl=document.querySelector('nav a.tourhi');if(hl)hl.scrollIntoView({inline:'center',block:'nearest'});
+  $('tour').innerHTML=`<div class="stp">Stap ${i+1} van ${TOUR.length}</div><h3 id="tourt">${t}</h3><p>${a}</p><p>${b}</p><div class="acts">${i?'<button data-tour="-1">Vorige</button>':''}<span class="sp"></span><button data-tour="x">Sluiten</button><button class="main" data-tour="1">${i===TOUR.length-1?'Klaar':'Volgende'}</button></div>`;
+  $('tour').querySelector('button.main').focus()}
+function tourStop(){tourI=-1;['tourdim','tour'].forEach(id=>{const e=$(id);if(e)e.remove()});
+  document.querySelectorAll('nav a.tourhi').forEach(x=>x.classList.remove('tourhi'));
+  try{localStorage.setItem('dp-rondleiding','1')}catch(e){}
+  if(location.hash!=='#overzicht')location.hash='#overzicht'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){const d=b.dataset.tour;if(d==='x')return tourStop();const n=tourI+Number(d);n>=TOUR.length?tourStop():tourToon(Math.max(0,n));return}
+  if(e.target.id==='tourstart')tourToon(0);if(e.target.id==='tourdim')tourStop()});
+document.addEventListener('keydown',e=>{if(tourI<0)return;if(e.key==='Escape')tourStop();if(e.key==='ArrowRight')$('tour').querySelector('button.main').click();if(e.key==='ArrowLeft'&&tourI>0)tourToon(tourI-1)});
+function tourAuto(){if(window._tourKeek||RO)return;const pb=$('pinbox');if(pb&&pb.style.display!=='none')return;window._tourKeek=1;
+  let gezien=false;try{gezien=!!localStorage.getItem('dp-rondleiding')}catch(e){}if(!gezien)setTimeout(()=>tourToon(0),400)}
+
+
+function openSheet(d){sheet=d;const p=pid(S.plan[d]);const m=mon(d);const rust=weP(add(m,-7));const b=BLK.includes(wd(d));
+  $('sheetin').innerHTML=`<h2 style="margin:0">${esc(nice(d))}</h2><p class="note" style="margin:2px 0 8px">Nu: ${p?esc(p.naam)+(p.tel?' · '+esc(p.tel):''):'niemand'}</p>
+  ${b&&p?`<label class="chk"><input type="checkbox" id="blk"> Ook de andere dagen van dit weekendblok die ${esc(p.naam)} heeft</label>`:''}
+  <div class="pick">${P().map(q=>{const v=afw(q.naam,d);const r=[];if(v)r.push(v.reden||'verlof');if(rust===q.id)r.push('rustweek');if(S.plan[d]===q.id)r.push('heeft deze dag');
+    return`<button class="${S.plan[d]===q.id?'cur':''}" data-kies="${q.id}"${v?' disabled':''} style="border-left:6px solid ${kleur(q.id)}">${esc(q.naam)}<span>${esc(r.join(' · ')||(q.tel||''))}</span></button>`}).join('')}
+  <button data-kies="">Niemand (leeg laten)</button></div>
+  <div class="acts"><button id="sluit">Sluiten</button></div>`;
+  $('ov').style.display=$('sheet').style.display='block';$('sluit').focus()}
+function sluit(){$('ov').style.display=$('sheet').style.display='none';sheet=null}
+$('ov').onclick=sluit;addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)sluit()});
+function melding(t){location.hash='#overzicht';render();$('alarms').insertAdjacentHTML('afterbegin',`<div class="al"><b>${esc(t)}</b></div>`)}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
+  if(RO&&!['meer','werkmeer','cpx','sluit'].includes(t.id)&&!ds.cp)return;
+  if(t.id==='deel')return deel();
+  if(t.id==='sluit')return sluit();
+  if(ds.kies!==undefined&&sheet){const b=$('blk')&&$('blk').checked;const d=sheet;sluit();return zet(d,ds.kies,b)}
+  if(ds.open)return openSheet(ds.open);
+  if(ds.zet)return zet(ds.zet,ds.id,!!ds.blok);
+  if(ds.act==='verleng'||t.id==='verleng'){const L=laatste();const van=L&&L>=mon(VANDAAG)?add(mon(L),7):mon(VANDAAG);const f=genereer(van,8);if(f)return melding(f);logw('Telefoonwacht gepland van '+nice(van)+' tot '+nice(add(van,55)));changed();return render()}
+  if(t.id==='meer'){nW+=8;return rWacht()}
+  if(t.id==='werkmeer'){nWerk+=6;return rWerk()}
+  if(t.id==='regen'){const v=$('regenvan').value;if(!v)return;
+    if(regenOk<Date.now()){regenOk=Date.now()+6000;t.textContent='Klik nogmaals om te bevestigen';setTimeout(()=>t.textContent='Opnieuw berekenen',6000);return}
+    regenOk=0;t.textContent='Opnieuw berekenen';const van=mon(v);const L=laatste();const wk=Math.max(8,L?Math.ceil((parse(L)-parse(van))/6048e5):8);
+    const f=genereer(van,wk);if(f)return melding(f);logw('Telefoonwacht opnieuw berekend vanaf '+nice(van));changed();return render()}
+  if(ds.werk){const d=ds.werk,n=ds.n,k=d+'|'+n;const cur=werk(n,d);if(cur==='dicht')return;const nw=cur==='werkt'?'vrij':'werkt';
+    if(nw===basis(n,d))delete S.ov[k];else S.ov[k]=nw;logw('Werkrooster '+nice(d)+': '+n+' '+nw);changed();return render()}
+  if(t.id==='vadd'){const v={id:uid(),wie:$('vw').value,van:$('vv').value,tot:$('vt').value||$('vv').value,reden:$('vr').value.trim()};
+    if(!v.wie||!v.van)return;if(v.tot<v.van)[v.van,v.tot]=[v.tot,v.van];
+    S.verlof.push(v);logw('Verlof '+v.wie+': '+nice(v.van)+(v.tot!==v.van?' t/m '+nice(v.tot):''));changed();
+    const gaten=[];for(let d=v.van;d<=v.tot;d=add(d,1)){const p=pid(S.plan[d]);if(p&&p.naam===v.wie)gaten.push(d)}
+    $('vmsg').innerHTML=gaten.length?`<div class="al"><b>${esc(v.wie)} heeft telefoonwacht op ${esc(gaten.map(nice).join(', '))}. Wie neemt over?</b>${gaten.map(d=>`<div style="margin-top:8px"><span class="note">${esc(nice(d))}</span>${knoppen(d)}</div>`).join('')}</div>`:'<p class="okmsg">Opgeslagen. Geen gaten in de telefoonwacht.</p>';
+    $('vr').value='';render();
+    if(okMail(S.cfg.beheerMail)){const pv=P().find(q=>q.naam===v.wie);
+      const body=['Verlof ingevoerd','','Wie: '+v.wie,'Van: '+nice(v.van),'Tot en met: '+nice(v.tot),...(v.reden?['Reden: '+v.reden]:[]),gaten.length?'Telefoonwacht te herverdelen: '+gaten.map(nice).join(', '):'Geen gaten in de telefoonwacht.','','Planning:',link()].join('\n');
+      toonMail(S.cfg.beheerMail.trim(),pv&&okMail(pv.mail)?pv.mail:'','Verlof '+v.wie+': '+nice(v.van)+(v.tot!==v.van?' – '+nice(v.tot):''),body,'Laat de beheerder weten dat er verlof is ingevoerd')}
+    return}
+  if(ds.vdel){S.verlof=S.verlof.filter(v=>v.id!==ds.vdel);logw('Verlof verwijderd');changed();return render()}
+  if(t.id==='wgadd'){S.cfg.wacht.push({id:uid(),naam:'',tel:''});changed();rInst();return $('wg').querySelector('.row:last-child input').focus()}
+  if(ds.wgdel){S.cfg.wacht.splice(+ds.wgdel,1);changed();return rInst()}
+  if(ds.cp){try{await navigator.clipboard.writeText(ds.cp);t.textContent='Gekopieerd'}catch(_){t.textContent='Lukt niet'}return}
+  if(t.id==='cpx'){try{await navigator.clipboard.writeText(tabel('\t'));$('cpmsg').textContent='Gekopieerd. Plak in Excel.'}catch(_){$('cpmsg').textContent='Kopiëren lukte niet.'}return}
+  if(t.id==='ask')return vraag();
+  if(t.id==='opmstuur'){const tekst=$('opmtekst').value.trim(),van=$('opmnaam').value.trim();if(!tekst){$('opmmsg').textContent='Schrijf eerst je opmerking.';return}
+    try{localStorage.setItem('dp-naam',van)}catch(_){}
+    if(!S.opm)S.opm=[];S.opm.push({id:uid(),t:Date.now(),van,pagina:PAG[huidige()]||'Overzicht',tekst:tekst.slice(0,2000),klaar:0});S.opm=S.opm.slice(-200);
+    logw('Opmerking van '+(van||'onbekend'));changed();$('opmtekst').value='';render();
+    if(okMail(S.cfg.beheerMail)){$('opmmsg').innerHTML='Verstuurd. Bedankt! <a href="'+esc(mailto(S.cfg.beheerMail.trim(),'','Opmerking dienstplanning: '+(PAG[huidige()]||'Overzicht'),['Van: '+(van||'onbekend'),'Pagina: '+(PAG[huidige()]||'Overzicht'),'',tekst,'','Planning:',link()].join('\n')))+'">Ook als mail sturen</a>'}else $('opmmsg').textContent='Verstuurd. Bedankt!';return}
+  if(ds.mailweg){$('mailbar').innerHTML='';return}
+  if(ds.weekmail){const m=ds.weekmail;const ids=new Set();const reg=[];
+    for(let i=0;i<7;i++){const d=add(m,i),p=pid(S.plan[d]);if(p)ids.add(p.id);reg.push(nice(d)+': '+(p?p.naam:'niemand'))}
+    const aan=P().filter(p=>ids.has(p.id)&&okMail(p.mail)).map(p=>p.mail.trim()).join(',');
+    const tel=P().filter(p=>ids.has(p.id)&&p.tel).map(p=>p.naam+': '+p.tel);
+    toonMail(aan,'','Telefoonwacht week '+wkn(m)+' ('+kort(m)+' – '+kort(add(m,6))+')',['Telefoonwacht week '+wkn(m),'',...reg,...(tel.length?['','Telefoonnummers:',...tel]:[]),'','Planning:',link()].join('\n'),'Weekoverzicht week '+wkn(m)+' mailen naar wie die week wacht heeft');return}
+  if(ds.opmklaar){const o=S.opm.find(x=>x.id===ds.opmklaar);if(o){o.klaar=o.klaar?0:1;changed();render()}return}
+  if(ds.opmdel){S.opm=S.opm.filter(x=>x.id!==ds.opmdel);changed();return render()}
+  if(t.id==='bkcp'){try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkmsg').textContent='Gekopieerd.'}catch(_){$('bkin').value=JSON.stringify(S);$('bkmsg').textContent='Kopiëren lukte niet: de gegevens staan in het vak, kopieer ze zelf.'}return}
+  if(t.id==='bkset'){let o=null;try{o=JSON.parse($('bkin').value)}catch(_){}
+    if(!o||o.v!==2||!o.cfg||!o.plan){$('bkmsg').textContent='Dit is geen geldig blok met gegevens.';return}
+    if(regenOk<Date.now()){regenOk=Date.now()+6000;$('bkmsg').textContent='Alles wordt vervangen. Klik nogmaals op Terugzetten om te bevestigen.';return}
+    regenOk=0;S=o;S.log=S.log||[];S.ov=S.ov||{};S.verlof=S.verlof||[];logw('Gegevens teruggezet');changed();$('bkin').value='';$('bkmsg').textContent='Teruggezet.';return render()}
+  if(t.id==='apply'&&claudeVoorstel){let n=0;claudeVoorstel.forEach(c=>{if(!/^\d{4}-\d\d-\d\d$/.test(c.datum||''))return;const p=P().find(q=>q.naam.trim().toLowerCase()===String(c.persoon||'').trim().toLowerCase());if(p){S.plan[c.datum]=p.id;n++}else if(!c.persoon){delete S.plan[c.datum];n++}});
+    logw('Voorstel van Claude toegepast ('+n+' dagen)');claudeVoorstel=null;$('ansch').innerHTML='';changed();return render()}
+});
+
+document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
+  if(ds.wg!=null){S.cfg.wacht[+ds.wg][ds.f]=t.value;return changed()}
+  if(ds.mw!=null){const old=S.cfg.mw[+ds.mw],nw=t.value;S.cfg.mw[+ds.mw]=nw;S.cfg.pat.forEach(p=>{if(p.wie===old)p.wie=nw});return changed()}
+  if(ds.openD!=null){S.cfg.open[+ds.openD]=t.checked?1:0;return changed()}
+  if(ds.pat!=null){S.cfg.pat[+ds.pat].wie=t.value;return changed()}
+  if(ds.patd!=null){S.cfg.pat[+ds.patd].d[+ds.i]=t.checked?1:0;return changed()}
+  if(t.id==='cstart'&&t.value){S.cfg.start=mon(t.value);return changed()}
+  if(t.id==='cmin'){S.cfg.min=t.value;return changed()}
+  if(t.id==='cent'){S.cfg.centrale=t.value;return changed()}
+  if(t.id==='bmail'){S.cfg.beheerMail=t.value.trim();return changed()}});
+document.addEventListener('change',e=>{if(e.target.dataset.mw!=null)rInst()});
+
+function tabel(sep){const q=v=>{v=String(v??'');return sep===';'&&/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
+  return rijen().map(x=>x.map(q).join(sep)).join('\r\n')}
+function rijen(){
+  const r=[['Datum','Dag','Week','Telefoonwacht','Telefoon',...S.cfg.mw.map(n=>'Werk '+n)]];
+  const L=laatste()||add(VANDAAG,55);
+  for(let d=mon(VANDAAG);d<=L;d=add(d,1)){const p=pid(S.plan[d]);const x=parse(d);
+    r.push([pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear(),DAG[wd(d)],wkn(d),p?p.naam:'',p?p.tel:'',...S.cfg.mw.map(n=>werk(n,d))])}
+  return r}
+
+async function vraag(){
+  const q=$('q').value.trim();if(!q)return;
+  const sm=await cuse('sample');if(!sm){$('qs').textContent='Claude is hier niet bereikbaar. Open de pagina ingelogd in Claude.';return}
+  const van=add(mon(VANDAAG),-7),tot=add(mon(VANDAAG),7*10);const plan=[];
+  for(let d=van;d<tot;d=add(d,1)){const p=pid(S.plan[d]);plan.push({datum:d,dag:DAG[wd(d)],wacht:p?p.naam:null,werk:Object.fromEntries(S.cfg.mw.map(n=>[n,werk(n,d)]))})}
+  const data={vandaag:VANDAAG,telefoonwachtgroep:P().map(p=>p.naam),medewerkers:S.cfg.mw,
+    regels:['Wie maandag telefoonwacht heeft, heeft ook vrijdag, zaterdag en zondag van die week (weekendblok).','Dinsdag, woensdag en donderdag elk een andere persoon.','Wie het weekendblok had, heeft de week erna geen telefoonwacht.','Werkrooster: in een cyclus van 4 weken heeft telkens één medewerker vrij: '+S.cfg.pat.map((p,i)=>'week '+(i+1)+': '+p.wie+' vrij op '+DAG.filter((_,j)=>p.d[j]).join('/')).join('; '),'Minimum aanwezig per open dag: '+S.cfg.min],
+    verlof:S.verlof.map(v=>({wie:v.wie,van:v.van,tot:v.tot,reden:v.reden})),
+    alarmen:alarmen().filter(a=>a.x).map(a=>a.x),planning:plan};
+  const pr=`Je helpt bij een dienstplanning (telefoonwacht en werkrooster) van een klein team in België. Antwoord in eenvoudig Nederlands, kort en concreet.
+Vraagt de gebruiker om een wijziging in de telefoonwacht, stel die dan voor als lijst van dagen met de nieuwe persoon (exacte naam uit telefoonwachtgroep, of "" om leeg te maken). Houd je aan de regels en het verlof; zeg het eerlijk als iets een regel breekt. Werkrooster-wijzigingen beschrijf je alleen in tekst.
+Antwoord ALLEEN met JSON: {"antwoord":"tekst voor de gebruiker","wijzigingen":[{"datum":"JJJJ-MM-DD","persoon":"Naam"}]}
+
+GEGEVENS:
+${JSON.stringify(data)}
+
+VRAAG:
+${q}`;
+  $('ask').disabled=true;const t0=Date.now();const tk=setInterval(()=>$('qs').textContent='Claude denkt na… '+Math.round((Date.now()-t0)/1000)+' s',1000);$('qs').textContent='Claude denkt na…';
+  try{const r=await sm(pr,{cache:false});const s=r.text.replace(/```(json)?/g,'');const j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
+    $('ans').style.display='block';$('ans').textContent=j.antwoord||'';
+    claudeVoorstel=(j.wijzigingen||[]).filter(c=>c&&c.datum);
+    $('ansch').innerHTML=claudeVoorstel.length?`<div class="al w"><b>Voorgestelde wijzigingen telefoonwacht</b><ul>${claudeVoorstel.map(c=>`<li>${esc(/^\d{4}-\d\d-\d\d$/.test(c.datum)?nice(c.datum):c.datum)} → ${esc(c.persoon||'niemand')}</li>`).join('')}</ul><div class="acts"><button class="main sm" id="apply">Toepassen</button></div></div>`:'';
+    $('qs').textContent=''}
+  catch(e){$('qs').textContent=e&&e.code==='rate_limited'?'Even te veel vragen; probeer straks opnieuw.':'Er ging iets mis. Probeer opnieuw.'}
+  finally{clearInterval(tk);$('ask').disabled=false}}
+
+async function deel(){const m=$('deelmsg');
+  const art=await cuse('artifact');if(!art){m.textContent='Bijwerken kan hier niet.';return}
+  m.textContent='Bezig…';
+  try{let src='';for(const u of['index.html',location.pathname]){try{const r=await fetch(u,{cache:'no-store'});const t=await r.text();if(/^\s*<!DOCTYPE html>/i.test(t)&&t.includes('id="snap"')){src=t;break}}catch(_){}}
+    if(!src){m.textContent='Kon de pagina niet lezen om bij te werken.';return}
+    const snap=Object.assign({},S,{log:[],gedeeld:Date.now()});
+    const json=JSON.stringify(snap).replace(/</g,'\\u003c');
+    const out=src.replace(/(<script type="application\/json" id="snap">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
+    logw("Bijgewerkt voor collega's");changed();await bewaar();
+    await art.publish(out);m.textContent='Bijgewerkt. De pagina laadt opnieuw.'}
+  catch(e){m.textContent=e&&e.code==='not_writer'||e&&e.code==='not_granted'?'Alleen wie mag bewerken kan dit bijwerken.':e&&e.code==='conflict'?'Er was net een nieuwere versie; probeer opnieuw.':'Bijwerken lukte niet ('+(e&&e.code||'fout')+').'}}
+
+render();
+
+$('dl').style.display='';
+$('dl').onclick=()=>{const b=new Blob(['﻿'+tabel(';')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dienstplanning.csv';document.body.appendChild(a);a.click();a.remove();$('cpmsg').textContent='Gedownload. Open het bestand met Excel.'};
+
+start();
+}
+</script>
+</body>
+</html>
