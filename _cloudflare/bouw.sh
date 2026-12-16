@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir dist
 
-find . -type d \( -name '.?*' -o -name '_*' -o -name node_modules -o -path ./dist \) -prune -o \
+find . -type d \( -name '.?*' -o -name '_*' -o -name node_modules -o -path ./dist -o -path ./functions \) -prune -o \
   -type f ! -name '.*' ! -name '_*' ! -iname '*.md' ! -name CNAME -print |
 while IFS= read -r f; do
   # Een blok --- bovenaan is voor GitHub Pages (Jekyll). Cloudflare zou het als tekst tonen.

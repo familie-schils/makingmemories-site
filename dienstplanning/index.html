@@ -6,7 +6,6 @@
 <title>Dienstplanning</title>
 <meta name="claude:search" content="Een planner voor een werkrooster van vier medewerkers met een vrije dag in een cyclus van vier weken, en een telefoonwachtdienst met een instelbare groep en een weekendblok. Verlof invoeren geeft meteen een alarm voor de gaten, met voorstellen wie kan overnemen en een klik om de dienst over te zetten. Toont wie vandaag wacht heeft met telefoonnummer en doorschakelcode, en exporteert naar Excel; lijkt op een wachtdienstrooster of beurtrol.">
 <meta name="robots" content="noindex">
-<script src="config.js"></script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6570,#9aa5b1);
@@ -102,6 +101,7 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 #pinbox{position:fixed;inset:0;background:var(--band);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 #pinbox .pc{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;max-width:380px;width:100%}
 #pinbox form{display:flex;gap:8px}
+#pinbox input{flex:1;min-width:0;font-size:20px;letter-spacing:4px}
 #save{font-size:13px;color:var(--mut);margin-top:30px}
 #opmbox{margin-top:36px;padding-top:6px;border-top:1px solid var(--line)}
 .v-opmerkingen #opmbox{display:none}
@@ -115,7 +115,7 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 </style>
 </head>
 <body>
-<div id="pinbox"><div class="pc"><h1>Dienstplanning</h1><p id="pinmsg">Laden…</p><form id="pinform" style="display:none"><input id="pinin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Pincode"><button class="main">Openen</button></form></div></div>
+<div id="pinbox"><div class="pc"><h1>Dienstplanning</h1><p id="pinmsg">Laden…</p><form id="pinform" style="display:none"><input id="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" aria-label="Pincode"><button class="main">Openen</button></form></div></div>
 <header><div class="wrap">
 <h1>Dienstplanning</h1>
 <nav id="nav">
@@ -273,15 +273,16 @@ const weP=m=>S.plan[add(m,5)]||S.plan[m];
 function logw(t){S.log.unshift({t:Date.now(),x:t});S.log=S.log.slice(0,40)}
 function changed(){S.stamp=Date.now();try{localStorage.setItem('dienstplanning-web',JSON.stringify(S))}catch(e){}
   clearTimeout(tmr);tmr=setTimeout(bewaar,800);$('save').textContent='Bewaren…'}
-const SUPA=window.DP_SUPA||null,API=!!(SUPA&&SUPA.url&&SUPA.key);
-let pinv='',srv=0,bezigSave=false;try{pinv=localStorage.getItem('dp-pin')||''}catch(e){}
+const API_URL='/api/dienstplanning';
+let tok='',srv=0,bezigSave=false;try{tok=localStorage.getItem('dp-token')||''}catch(e){}
 async function api(b){
-  const fn=b.actie==='laden'?'dienst_laden':'dienst_bewaren';
-  const args=b.actie==='laden'?{p_pin:pinv}:{p_pin:pinv,p_data:b.data,p_basis:b.basis};
-  const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
-  const j=await r.json();if(!r.ok)throw new Error(j&&j.message||String(r.status));return j}
-const FOUT={PIN:'Die pincode klopt niet.',GEBLOKKEERD:'Te veel foute pogingen. Probeer het over 15 minuten opnieuw.',GEEN_PIN:'De beheerder moet nog een pincode instellen.'};
+  const r=await fetch(API_URL,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:JSON.stringify(b)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!j)throw new Error(String(r.status));return j}
+const FOUT={PIN:'Die pincode klopt niet.',NIET_INGESTELD:'De beheerder moet de opslag en de pincode nog instellen.',PIN_INSTELLING:'De beheerder moet een pincode van 6 cijfers instellen.',TE_GROOT:'De planning is te groot om te bewaren. Verwijder oude opmerkingen of oud verlof.'};
+function wachtTekst(s){return 'Te veel foute pogingen op dit toestel. Probeer opnieuw over '+(s>=60?Math.ceil(s/60)+' minuten':s+' seconden')+'. Collega\'s kunnen gewoon verder werken.'}
 function lokaal(){try{localStorage.setItem('dienstplanning-web',JSON.stringify(S))}catch(e){}}
+function vergeetToken(){tok='';try{localStorage.removeItem('dp-token')}catch(e){}}
 async function bewaar(){
   if(!dbReady)return;
   if(bezigSave){clearTimeout(tmr);tmr=setTimeout(bewaar,800);return}
@@ -289,31 +290,36 @@ async function bewaar(){
   try{const r=await api({actie:'bewaren',data:S,basis:srv});
     if(r.ok){srv=r.stamp||st;if(S.stamp===st)S.stamp=srv;$('save').textContent=S.stamp>st?'Bewaren…':'Bewaard. Iedereen ziet deze wijziging.'}
     else if(r.conflict){S=r.data;srv=S.stamp||0;lokaal();render();$('save').textContent='Iemand anders wijzigde net ook iets. Je ziet nu de nieuwste stand; doe je laatste wijziging zo nodig opnieuw.'}
-    else if(r.fout==='PIN'||r.fout==='GEBLOKKEERD'){pinv='';toonPin('De pincode is gewijzigd. Geef de nieuwe pincode.')}
-    else $('save').textContent='Bewaren lukte niet ('+r.fout+').'}
+    else if(r.fout==='TOKEN'){vergeetToken();dbReady=false;toonPin('De pincode is gewijzigd. Geef de nieuwe pincode.')}
+    else $('save').textContent=FOUT[r.fout]||('Bewaren lukte niet ('+r.fout+').')}
   catch(e){$('save').textContent='Geen verbinding: nog niet bewaard. Nieuwe poging over 15 seconden.';clearTimeout(tmr);tmr=setTimeout(bewaar,15000)}
   finally{bezigSave=false}}
-function toonPin(msg){$('pinbox').style.display='flex';$('pinmsg').textContent=msg||'Geef de pincode van het team.';$('pinform').style.display='flex';$('pinin').value='';$('pinin').focus()}
-$('pinform').addEventListener('submit',e=>{e.preventDefault();pinv=$('pinin').value.trim();if(pinv)start()});
+function toonPin(msg){$('pinbox').style.display='flex';$('pinmsg').textContent=msg||'Geef de pincode van het team (6 cijfers).';$('pinform').style.display='flex';$('pinin').value='';$('pinin').focus()}
+$('pinform').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinin').value.replace(/\\D/g,'');
+  if(pin.length!==6){$('pinmsg').textContent='De pincode heeft 6 cijfers.';return}
+  $('pinform').style.display='none';$('pinmsg').textContent='Controleren…';
+  try{const r=await api({actie:'login',pin});
+    if(r.ok){tok=r.token;try{localStorage.setItem('dp-token',tok)}catch(e){}return start()}
+    if(r.fout==='WACHT')return toonPin(wachtTekst(r.seconden||30));
+    toonPin(FOUT[r.fout]||('Fout: '+r.fout))}
+  catch(e){toonPin('Geen verbinding. Controleer je internet en probeer opnieuw.')}});
 async function poll(){
   if(!dbReady||bezigSave||sheet||document.hidden||(S.stamp||0)>srv)return;
   try{const r=await api({actie:'laden'});
+    if(r.fout==='TOKEN'){vergeetToken();dbReady=false;return toonPin('De pincode is gewijzigd. Geef de nieuwe pincode.')}
     if(r.ok&&r.data&&r.data.v===2&&(r.stamp||0)>srv&&(S.stamp||0)<=srv){S=r.data;srv=r.stamp;lokaal();
       if(!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}}catch(e){}}
 async function start(){
-  if(!API){$('pinmsg').textContent='Deze pagina is nog niet gekoppeld aan de database (config.js).';return}
-  if(!pinv)return toonPin();
+  if(!tok)return toonPin();
   $('pinform').style.display='none';$('pinmsg').textContent='Laden…';
   try{const r=await api({actie:'laden'});
-    if(!r.ok){if(r.fout==='PIN'||r.fout==='GEBLOKKEERD'){pinv='';return toonPin(FOUT[r.fout])}
+    if(!r.ok){if(r.fout==='TOKEN'){vergeetToken();return toonPin()}
       $('pinmsg').textContent=FOUT[r.fout]||('Fout: '+r.fout);return}
-    try{localStorage.setItem('dp-pin',pinv)}catch(e){}
     if(r.data&&r.data.v===2){S=r.data;srv=r.stamp||0}else{S=standaard();srv=r.stamp||0}
     dbReady=true;lokaal();$('pinbox').style.display='none';render();
     $('save').textContent='Verbonden. Wijzigingen worden voor iedereen bewaard.';
     if(!r.data){S.stamp=Date.now();bewaar()}
-    if(!window._poll)window._poll=setInterval(poll,60000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+    if(!window._poll){window._poll=setInterval(poll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
   }catch(e){$('pinmsg').textContent='Kon de planning niet laden. Controleer je internet en herlaad de pagina.'}}
 
 function cyc(d){const w=Math.round((parse(mon(d))-parse(S.cfg.start))/6048e5);return((w%4)+4)%4}
