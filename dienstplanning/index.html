@@ -357,8 +357,9 @@ function zet(d,id,blok){
   changed();render();
   const oud=pid(cur);const naar=[p,oud].filter(x=>x&&okMail(x.mail));
   if(p&&naar.length){const wat=dagen.map(nice).join(', ');
-    const body='Hallo '+p.naam+',\n\nJe neemt de telefoonwacht over op '+wat+(oud?' (in plaats van '+oud.naam+')':'')+'.'+(p.tel?'\nDoorschakelen naar: '+p.tel+' (code **21*'+p.tel.replace(/[^\d+]/g,'')+'#)':'')+'\n\nPlanning: '+location.href.split('#')[0]+'\n';
-    toonMail(okMail(p.mail)?p.mail:'',oud&&okMail(oud.mail)?oud.mail:'','Telefoonwacht '+wat,body,'Laat '+esc(p.naam)+(oud?' en '+esc(oud.naam):'')+' het weten')}}
+    const body=[p.naam+' neemt de telefoonwacht over.','','Wanneer: '+wat,...(oud?['In plaats van: '+oud.naam]:[]),...(p.tel?['Telefoon: '+p.tel,'Doorschakelen: **21*'+p.tel.replace(/[^\d+]/g,'')+'#']:[]),'','Planning:',link()].join('\n');
+    toonMail(okMail(p.mail)?p.mail:'',oud&&okMail(oud.mail)?oud.mail:'','Telefoonwacht: '+p.naam+' op '+wat,body,'Laat '+esc(p.naam)+(oud?' en '+esc(oud.naam):'')+' het weten')}}
+const link=()=>location.href.split('#')[0];
 const okMail=m=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(m||'').trim());
 function mailto(to,cc,sub,body){return'mailto:'+encodeURI(to||'')+'?'+(cc?'cc='+encodeURI(cc)+'&':'')+'subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
 function toonMail(to,cc,sub,body,titel){if(RO)return;$('mailbar').innerHTML=`<div class="al"><b>${titel}</b><div class="acts"><a class="knop" href="${esc(mailto(to,cc,sub,body))}">Mail openen</a><button class="sm" data-mailweg="1">Sluiten</button></div><div class="note">Opent je eigen mailprogramma met een ingevulde mail. Je verstuurt ze zelf.</div></div>`;$('mailbar').scrollIntoView({block:'nearest'})}
@@ -410,7 +411,7 @@ function rAlarms(){
 function rWacht(){
   const m0=mon(VANDAAG);const L=laatste();let h='';
   for(let w=-1;w<nW;w++){const m=add(m0,7*w);const rust=weP(add(m,-7));
-    h+=`<div class="wk"><div class="wkh">Week ${wkn(m)} <span>${kort(m)} – ${kort(add(m,6))}</span></div><div class="grid">`;
+    h+=`<div class="wk"><div class="wkh">Week ${wkn(m)} <span>${kort(m)} – ${kort(add(m,6))}${w>=0?` · <button class="sm edit" data-weekmail="${m}" style="min-height:28px;padding:0 8px;font-size:13px">Mail week</button>`:''}</span></div><div class="grid">`;
     for(let i=0;i<7;i++){const d=add(m,i),p=pid(S.plan[d]);
       const bad=(p&&afw(p.naam,d))||(!p&&L&&d<=L&&d>=VANDAAG);const rule=p&&!bad&&rust===p.id;
       h+=`<button class="c${BLK.includes(i)?' blk':''}${bad?' bad':''}${rule?' rule':''}${d<VANDAAG?' past':''}${d===VANDAAG?' now':''}" data-open="${d}"><small>${DAG[i]} ${parse(d).getDate()}</small><span class="nm" style="--pc:${p?kleur(p.id):'transparent'}">${p?esc(p.naam):'–'}</span></button>`}
@@ -488,7 +489,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
     S.verlof.push(v);logw('Verlof '+v.wie+': '+nice(v.van)+(v.tot!==v.van?' t/m '+nice(v.tot):''));changed();
     const gaten=[];for(let d=v.van;d<=v.tot;d=add(d,1)){const p=pid(S.plan[d]);if(p&&p.naam===v.wie)gaten.push(d)}
     $('vmsg').innerHTML=gaten.length?`<div class="al"><b>${esc(v.wie)} heeft telefoonwacht op ${esc(gaten.map(nice).join(', '))}. Wie neemt over?</b>${gaten.map(d=>`<div style="margin-top:8px"><span class="note">${esc(nice(d))}</span>${knoppen(d)}</div>`).join('')}</div>`:'<p class="okmsg">Opgeslagen. Geen gaten in de telefoonwacht.</p>';
-    $('vr').value='';return render()}
+    $('vr').value='';render();
+    if(okMail(S.cfg.beheerMail)){const pv=P().find(q=>q.naam===v.wie);
+      const body=['Verlof ingevoerd','','Wie: '+v.wie,'Van: '+nice(v.van),'Tot en met: '+nice(v.tot),...(v.reden?['Reden: '+v.reden]:[]),gaten.length?'Telefoonwacht te herverdelen: '+gaten.map(nice).join(', '):'Geen gaten in de telefoonwacht.','','Planning:',link()].join('\n');
+      toonMail(S.cfg.beheerMail.trim(),pv&&okMail(pv.mail)?pv.mail:'','Verlof '+v.wie+': '+nice(v.van)+(v.tot!==v.van?' – '+nice(v.tot):''),body,'Laat de beheerder weten dat er verlof is ingevoerd')}
+    return}
   if(ds.vdel){S.verlof=S.verlof.filter(v=>v.id!==ds.vdel);logw('Verlof verwijderd');changed();return render()}
   if(t.id==='wgadd'){S.cfg.wacht.push({id:uid(),naam:'',tel:''});changed();rInst();return $('wg').querySelector('.row:last-child input').focus()}
   if(ds.wgdel){S.cfg.wacht.splice(+ds.wgdel,1);changed();return rInst()}
@@ -499,8 +504,13 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
     try{localStorage.setItem('dp-naam',van)}catch(_){}
     if(!S.opm)S.opm=[];S.opm.push({id:uid(),t:Date.now(),van,pagina:PAG[huidige()]||'Overzicht',tekst:tekst.slice(0,2000),klaar:0});S.opm=S.opm.slice(-200);
     logw('Opmerking van '+(van||'onbekend'));changed();$('opmtekst').value='';render();
-    if(okMail(S.cfg.beheerMail)){$('opmmsg').innerHTML='Verstuurd. Bedankt! <a href="'+esc(mailto(S.cfg.beheerMail.trim(),'','Opmerking dienstplanning ('+(PAG[huidige()]||'Overzicht')+')',tekst+'\n\n'+(van||'')))+'">Ook als mail sturen</a>'}else $('opmmsg').textContent='Verstuurd. Bedankt!';return}
+    if(okMail(S.cfg.beheerMail)){$('opmmsg').innerHTML='Verstuurd. Bedankt! <a href="'+esc(mailto(S.cfg.beheerMail.trim(),'','Opmerking dienstplanning: '+(PAG[huidige()]||'Overzicht'),['Van: '+(van||'onbekend'),'Pagina: '+(PAG[huidige()]||'Overzicht'),'',tekst,'','Planning:',link()].join('\n')))+'">Ook als mail sturen</a>'}else $('opmmsg').textContent='Verstuurd. Bedankt!';return}
   if(ds.mailweg){$('mailbar').innerHTML='';return}
+  if(ds.weekmail){const m=ds.weekmail;const ids=new Set();const reg=[];
+    for(let i=0;i<7;i++){const d=add(m,i),p=pid(S.plan[d]);if(p)ids.add(p.id);reg.push(nice(d)+': '+(p?p.naam:'niemand'))}
+    const aan=P().filter(p=>ids.has(p.id)&&okMail(p.mail)).map(p=>p.mail.trim()).join(',');
+    const tel=P().filter(p=>ids.has(p.id)&&p.tel).map(p=>p.naam+': '+p.tel);
+    toonMail(aan,'','Telefoonwacht week '+wkn(m)+' ('+kort(m)+' – '+kort(add(m,6))+')',['Telefoonwacht week '+wkn(m),'',...reg,...(tel.length?['','Telefoonnummers:',...tel]:[]),'','Planning:',link()].join('\n'),'Weekoverzicht week '+wkn(m)+' mailen naar wie die week wacht heeft');return}
   if(ds.opmklaar){const o=S.opm.find(x=>x.id===ds.opmklaar);if(o){o.klaar=o.klaar?0:1;changed();render()}return}
   if(ds.opmdel){S.opm=S.opm.filter(x=>x.id!==ds.opmdel);changed();return render()}
   if(t.id==='bkcp'){try{await navigator.clipboard.writeText(JSON.stringify(S));$('bkmsg').textContent='Gekopieerd.'}catch(_){$('bkin').value=JSON.stringify(S);$('bkmsg').textContent='Kopiëren lukte niet: de gegevens staan in het vak, kopieer ze zelf.'}return}
