@@ -41,16 +41,16 @@ button.sm{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .v{display:none}.v.on{display:block}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
-.tile{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:44px}
-.tile b{font-size:17px}
-.tile span{font-size:15px;color:var(--mut)}
-.tile .go{color:var(--blue);font-weight:700;font-size:14px;margin-top:auto}
-.tile:hover,.tile:focus-visible{border-color:var(--band)}
-.stap{background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
-.stap summary{font-weight:700;cursor:pointer;min-height:32px}
-.stap ol{margin:8px 0 4px;padding-left:20px}
-.stap li{margin:6px 0}
+.tourdim{position:fixed;inset:0;background:rgba(10,20,40,.6);z-index:30}
+nav a.tourhi{position:relative;z-index:31;background:#fff!important;color:#0a5cff!important;box-shadow:0 0 0 4px #ffd400;border-radius:10px}
+#tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:32;background:#fff;color:#101418;border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:6px solid #0a5cff}
+#tour .stp{font-size:13px;color:#5b6570;font-weight:700}
+#tour h3{margin:2px 0 6px;font-size:20px}
+#tour p{margin:0 0 6px;font-size:15px}
+#tour .acts{margin:12px 0 0}
+#tour .acts .sp{flex:1}
+#tour button{background:#eef4ff;color:#101418;border-color:#dbe5f5}
+#tour button.main{background:#0a5cff;color:#fff;border-color:#0a5cff}
 .today{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .tc{background:var(--card);border-radius:14px;padding:18px}
 .tc .lbl{font-size:14px;color:var(--mut);font-weight:600}
@@ -141,23 +141,7 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 <div class="today" id="today"></div>
 <h2>Aandacht nodig</h2>
 <div id="alarms"></div>
-<h2>Waar vind je wat?</h2>
-<div class="tiles">
-<a class="tile" href="#wacht"><b>Telefoonwacht</b><span>Wie wanneer de telefoon heeft, met telefoonnummer. Tik op een dag om de dienst aan iemand anders te geven.</span><span class="go">Openen →</span></a>
-<a class="tile" href="#werk"><b>Werkrooster</b><span>Wie er welke dag werkt en wie vrij is. Tik op een vakje om één dag te wisselen.</span><span class="go">Openen →</span></a>
-<a class="tile" href="#verlof"><b>Verlof</b><span>Verlof of afwezigheid invoeren. Je ziet meteen wie kan overnemen.</span><span class="go">Openen →</span></a>
-<a class="tile" href="#instellingen"><b>Instellingen</b><span>Namen, telefoonnummers en mailadressen, en wie meedraait in de wacht.</span><span class="go">Openen →</span></a>
-<a class="tile" href="#opmerkingen"><b>Opmerkingen</b><span>Vragen en opmerkingen die binnenkwamen via het vak onderaan elke pagina.</span><span class="go">Openen →</span></a>
-</div>
-<details class="stap"><summary>Zo werkt het, stap voor stap</summary>
-<ol>
-<li><b>Wie heeft vandaag wacht?</b> Kijk bovenaan deze pagina: naam en telefoonnummer staan er.</li>
-<li><b>Verlof nemen:</b> open Verlof, kies je naam en de datums, en tik op ＋. Valt er een gat, dan staat het hierboven bij "Aandacht nodig", met een knop om het met één klik over te laten nemen.</li>
-<li><b>Ruilen:</b> open Telefoonwacht of Werkrooster en tik op de dag. Kies wie het overneemt.</li>
-<li><b>Iemand verwittigen:</b> na een wijziging verschijnt een knop "Mail openen". Die opent je eigen mailprogramma met een ingevulde mail.</li>
-<li><b>Iets klopt niet of je hebt een wens?</b> Schrijf het in het vak "Opmerking of vraag" onderaan de pagina.</li>
-</ol>
-</details>
+<div class="acts"><button id="tourstart">Uitleg: rondleiding door de pagina</button></div>
 <h2>Laatste wijzigingen</h2>
 <ul class="log" id="log"></ul>
 </div>
@@ -483,11 +467,38 @@ function render(){
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   rAlarms();
   if(v==='overzicht')rToday();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen')rInst();if(v==='opmerkingen')rOpm();
+  if(tourI<0)tourAuto();
   const no=S.opm.filter(o=>!o.klaar).length;document.querySelector('nav a[href="#opmerkingen"]').innerHTML='Opmerkingen'+(no?`<span class="n">${no}</span>`:'');
   if(!$('opmnaam').value)try{$('opmnaam').value=localStorage.getItem('dp-naam')||''}catch(e){}}
 function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
   $('opmlist').innerHTML=L.length?L.map(o=>{const t=new Date(o.t);return`<div class="om${o.klaar?' klaar':''}"><b>${esc(o.van||'Onbekend')}</b> <span class="note">· ${t.getDate()} ${MAAND[t.getMonth()]} ${pad(t.getHours())}:${pad(t.getMinutes())} · pagina ${esc(o.pagina)}</span><p>${esc(o.tekst)}</p><div class="acts" style="margin:6px 0 0"><button class="sm" data-opmklaar="${o.id}">${o.klaar?'Terug open zetten':'Afgehandeld'}</button><button class="sm" data-opmdel="${o.id}">Verwijderen</button></div></div>`}).join(''):'<p class="note">Nog geen opmerkingen.</p>'}
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const TOUR=[
+ ['overzicht','Overzicht','Hier zie je in één oogopslag wie vandaag en morgen telefoonwacht heeft, met telefoonnummer, en hoeveel mensen er werken.','Onder "Aandacht nodig" staan gaten in de planning, met een knop om ze met één klik op te lossen. Hier vul je niets in.'],
+ ['wacht','Telefoonwacht','De planning van de telefoonwacht, week per week. Wie maandag heeft, heeft ook vrijdag, zaterdag en zondag, en de week erna geen wacht.','Ruilen? Tik op een dag en kies wie overneemt. Met "Planning 8 weken verlengen" maak je de volgende weken aan.'],
+ ['werk','Werkrooster','Wie er welke dag werkt en wie vrij is. Iedereen werkt op maandag; in de cyclus van 4 weken heeft telkens iemand een vaste vrije dag.','Tik op een vakje om één dag te wisselen tussen werkt en vrij. Een stippelrand betekent: met de hand aangepast.'],
+ ['verlof','Verlof','Vul hier verlof of afwezigheid in: kies je naam, de eerste en de laatste dag, en tik op ＋.','De pagina toont meteen of iemand je telefoonwacht of je dienst moet overnemen, met een voorstel wie dat kan.'],
+ ['instellingen','Instellingen','Vul hier per persoon de naam, het telefoonnummer en het mailadres in, en wie meedraait in de telefoonwacht.','Dit doe je één keer. Pas het aan als er iets verandert, bijvoorbeeld een nieuw nummer.'],
+ ['opmerkingen','Opmerkingen','Onderaan elke pagina staat het vak "Opmerking of vraag". Wat daar geschreven wordt, komt hier binnen.','Zet een opmerking op afgehandeld als ze verwerkt is.']];
+let tourI=-1;
+function tourToon(i){
+  tourI=i;const [v,t,a,b]=TOUR[i];
+  if(!$('tourdim')){document.body.insertAdjacentHTML('beforeend','<div class="tourdim" id="tourdim"></div><div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourt"></div>')}
+  if(location.hash!=='#'+v)location.hash='#'+v;else{render();scrollTo(0,0)}
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('tourhi',x.getAttribute('href')==='#'+v));
+  const hl=document.querySelector('nav a.tourhi');if(hl)hl.scrollIntoView({inline:'center',block:'nearest'});
+  $('tour').innerHTML=`<div class="stp">Stap ${i+1} van ${TOUR.length}</div><h3 id="tourt">${t}</h3><p>${a}</p><p>${b}</p><div class="acts">${i?'<button data-tour="-1">Vorige</button>':''}<span class="sp"></span><button data-tour="x">Sluiten</button><button class="main" data-tour="1">${i===TOUR.length-1?'Klaar':'Volgende'}</button></div>`;
+  $('tour').querySelector('button.main').focus()}
+function tourStop(){tourI=-1;['tourdim','tour'].forEach(id=>{const e=$(id);if(e)e.remove()});
+  document.querySelectorAll('nav a.tourhi').forEach(x=>x.classList.remove('tourhi'));
+  try{localStorage.setItem('dp-rondleiding','1')}catch(e){}
+  if(location.hash!=='#overzicht')location.hash='#overzicht'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b){const d=b.dataset.tour;if(d==='x')return tourStop();const n=tourI+Number(d);n>=TOUR.length?tourStop():tourToon(Math.max(0,n));return}
+  if(e.target.id==='tourstart')tourToon(0);if(e.target.id==='tourdim')tourStop()});
+document.addEventListener('keydown',e=>{if(tourI<0)return;if(e.key==='Escape')tourStop();if(e.key==='ArrowRight')$('tour').querySelector('button.main').click();if(e.key==='ArrowLeft'&&tourI>0)tourToon(tourI-1)});
+function tourAuto(){if(window._tourKeek||RO)return;const pb=$('pinbox');if(pb&&pb.style.display!=='none')return;window._tourKeek=1;
+  let gezien=false;try{gezien=!!localStorage.getItem('dp-rondleiding')}catch(e){}if(!gezien)setTimeout(()=>tourToon(0),400)}
+
 
 function openSheet(d){sheet=d;const p=pid(S.plan[d]);const m=mon(d);const rust=weP(add(m,-7));const b=BLK.includes(wd(d));
   $('sheetin').innerHTML=`<h2 style="margin:0">${esc(nice(d))}</h2><p class="note" style="margin:2px 0 8px">Nu: ${p?esc(p.naam)+(p.tel?' · '+esc(p.tel):''):'niemand'}</p>
