@@ -31,7 +31,9 @@ function gelijk(a, b) {
   return v === 0;
 }
 // De sleutel hangt af van de pincode: een nieuwe pincode maakt alle oude tokens ongeldig.
-const tokenSleutel = env => 'dienstplanning-token|' + env.DIENST_PIN;
+// Spaties of een enter die mee geplakt werden in het dashboard tellen niet mee.
+const pinVan = env => String(env.DIENST_PIN || '').trim();
+const tokenSleutel = env => 'dienstplanning-token|' + pinVan(env);
 async function maakToken(env) {
   const exp = Date.now() + TOKEN_DAGEN * 864e5;
   return exp + '.' + await hmac(tokenSleutel(env), String(exp));
@@ -65,7 +67,7 @@ async function login(env, request, pin) {
     const rest = p.laatste + wacht - nu;
     if (rest > 0) return json({ ok: false, fout: 'WACHT', seconden: Math.ceil(rest / 1000) }, 429);
   }
-  if (!gelijk(String(pin || ''), env.DIENST_PIN)) {
+  if (!gelijk(String(pin || ''), pinVan(env))) {
     await db.prepare('INSERT INTO dienst_pogingen (sleutel, fouten, laatste) VALUES (?1, 1, ?2) ON CONFLICT(sleutel) DO UPDATE SET fouten = fouten + 1, laatste = ?2')
       .bind(sleutel, nu).run();
     return json({ ok: false, fout: 'PIN' }, 403);
@@ -76,7 +78,7 @@ async function login(env, request, pin) {
 
 export async function onRequestPost({ request, env }) {
   if (!env.DIENST_DB || !env.DIENST_PIN) return json({ ok: false, fout: 'NIET_INGESTELD' }, 503);
-  if (!/^\d{6}$/.test(env.DIENST_PIN)) return json({ ok: false, fout: 'PIN_INSTELLING' }, 503);
+  if (!/^\d{6}$/.test(pinVan(env))) return json({ ok: false, fout: 'PIN_INSTELLING' }, 503);
   const len = Number(request.headers.get('content-length') || 0);
   if (len > MAX_BYTES + 1000) return json({ ok: false, fout: 'TE_GROOT' }, 413);
   let b;
