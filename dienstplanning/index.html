@@ -147,6 +147,31 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 .ro #ro{display:block}
 .ro #opmbox,.ro nav a[href="#opmerkingen"],.ro .edit,.ro [data-zet],.ro [data-act],.ro .acts [data-open],.ro nav a[href="#verlof"],.ro nav a[href="#instellingen"],.ro #save{display:none!important}
 .ro .c,.ro .wt button{pointer-events:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid #c9d8ff;background:#f2f6ff;color:#0b1b3f;min-height:72px}
+.tile b{font-size:18px}.tile span{font-size:14px;color:#4a5878}
+.tile.on{background:#0a5cff;border-color:#0a5cff;color:#fff}.tile.on span{color:#dbe6ff}
+.tfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #c9d8ff;background:#fff;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:#0a5cff;border-color:#0a5cff;color:#fff}.chip i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0002}
+#twie{min-height:40px;width:auto}
+.mnav{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.mnav b{font-size:18px;min-width:9em;text-align:center}
+.tg-vrij{background:#e6e9ef;color:#3a4560;border-color:#e6e9ef}
+.kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kh{font-size:13px;font-weight:600;color:#4a5878;padding:2px 4px}
+.kd{min-height:84px;background:#fff;border:1px solid #e3eaf8;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.kd.leeg{background:transparent;border:none}.kd.dicht{background:#f5f6f9}.kd.nu{border:2px solid #0a5cff}
+.kn{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:12px}.kn b{font-size:15px}.kn span{color:#8a2a2a;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kn em{font-style:normal;color:#1f7a4f}.kn em.laag{color:#c02020;font-weight:700}
+.ti .kt{display:none}.ti{font-size:12px;font-weight:600;padding:2px 6px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlw{overflow-x:auto;border:1px solid #e3eaf8;border-radius:10px;background:#fff}
+.tl{border-collapse:separate;border-spacing:2px;font-size:12px}
+.tl th{font-weight:600;color:#4a5878;padding:2px;text-align:center;min-width:26px}
+.tl tbody th{text-align:left;color:#0b1b3f;font-size:14px;padding:0 8px;position:sticky;left:0;background:#fff;white-space:nowrap}
+.tl td{height:30px;min-width:26px;text-align:center;font-weight:700;border-radius:4px;border:1px solid #edf1f8}
+.tl td.dk,.tl th.dk{background:#f5f6f9;color:#a33}
+.tl .aw td{border:none;color:#24324f}.tl td.laag{color:#c02020}
+@media(max-width:600px){.kd{min-height:64px;padding:3px}.ti{font-size:10px;padding:1px 3px}.ti .lg{display:none}.ti .kt{display:inline}.kn b{font-size:13px}.kn span{display:none}.kh{font-size:11px}.tile b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -154,7 +179,7 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 <header><div class="wrap">
 <h1>Dienstplanning</h1>
 <nav id="nav">
-<a href="#overzicht">Overzicht</a><a href="#wacht">Telefoonwacht</a><a href="#werk">Werkrooster</a><a href="#verlof">Verlof</a><a href="#uren">Uren</a><a href="#instellingen">Instellingen</a><a href="#opmerkingen">Opmerkingen</a>
+<a href="#overzicht">Overzicht</a><a href="#totaal">Alles samen</a><a href="#wacht">Telefoonwacht</a><a href="#werk">Werkrooster</a><a href="#verlof">Verlof</a><a href="#uren">Uren</a><a href="#instellingen">Instellingen</a><a href="#opmerkingen">Opmerkingen</a>
 </nav>
 </div></header>
 
@@ -169,6 +194,15 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 <div class="acts"><button id="tourstart">Uitleg: rondleiding door de pagina</button></div>
 <h2>Laatste wijzigingen</h2>
 <ul class="log" id="log"></ul>
+</div>
+
+<div class="v" id="v-totaal">
+<h2>Alles samen</h2>
+<p class="hint">Wacht, verlof, recup, ziek en vrij in één overzicht. Kies hoe je het wilt zien. Overuren staan hier niet in.</p>
+<div class="tiles" id="tlooks"></div>
+<div class="tfil" id="tfilter"></div>
+<div class="mnav"><button data-tm="-1" aria-label="Vorige maand">‹</button><b id="tmaand"></b><button data-tm="1" aria-label="Volgende maand">›</button></div>
+<div id="tbody"></div>
 </div>
 
 <div class="v" id="v-wacht">
@@ -512,12 +546,12 @@ function rInst(){
 function huidige(){return(location.hash||'#overzicht').slice(1)}
 function render(){
   if(!S.opm)S.opm=[];
-  urenInit();const v=['overzicht','wacht','werk','verlof','uren','instellingen','opmerkingen'].includes(huidige())?huidige():'overzicht';
+  urenInit();const v=['overzicht','totaal','wacht','werk','verlof','uren','instellingen','opmerkingen'].includes(huidige())?huidige():'overzicht';
   document.body.classList.toggle('v-opmerkingen',v==='opmerkingen');
   document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   rAlarms();
-  if(v==='overzicht')rToday();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen'){rInst();rUrenInst()}if(v==='uren')rUren();if(v==='opmerkingen')rOpm();
+  if(v==='overzicht')rToday();if(v==='totaal')rTotaal();if(v==='wacht')rWacht();if(v==='werk')rWerk();if(v==='verlof')rVerlof();if(v==='instellingen'){rInst();rUrenInst()}if(v==='uren')rUren();if(v==='opmerkingen')rOpm();
   if(tourI<0)tourAuto();
   const no=S.opm.filter(o=>!o.klaar).length;document.querySelector('nav a[href="#opmerkingen"]').innerHTML='Opmerkingen'+(no?`<span class="n">${no}</span>`:'');
   if(!$('opmnaam').value)try{$('opmnaam').value=localStorage.getItem('dp-naam')||''}catch(e){}}
@@ -526,6 +560,7 @@ function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const TOUR=[
  ['overzicht','Overzicht','Hier zie je in één oogopslag wie vandaag en morgen telefoonwacht heeft, met telefoonnummer, en hoeveel mensen er werken.','Onder "Aandacht nodig" staan gaten in de planning, met een knop om ze met één klik op te lossen. Hier vul je niets in.'],
+ ['totaal','Alles samen','Wacht, verlof, recup, ziek en vrij samen in één overzicht. Kies bovenaan de Agenda-look (een kalender) of de Excel-look (een tabel per persoon).','Met de knopjes eronder toon je maar één soort, bijvoorbeeld alleen verlof. Je kunt ook één persoon kiezen.'],
  ['wacht','Telefoonwacht','De planning van de telefoonwacht, week per week. Wie maandag heeft, heeft ook vrijdag, zaterdag en zondag, en de week erna geen wacht.','Ruilen? Tik op een dag en kies wie overneemt. Met "Planning 1 jaar verlengen" plan je een jaar vooruit.'],
  ['werk','Werkrooster','Wie er welke dag werkt en wie vrij is. Iedereen werkt op maandag; in de cyclus van 4 weken heeft telkens iemand een vaste vrije dag.','Tik op een vakje om één dag te wisselen tussen werkt en vrij. Een stippelrand betekent: met de hand aangepast.'],
  ['verlof','Verlof','Vul hier verlof of afwezigheid in: kies je naam, de eerste en de laatste dag, en tik op ＋.','De pagina toont meteen of iemand je telefoonwacht of je dienst moet overnemen, met een voorstel wie dat kan.'],
@@ -859,6 +894,46 @@ function maakExcel(){urenInit();
   return B.bestand()}
 function downloadExcel(knop){let blob;try{blob=maakExcel()}catch(e){console.error(e);if(knop)knop.insertAdjacentHTML('afterend','<span class="note"> Maken lukte niet.</span>');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dienstplanning-'+VANDAAG+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+// ===== Alles samen: Agenda-look en Excel-look =====
+const TS={W:'Wacht',V:'Verlof',R:'Recup',Z:'Ziek',A:'Afwezig','-':'Vrij'};
+const TF=[['alles','Alles'],['W','Wacht'],['V','Verlof'],['R','Recup'],['Z','Ziek'],['-','Vrij']];
+const TOT={m:VANDAAG.slice(0,7),f:'alles',wie:''};
+try{TOT.look=localStorage.getItem('dp-look')||'agenda'}catch(e){TOT.look='agenda'}
+const totPast=c=>TOT.f==='alles'?!!c:(TOT.f==='V'?(c==='V'||c==='A'):c===TOT.f);
+function totCodes(n,d){const x=dagInfo(n,d);const r=[];if(x.v)r.push(soort(x.v));else if(x.w)r.push('W');if(!x.v&&x.st==='vrij')r.push('-');if(x.v&&x.w)r.push('W');return r}
+function totAanw(d){return MW().filter(n=>{const x=dagInfo(n,d);return x.st==='werkt'&&!x.v}).length}
+function rTotaal(){
+  const namen=alleNamen().filter(n=>!TOT.wie||n===TOT.wie);
+  const [y,mm]=TOT.m.split('-').map(Number);const eerste=ymd(new Date(y,mm-1,1)),laatste=ymd(new Date(y,mm,0));
+  $('tlooks').innerHTML=[['agenda','Agenda-look','Een kalender: per dag wie wat heeft.'],['excel','Excel-look','Een tabel: één regel per persoon.']].map(([k,t,s])=>`<button class="tile${TOT.look===k?' on':''}" data-look="${k}" aria-pressed="${TOT.look===k}"><b>${t}</b><span>${s}</span></button>`).join('');
+  $('tfilter').innerHTML=TF.map(([k,t])=>`<button class="chip${TOT.f===k?' on':''}" data-tf="${k}" aria-pressed="${TOT.f===k}">${k!=='alles'?`<i class="tg-${k==='-'?'vrij':k}"></i>`:''}${t}</button>`).join('')
+    +`<select id="twie" aria-label="Wie"><option value="">Iedereen</option>${alleNamen().map(n=>`<option${n===TOT.wie?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+  $('tmaand').textContent=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][mm-1]+' '+y;
+  const min=+S.cfg.min||3;
+  if(TOT.look==='agenda'){
+    let h=DAG.map(x=>`<div class="kh">${x}</div>`).join('');
+    for(let i=0;i<wd(eerste);i++)h+='<div class="kd leeg"></div>';
+    for(let d=eerste;d<=laatste;d=add(d,1)){const f=feest(d),dicht=!S.cfg.open[wd(d)]||f;
+      const items=[];namen.forEach(n=>totCodes(n,d).forEach(c=>{if(totPast(c))items.push(`<span class="ti tg-${c==='-'?'vrij':c}" title="${TS[c]} · ${esc(n)}"><span class="lg">${TS[c]} · </span><span class="kt">${c==='-'?'vrij':c} </span>${esc(n)}</span>`)}));
+      const a=dicht?'':totAanw(d);
+      h+=`<div class="kd${dicht?' dicht':''}${d===VANDAAG?' nu':''}"><div class="kn"><b>${+d.slice(8)}</b><span>${f?esc(f):dicht?'gesloten':`<em class="${a<min?'laag':''}">${a} aanw.</em>`}</span></div>${items.join('')}</div>`}
+    $('tbody').innerHTML=`<div class="kal">${h}</div>`;
+  }else{
+    const dagen=[];for(let d=eerste;d<=laatste;d=add(d,1))dagen.push(d);
+    let h='<table class="tl"><thead><tr><th>Naam</th>'+dagen.map(d=>`<th class="${!S.cfg.open[wd(d)]||feest(d)?'dk':''}">${DAG[wd(d)]}<br>${+d.slice(8)}</th>`).join('')+'</tr></thead><tbody>';
+    namen.forEach(n=>{h+=`<tr><th>${esc(n)}</th>`+dagen.map(d=>{const cs=totCodes(n,d).filter(totPast);const c=cs[0];const dk=!S.cfg.open[wd(d)]||feest(d);
+      return`<td class="${c?'tg-'+(c==='-'?'vrij':c):dk?'dk':''}" title="${cs.map(x=>TS[x]).join(', ')}">${cs.filter(x=>x!=='-').join('')}</td>`}).join('')+'</tr>'});
+    h+='<tr class="aw"><th>Aanwezig</th>'+dagen.map(d=>{const dk=!S.cfg.open[wd(d)]||feest(d);const a=dk?'':totAanw(d);return`<td class="${a!==''&&a<min?'laag':''}">${a}</td>`}).join('')+'</tr></tbody></table>';
+    $('tbody').innerHTML=`<div class="tlw" id="tlw">${h}</div><p class="leg">Op de gsm kun je de tabel opzij schuiven. W = wacht, V = verlof, R = recup, Z = ziek, A = andere afwezigheid, grijs = vrij volgens rooster. Onderaan: hoeveel mensen er werken; rood = minder dan ${min}.</p>`;
+    const nu=dagen.indexOf(VANDAAG);if(nu>3)$('tlw').scrollLeft=Math.max(0,(nu-3)*30)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-look],[data-tf],[data-tm]');if(!b)return;const ds=b.dataset;
+  if(ds.look){TOT.look=ds.look;try{localStorage.setItem('dp-look',ds.look)}catch(x){}}
+  if(ds.tf)TOT.f=ds.tf;
+  if(ds.tm){const [y,m]=TOT.m.split('-').map(Number);const d=new Date(y,m-1+(+ds.tm),1);TOT.m=d.getFullYear()+'-'+pad(d.getMonth()+1)}
+  rTotaal()});
+document.addEventListener('change',e=>{if(e.target.id==='twie'){TOT.wie=e.target.value;rTotaal()}});
 
 function tabel(sep){const q=v=>{v=String(v??'');return sep===';'&&/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
   return rijen().map(x=>x.map(q).join(sep)).join('\r\n')}
