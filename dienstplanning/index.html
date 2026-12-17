@@ -151,7 +151,7 @@ a.knop{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;bor
 <p class="hint">Wie maandag wacht heeft, heeft ook het weekend (vrijdag, zaterdag, zondag) en de week daarna geen wacht. Dinsdag, woensdag en donderdag gaan elk naar iemand anders. Tik op een dag om die dienst aan iemand anders te geven.</p>
 <p class="leg">Lichtblauwe vakjes = weekendblok (ma, vr, za, zo). Rood = gat (verlof of niemand). Oranje rand = regel gebroken (wacht in de rustweek).</p>
 <div id="weken"></div>
-<div class="acts"><button id="meer">Meer weken tonen</button><button class="main edit" id="verleng">Planning 8 weken verlengen</button></div>
+<div class="acts"><button id="meer">Meer weken tonen</button><button class="main edit" id="verleng">Planning 1 jaar verlengen</button></div>
 <div class="edit"><h2>Opnieuw berekenen</h2>
 <p class="hint">Maakt de telefoonwacht vanaf een gekozen maandag opnieuw, rekening houdend met verlof en eerlijke verdeling. Manuele wijzigingen vanaf die datum gaan dan verloren.</p>
 <div class="acts"><div style="width:12em"><label for="regenvan">Vanaf</label><input type="date" id="regenvan"></div><button id="regen" style="align-self:end">Opnieuw berekenen</button></div>
@@ -384,7 +384,7 @@ function toonMail(to,cc,sub,body,titel){if(RO)return;$('mailbar').innerHTML=`<di
 function alarmen(){
   const out=[];const L=laatste();const tot=L&&L<add(VANDAAG,84)?L:add(VANDAAG,84);
   if(!L)out.push({k:'start'});
-  else if(L<add(VANDAAG,28))out.push({k:'kort',d:L});
+  else if(L<add(VANDAAG,56))out.push({k:'kort',d:L});
   for(let d=VANDAAG;L&&d<=tot;d=add(d,1)){
     const id=S.plan[d],p=pid(id);
     if(!p)out.push({k:'gat',d,x:'Niemand heeft telefoonwacht op '+nice(d)+'.'});
@@ -416,8 +416,8 @@ function knoppen(d){const b=BLK.includes(wd(d));
 function rAlarms(){
   const a=alarmen();
   $('alarms').innerHTML=a.length?a.map(x=>{
-    if(x.k==='start')return`<div class="al w"><b>Er is nog geen telefoonwacht gepland.</b><div class="acts"><button class="main sm" data-act="verleng">Maak planning voor 8 weken</button></div></div>`;
-    if(x.k==='kort')return`<div class="al w"><b>De telefoonwacht is maar gepland tot ${esc(nice(x.d))}.</b><div class="acts"><button class="main sm" data-act="verleng">Verleng met 8 weken</button></div></div>`;
+    if(x.k==='start')return`<div class="al w"><b>Er is nog geen telefoonwacht gepland.</b><div class="acts"><button class="main sm" data-act="verleng">Maak planning voor 1 jaar</button></div></div>`;
+    if(x.k==='kort')return`<div class="al w"><b>De telefoonwacht is maar gepland tot ${esc(nice(x.d))}.</b><div class="acts"><button class="main sm" data-act="verleng">Verleng met 1 jaar</button></div></div>`;
     if(x.k==='werk')return`<div class="al w"><b>${esc(x.x)}</b><div class="note">Pas het werkrooster aan of vraag het Claude.</div></div>`;
     return`<div class="al${x.k==='regel'?' w':''}"><b>${esc(x.x)}</b>${knoppen(x.d)}</div>`}).join('')
   :'<p class="okmsg">Alles is ingevuld voor de komende weken.</p>';
@@ -475,7 +475,7 @@ function rOpm(){const L=[...S.opm].sort((a,b)=>(a.klaar-b.klaar)||(b.t-a.t));
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const TOUR=[
  ['overzicht','Overzicht','Hier zie je in één oogopslag wie vandaag en morgen telefoonwacht heeft, met telefoonnummer, en hoeveel mensen er werken.','Onder "Aandacht nodig" staan gaten in de planning, met een knop om ze met één klik op te lossen. Hier vul je niets in.'],
- ['wacht','Telefoonwacht','De planning van de telefoonwacht, week per week. Wie maandag heeft, heeft ook vrijdag, zaterdag en zondag, en de week erna geen wacht.','Ruilen? Tik op een dag en kies wie overneemt. Met "Planning 8 weken verlengen" maak je de volgende weken aan.'],
+ ['wacht','Telefoonwacht','De planning van de telefoonwacht, week per week. Wie maandag heeft, heeft ook vrijdag, zaterdag en zondag, en de week erna geen wacht.','Ruilen? Tik op een dag en kies wie overneemt. Met "Planning 1 jaar verlengen" plan je een jaar vooruit.'],
  ['werk','Werkrooster','Wie er welke dag werkt en wie vrij is. Iedereen werkt op maandag; in de cyclus van 4 weken heeft telkens iemand een vaste vrije dag.','Tik op een vakje om één dag te wisselen tussen werkt en vrij. Een stippelrand betekent: met de hand aangepast.'],
  ['verlof','Verlof','Vul hier verlof of afwezigheid in: kies je naam, de eerste en de laatste dag, en tik op ＋.','De pagina toont meteen of iemand je telefoonwacht of je dienst moet overnemen, met een voorstel wie dat kan.'],
  ['instellingen','Instellingen','Vul hier per persoon de naam, het telefoonnummer en het mailadres in, en wie meedraait in de telefoonwacht.','Dit doe je één keer. Pas het aan als er iets verandert, bijvoorbeeld een nieuw nummer.'],
@@ -519,7 +519,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   if(ds.kies!==undefined&&sheet){const b=$('blk')&&$('blk').checked;const d=sheet;sluit();return zet(d,ds.kies,b)}
   if(ds.open)return openSheet(ds.open);
   if(ds.zet)return zet(ds.zet,ds.id,!!ds.blok);
-  if(ds.act==='verleng'||t.id==='verleng'){const L=laatste();const van=L&&L>=mon(VANDAAG)?add(mon(L),7):mon(VANDAAG);const f=genereer(van,8);if(f)return melding(f);logw('Telefoonwacht gepland van '+nice(van)+' tot '+nice(add(van,55)));changed();return render()}
+  if(ds.act==='verleng'||t.id==='verleng'){const L=laatste();const van=L&&L>=mon(VANDAAG)?add(mon(L),7):mon(VANDAAG);const f=genereer(van,52);if(f)return melding(f);logw('Telefoonwacht gepland van '+nice(van)+' tot '+nice(add(van,52*7-1)));changed();return render()}
   if(t.id==='meer'){nW+=8;return rWacht()}
   if(t.id==='werkmeer'){nWerk+=6;return rWerk()}
   if(t.id==='regen'){const v=$('regenvan').value;if(!v)return;
