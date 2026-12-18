@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en" data-t-pagina="muziek">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unplugged Hearts – muziek</title>
-<meta name="description" content="De muziekpagina van Unplugged Hearts.">
+<title>Unplugged Hearts – music</title>
+<meta name="description" content="The music page of Unplugged Hearts.">
 <!-- Zolang de pagina leeg is, blijft noindex staan. Zie LEESMIJ.md. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#dfab62">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unplugged Hearts">
-<meta property="og:locale" content="nl_BE">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
 <meta property="og:title" content="Unplugged Hearts">
-<meta property="og:description" content="De muziekpagina van Unplugged Hearts.">
+<meta property="og:description" content="The music page of Unplugged Hearts.">
 <meta property="og:url" content="https://arkamemo.be/unplugged-hearts/">
 <meta property="og:image" content="https://arkamemo.be/unplugged-hearts/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Het klankgat en de snaren van een gitaar met de tekst Unplugged Hearts">
+<meta property="og:image:alt" content="The sound hole and strings of a guitar with the words Unplugged Hearts">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arkamemo.be/unplugged-hearts/">
 <link rel="stylesheet" href="style.css">
@@ -27,9 +28,11 @@
 
 <header class="gitaar">
   <div class="wrap">
+    <!-- Taalknop: taal.js vult dit met een knop per taal uit teksten.js. -->
+    <div class="lang" id="taal" role="group" aria-label="Language" hidden></div>
     <div>
       <h1><span lang="en">Unplugged </span><span lang="en">Hearts</span></h1>
-      <p>Dit is de muziekpagina van Unplugged&nbsp;Hearts.</p>
+      <p data-t="muziek_intro">This is the music page of Unplugged&nbsp;Hearts.</p>
     </div>
     <svg class="klankgat" viewBox="0 0 400 400" aria-hidden="true">
       <g fill="none" stroke="#7a3b22"><circle cx="200" cy="200" r="192" stroke-width="3"/><circle cx="200" cy="200" r="177" stroke-width="12" stroke-dasharray="7 4"/><circle cx="200" cy="200" r="162" stroke-width="3"/></g>
@@ -42,14 +45,14 @@
 <main class="wrap">
 
   <!-- Haal deze regel weg zodra het eerste nummer of de eerste video erop staat. -->
-  <p class="binnenkort">De eerste muziek komt hier binnenkort.</p>
+  <p class="binnenkort" data-t="muziek_binnenkort">The first music is coming here soon.</p>
 
   <section id="tabs">
-    <h2>Speel mee</h2>
-    <p>Bas- en gitaartabs en backingtracks bij de vier nummers van <span lang="en">The Analog Sessions</span>. Of speel meteen mee in je browser: de noten schuiven mee met de muziek.</p>
+    <h2 data-t="muziek_speel_mee">Play along</h2>
+    <p data-t="muziek_speel_mee_uitleg">Bass and guitar tabs and backing tracks for the four songs of The Analog Sessions. Or play along right away in your browser: the notes scroll along with the music.</p>
     <ul class="links">
-      <li><a href="tabs/">Tabs downloaden</a></li>
-      <li><a href="tabs/meespelen/">Meespelen in je browser</a></li>
+      <li><a href="tabs/" data-t="tabs_downloaden">Download the tabs</a></li>
+      <li><a href="tabs/meespelen/" data-t="meespelen_browser">Play along in your browser</a></li>
     </ul>
   </section>
 
@@ -57,7 +60,10 @@
        ZO VUL JE DEZE PAGINA
        Onder elke regel "VUL" staat een voorbeeld in commentaar. Kopieer het
        voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen
-       [vierkante haken]. Een vak zonder inhoud laat je in commentaar staan:
+       [vierkante haken]. Zichtbare tekst schrijf je in het Engels, met een
+       naam in data-t="..."; dezelfde naam met de Nederlandse tekst komt in
+       ../teksten.js (blok nl). Zie LEESMIJ.md, "Talen".
+       Een vak zonder inhoud laat je in commentaar staan:
        bezoekers zien het dan niet. Alleen eigen muziek en teksten, of met
        toestemming van de rechthebbende. Lees eerst LEESMIJ.md.
        ===================================================================== -->
@@ -66,7 +72,7 @@
   <!-- VUL: nummers en video's -->
   <!-- VOORBEELD nummers en video's (een <li> per nummer; nieuwste eerst; laat de regel over AI weg als er geen AI gebruikt is)
   <section id="nummers">
-    <h2>Nummers en video's</h2>
+    <h2 data-t="muziek_nummers">Songs and videos</h2>
     <ul class="nummers">
       <li>
         <a href="[link naar het nummer of de video]"><img src="beelden/[naam-van-het-nummer].jpg" width="640" height="360" alt="" loading="lazy">[Titel van het nummer]</a>
@@ -79,9 +85,9 @@
 
 
   <!-- VUL: songteksten -->
-  <!-- VOORBEELD songteksten (een <details> per nummer; een <p> per strofe; is de tekst niet Nederlands, zet dan de taal erbij, zoals lang="en" op de <div>)
+  <!-- VOORBEELD songteksten (een <details> per nummer; een <p> per strofe; een songtekst wordt niet vertaald: zet de taal van de tekst erbij, zoals lang="en" of lang="nl" op de <div>)
   <section id="songteksten">
-    <h2>Songteksten</h2>
+    <h2 data-t="muziek_songteksten">Lyrics</h2>
     <details class="songtekst" id="[naam-van-het-nummer]">
       <summary><h3>[Titel van het nummer]</h3></summary>
       <div>
@@ -97,7 +103,7 @@
   <!-- VUL: over Unplugged Hearts -->
   <!-- VOORBEELD over Unplugged Hearts
   <section id="over" class="tekst">
-    <h2>Over Unplugged Hearts</h2>
+    <h2 data-t="muziek_over">About Unplugged Hearts</h2>
     <p>[Wie of wat is Unplugged Hearts]</p>
   </section>
   EINDE VOORBEELD over Unplugged Hearts -->
@@ -106,7 +112,7 @@
   <!-- VUL: beluister op -->
   <!-- VOORBEELD beluister op (alleen diensten waar de muziek echt staat, zoals YouTube of Spotify)
   <section id="beluister">
-    <h2>Beluister op</h2>
+    <h2 data-t="muziek_beluister">Listen on</h2>
     <ul class="links">
       <li><a href="[link naar de muziek]">[Naam van de dienst]</a></li>
     </ul>
@@ -117,7 +123,7 @@
   <!-- VUL: volg -->
   <!-- VOORBEELD volg (alleen accounts die echt bestaan)
   <section id="volg">
-    <h2>Volg Unplugged Hearts</h2>
+    <h2 data-t="muziek_volg">Follow Unplugged Hearts</h2>
     <ul class="links">
       <li><a href="[link naar het account]">[Naam van het platform]</a></li>
     </ul>
@@ -126,7 +132,11 @@
 
 </main>
 
-<footer><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
+<footer><div class="wrap"><p data-t="muziek_voet"><a href="/en/privacy.html">Arkamemo privacy policy</a></p></div></footer>
+
+<!-- Talen: Engels staat hierboven in de HTML; de andere talen staan in teksten.js. Zie LEESMIJ.md. -->
+<script src="teksten.js"></script>
+<script src="taal.js"></script>
 
 </body>
 </html>
