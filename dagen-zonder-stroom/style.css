@@ -222,12 +222,13 @@ footer p{margin:0}
 .bol-links{margin:.4rem 0 1rem;padding-left:1.2rem}
 .bol-links li{margin:.35rem 0}
 
-/* Communicatie (aflevering 3): twee knoppen naast elkaar, inklapbaar zonder JavaScript */
+/* Communicatie (aflevering 3): twee knoppen onder elkaar, inklapbaar zonder JavaScript */
 .communicatie details{margin-top:.75rem}
 .communicatie details[open]{border-left:.25rem solid var(--lamp);padding-left:1rem}
 .communicatie details[open] summary{margin-left:-1.25rem}
 .tabelkop{caption-side:top;text-align:left;font-weight:800;padding:.6rem 0 .2rem}
-.communicatie .nummers td{font-size:1.1rem;white-space:normal}
+.communicatie .nummers td{font-size:1.1rem;white-space:nowrap}
 @media print{.communicatie details[open]{border-left:0;padding-left:0}}
 .zenders{list-style:none;padding:0;margin:0 0 1rem}
 .zenders li{padding:.45rem 0;border-bottom:1px solid var(--lijn)}
+@media print{.communicatie summary{display:block;background:none;padding:0;margin:1rem 0 .3rem;font-size:14pt}.communicatie summary::before{content:none}}
