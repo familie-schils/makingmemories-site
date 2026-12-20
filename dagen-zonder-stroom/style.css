@@ -1,24 +1,24 @@
 /* Dagen zonder stroom. Alleen voor deze map; los van de stijl van Arkamemo.
    Bewust licht: geen webfont, geen JavaScript, geen achtergrondbeelden. */
 :root{
-  /* Kanaalpalet (zie LEESMIJ.md): nachtblauw #0F1B2D, avondblauw #1C2E4A,
-     signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8, veilig-groen #2FA36B. */
+  /* Alleen de huisstijl van Dagen Zonder Stroom (3 Look\Dagen Zonder Stroom\design.md):
+     nachtblauw #0F1B2D, signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8,
+     veilig-groen #2FA36B. Lichtere tinten zijn die kleuren met minder dekking. */
   --nacht:#0F1B2D;
-  --avond:#1C2E4A;
   --lamp:#FFB020;
   --kaars:#F2762E;
   --groen:#2FA36B;
   --grond:#F5F1E8;
-  --vlak:#fff;
+  --vlak:#F5F1E8;
   --inkt:#0F1B2D;
-  --zacht:#4a5568;
-  --lijn:#c9c2b2;
-  --link:#1C2E4A;
+  --zacht:rgba(15,27,45,.72);
+  --lijn:rgba(15,27,45,.22);
+  --link:#0F1B2D;
   color-scheme:light dark;
 }
 /* Donker toestel: donkere pagina. Aangenamer in een donkere kamer. */
 @media screen and (prefers-color-scheme:dark){
-  :root{--grond:#0F1B2D;--vlak:#1C2E4A;--inkt:#F5F1E8;--zacht:#b9c2cf;--lijn:#34496a;--link:#FFB020}
+  :root{--grond:#0F1B2D;--vlak:rgba(245,241,232,.07);--inkt:#F5F1E8;--zacht:rgba(245,241,232,.75);--lijn:rgba(245,241,232,.22);--link:#FFB020}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -29,7 +29,7 @@ img,svg{display:block;max-width:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
 
 /* Kop: een straat zonder stroom, één raam met licht */
-.straat{background:var(--nacht);color:#fff;padding-top:clamp(2.5rem,8vw,5rem);overflow:hidden}
+.straat{background:var(--nacht);color:#F5F1E8;padding-top:clamp(2.5rem,8vw,5rem);overflow:hidden}
 h1{margin:0 0 1rem;font-size:clamp(2.6rem,12vw,5.2rem);line-height:.98;letter-spacing:-.035em;font-weight:800}
 .straat p{margin:0;max-width:34rem;font-size:1.25rem;line-height:1.45}
 /* Smal scherm: de straat schuift op, zodat het verlichte raam in beeld blijft. */
@@ -208,7 +208,7 @@ footer p{margin:0}
 .raster-tegel p{margin:0 0 .9rem;font-size:1rem;line-height:1.4}
 .raster-tegel p.raster-titel{font-size:1.2rem;margin-bottom:.5rem}
 .raster .donker{background:#0F1B2D;color:#F5F1E8}
-.raster .licht{background:var(--vlak);color:var(--inkt);border:1px solid var(--lijn)}
+.raster .licht{background:#F5F1E8;color:#0F1B2D;border:1px solid rgba(15,27,45,.22)}
 .meer{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:.15rem solid var(--lamp);padding-bottom:.1rem}
 .meer:hover{color:var(--kaars)}
 .raster a.meer{display:inline;padding:0 0 .1rem}
