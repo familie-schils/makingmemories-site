@@ -19,6 +19,7 @@
 /* Donker toestel: donkere pagina. Aangenamer in een donkere kamer. */
 @media screen and (prefers-color-scheme:dark){
   :root{--grond:#0F1B2D;--vlak:rgba(245,241,232,.07);--inkt:#F5F1E8;--zacht:rgba(245,241,232,.75);--lijn:rgba(245,241,232,.22);--link:#FFB020}
+  .raster .donker{border:1px solid rgba(245,241,232,.22)}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
