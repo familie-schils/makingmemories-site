@@ -23,6 +23,11 @@ h1,h2,h3{font-family:"Lora",Georgia,serif;font-style:italic;line-height:1.15;mar
 /* Kop: het bovenblad van een gitaar, met klankgat en snaren */
 .gitaar{background:var(--blad);color:var(--palissander);overflow:hidden}
 .gitaar .wrap{display:grid;gap:1.5rem;padding-top:2.75rem}
+/* Taalknop EN / NL rechtsboven in de kop */
+.lang{justify-self:end;display:inline-flex;border:1px solid var(--palissander);border-radius:999px;padding:2px;margin-bottom:-1rem}
+.lang button{min-width:44px;min-height:32px;padding:.2rem .7rem;border:0;border-radius:999px;background:transparent;color:var(--palissander);font:600 .8rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--palissander);color:var(--tekst)}
+[hidden]{display:none !important}
 h1{font-size:clamp(3.4rem,17vw,7rem);line-height:.95;letter-spacing:-.02em;font-weight:700}
 h1 span{display:block}
 .gitaar p{margin:1.2rem 0 0;font-size:1.25rem;line-height:1.45;max-width:24rem}
@@ -30,6 +35,7 @@ h1 span{display:block}
 @media (min-width:62rem){
   .gitaar .wrap{grid-template-columns:1fr 24rem;align-items:center;gap:2rem;padding-top:4rem;padding-bottom:4rem}
   .klankgat{width:24rem;margin:0;transform:none}
+  .lang{grid-column:1/-1;margin-bottom:0}
 }
 
 .binnenkort{margin:2.5rem 0 1rem;font-size:1.25rem;font-weight:700}
@@ -64,7 +70,7 @@ footer p{margin:0}
   .gitaar .wrap{display:block;padding-top:0;padding-bottom:0}
   h1{font-size:30pt}
   h1 span{display:inline}
-  .klankgat,.binnenkort,footer{display:none}
+  .klankgat,.binnenkort,footer,.lang{display:none}
   h2,h3{break-after:avoid}
   .songtekst p,.nummers li{break-inside:avoid}
 }

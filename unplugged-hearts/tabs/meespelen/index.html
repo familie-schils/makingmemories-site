@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en" data-t-pagina="spelen">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meespelen: bas en gitaar – Unplugged Hearts</title>
-<meta name="description" content="Speel bas of gitaar mee met de vier nummers van Unplugged Hearts. De noten schuiven mee met de muziek, in vijf niveaus en op je eigen tempo.">
+<title>Play along: bass and guitar – Unplugged Hearts</title>
+<meta name="description" content="Play bass or guitar along with the four songs by Unplugged Hearts. The notes scroll along with the music, in five levels and at your own tempo.">
 <!-- Zolang de muziekpagina op noindex staat, blijft deze pagina dat ook. Zie ../../LEESMIJ.md. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4efe9">
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unplugged Hearts">
-<meta property="og:locale" content="nl_BE">
-<meta property="og:title" content="Speel mee met Unplugged Hearts">
-<meta property="og:description" content="Bas of gitaar meespelen met de vier nummers van The Analog Sessions. Gratis, in je browser.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_BE">
+<meta property="og:title" content="Play along with Unplugged Hearts">
+<meta property="og:description" content="Play bass or guitar along with the four songs of The Analog Sessions. Free, in your browser.">
 <meta property="og:url" content="https://arkamemo.be/unplugged-hearts/tabs/meespelen/">
 <meta property="og:image" content="https://arkamemo.be/unplugged-hearts/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Het klankgat en de snaren van een gitaar met de tekst Unplugged Hearts">
+<meta property="og:image:alt" content="The sound hole and strings of a guitar with the words Unplugged Hearts">
 <link rel="canonical" href="https://arkamemo.be/unplugged-hearts/tabs/meespelen/">
 <style>
 @font-face{font-family:"Lora";src:url("../../lora-italic.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
@@ -75,6 +76,14 @@ footer{overflow:hidden;padding-top:4rem;padding-bottom:1.75rem}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1.1rem;font-size:.82rem;color:var(--mute)}
 .foot span{display:flex;flex-wrap:wrap;gap:1.1rem}
 [hidden]{display:none !important}
+.grips{margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+.grips h2{font-size:1.6rem;margin:0 0 .3rem}.grips p{margin:0 0 .6rem;color:var(--body);font-size:.9rem}
+.gripbox{display:flex;flex-wrap:wrap;gap:.2rem .6rem}.gripbox svg{display:block}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;background:var(--card);padding:2px}
+.lang button{min-width:44px;min-height:32px;padding:.2rem .7rem;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 .8rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (max-width:600px){.chord{font-size:2rem}.clock{margin-left:0}}
 </style>
 </head>
@@ -82,97 +91,137 @@ footer{overflow:hidden;padding-top:4rem;padding-bottom:1.75rem}
 
 <nav class="wrap" aria-label="Menu">
   <a class="logo" href="../../" lang="en">Unplugged Hearts</a>
-  <div class="menu">
-    <a href="../../">Muziek</a>
-    <a href="../">Tabs downloaden</a>
-    <a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>
+  <div class="right">
+    <div class="menu">
+      <a href="../../" data-t="menu_muziek">Music</a>
+      <a href="../" data-t="tabs_downloaden">Download the tabs</a>
+      <a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>
+    </div>
+    <!-- Taalknop: taal.js vult dit met een knop per taal uit teksten.js. -->
+    <div class="lang" id="taal" role="group" aria-label="Language" hidden></div>
   </div>
 </nav>
 
 <header class="wrap">
   <span class="tag"><span lang="en">Unplugged Hearts · The Analog Sessions</span></span>
-  <h1>Meespelen <span>met bas of gitaar</span></h1>
-  <p class="lead">De noten schuiven mee met de muziek naar de witte lijn. Kies een nummer, je instrument en een niveau. Zet de muziek trager of herhaal een stukje tot het zit. Gratis, zonder account, op je computer of telefoon.</p>
-  <div class="pick" id="songs" role="group" aria-label="Nummer"></div>
+  <h1 data-t="spelen_h1">Play along <span>on bass or guitar</span></h1>
+  <p class="lead" data-t="spelen_lead">The notes scroll along with the music towards the white line. Choose a song, your instrument and a level. Slow the music down or loop a section until you've got it. Free, no account, on your computer or phone.</p>
+  <div class="pick" id="songs" role="group" aria-label="Song" data-t-aria-label="spelen_nummer"></div>
   <p class="meta" id="meta"></p>
 </header>
 
 <main class="wrap">
   <div class="stage">
     <div class="now">
-      <div class="chord" id="chord" aria-label="Huidig akkoord">–</div>
-      <div class="next">Volgende<b id="nxt">–</b></div>
+      <div class="chord" id="chord" aria-label="Current chord" data-t-aria-label="spelen_akkoord">–</div>
+      <div class="next"><span data-t="spelen_volgende">Next</span><b id="nxt">–</b></div>
       <div class="clock" id="clock">0:00</div>
     </div>
-    <canvas id="cv" aria-label="Meescrollende tab"></canvas>
-    <div class="legend"><span id="leg"></span><span id="load">Even laden…</span></div>
+    <canvas id="cv" aria-label="Scrolling tab" data-t-aria-label="spelen_canvas"></canvas>
+    <div class="legend"><span id="leg"></span><span id="load">Loading…</span></div>
     <div class="ctl">
       <div class="tog" id="inst" role="group" aria-label="Instrument"></div>
-      <button type="button" id="play">Speel</button>
-      <button type="button" id="back">4 maten terug</button>
+      <button type="button" id="play">Play</button>
+      <button type="button" id="back" data-t="spelen_terug">Back 4 bars</button>
     </div>
     <div class="ctl">
-      <div class="tog" id="trk" role="group" aria-label="Wat je hoort">
-        <button type="button" data-t="origineel" aria-pressed="true">Origineel</button><button type="button" data-t="zonder" id="tz" aria-pressed="false">Zonder bas</button><button type="button" data-t="alleen" id="ta" aria-pressed="false">Alleen bas</button>
+      <div class="tog" id="trk" role="group" aria-label="What you hear" data-t-aria-label="spelen_hoort">
+        <button type="button" data-k="origineel" data-t="spelen_origineel" aria-pressed="true">Original</button><button type="button" data-k="zonder" id="tz" aria-pressed="false">Without bass</button><button type="button" data-k="alleen" id="ta" aria-pressed="false">Bass only</button>
       </div>
     </div>
     <div class="ctl">
       <label for="spd">Tempo</label>
       <select id="spd"><option value="0.5">50%</option><option value="0.65">65%</option><option value="0.8">80%</option><option value="1" selected>100%</option></select>
-      <button type="button" id="loop" aria-pressed="false">Herhaal 4 maten</button>
-      <input type="range" id="pos" min="0" max="300" step="0.1" value="0" aria-label="Positie in het nummer">
+      <button type="button" id="loop" aria-pressed="false">Loop 4 bars</button>
+      <input type="range" id="pos" min="0" max="300" step="0.1" value="0" aria-label="Position in the song" data-t-aria-label="spelen_positie">
     </div>
     <div class="ctl">
-      <label>Niveau</label>
-      <div class="tog" id="lvl" role="group" aria-label="Moeilijkheid"></div>
+      <label data-t="spelen_niveau">Level</label>
+      <div class="tog" id="lvl" role="group" aria-label="Difficulty" data-t-aria-label="spelen_moeilijkheid"></div>
       <span id="lvinfo" class="lvinfo"></span>
     </div>
   </div>
 
+  <div class="grips" id="grips" hidden>
+    <h2 data-t="spelen_grepen_titel">Chords in this song</h2>
+    <p data-t="spelen_grepen_uitleg">Play the chord shape on every strum. Shapes go from low E (left) to high e (right); x = don't play this string, o = open string, 3fr = the diagram starts at fret 3.</p>
+    <div class="gripbox" id="gripbox"></div>
+  </div>
+
   <section>
     <div class="info">
-      <h2>Hoe betrouwbaar is dit?</h2>
-      <p>Bas en gitaar zijn met software uit de opname gehaald en automatisch omgezet. De akkoorden en grondtonen kloppen grotendeels; ritme en losse noten zijn een goede eerste versie, geen perfecte transcriptie.</p>
-      <p><b>Bas:</b> de echte baslijn, van één grondtoon per akkoord (niveau 1) tot de volledige lijn (niveau 5).</p>
-      <p><b>Gitaar:</b> akkoordgrepen op het ritme dat de gitaar speelt. Niveau 1 is één aanslag per akkoord, niveau 5 het volledige ritme. Solo's en losse loopjes staan er niet in. De grepen zijn standaard barré- of open akkoorden, dus kies gerust een greep die je beter ligt.</p>
+      <h2 data-t="spelen_betrouwbaar">How reliable is this?</h2>
+      <p data-t="spelen_betrouwbaar_uitleg">Bass and guitar were taken from the recording with software and converted automatically. The chords and root notes are mostly right; rhythm and single notes are a good first draft, not a perfect transcription.</p>
+      <p data-t="spelen_uitleg_bas"><b>Bass:</b> the real bass line, from one root note per chord (level 1) to the full line (level 5).</p>
+      <p data-t="spelen_uitleg_gitaar"><b>Guitar:</b> chords with the strumming rhythm, not a note-for-note transcription. You see all six strings; an x means you don't play that string. The chord diagrams show how to play each chord. Level 1 is one strum per chord, level 5 the full rhythm. Solos and single runs are not included. The shapes are standard barre or open chords, so feel free to pick a shape that suits you better.</p>
       <p id="songnote"></p>
     </div>
-    <p class="note">Gemaakt met AI: de muziek en de stem van deze nummers. De teksten zijn van M.&nbsp;Schils. Liever op papier? De PDF-tabs en backingtracks staan op de <a href="../#nummers">downloadpagina</a>.</p>
-    <p class="note">We tellen bezoeken en hoe vaak er op Speel gedrukt wordt, met GoatCounter en zonder cookies. Je browser onthoudt alleen je gekozen niveau. Meer uitleg staat in de <a href="/privacy.html">privacyverklaring</a>.</p>
+    <p class="note" data-t="spelen_noot_ai">Made with AI: the music and vocals of these songs. The lyrics are by M.&nbsp;Schils. Prefer paper? The PDF tabs and backing tracks are on the <a href="../#nummers">download page</a>.</p>
+    <p class="note" data-t="spelen_privacy">We count visits and how often Play is pressed, with GoatCounter and without cookies. Your browser only remembers your chosen level and your language. You can read more in the <a href="/en/privacy.html">privacy policy</a>.</p>
   </section>
 
   <section>
-    <div class="row"><h2>Tab als tekst</h2><button type="button" id="copy">Kopieer tab</button></div>
-    <pre id="txt">Even laden…</pre>
+    <div class="row"><h2 data-t="spelen_tab_tekst">Tab as text</h2><button type="button" id="copy">Copy tab</button></div>
+    <pre id="txt">Loading…</pre>
   </section>
 </main>
 
 <footer class="wrap">
   <div class="word serif" aria-hidden="true" lang="en">Unplugged Hearts</div>
   <div class="foot">
-    <div>Teksten: M.&nbsp;Schils · <a href="/privacy.html">Privacyverklaring van Arkamemo</a></div>
+    <div data-t="voet">Lyrics: M.&nbsp;Schils · <a href="/en/privacy.html">Arkamemo privacy policy</a></div>
     <span><a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a><a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a></span>
   </div>
 </footer>
 
 <!-- Teller zonder cookies: GoatCounter telt bezoeken en de eerste keer Speel per nummer. -->
+<!-- Talen: Engels staat hierboven in de HTML en in het script hieronder (L("naam", "English")); de andere talen staan in ../../teksten.js. -->
+<script src="../../teksten.js"></script>
+<script src="../../taal.js"></script>
 <script data-goatcounter="https://unpluggedhearts.goatcounter.com/count" async src="../count.js"></script>
 <script>
 (function(){
+var L=window.UH?UH.t:function(k,en,v){return en.replace(/\{(\w+)\}/g,function(m,q){return v&&q in v?v[q]:m})};
 // Eén geluidsspoor tegelijk: wisselen laadt alleen het nieuwe spoor (zuinig op telefoons).
 var SONGS=[
- {id:'switch',title:'Switch It Off',slug:'switch-it-off',meta:'Reggae · Bes-groot · ca. 129 bpm',gtrAlone:true,note:'In het intro (tot 0:28) en het rustige middenstuk (rond 2:15 tot 3:00) speelt de bas weinig of zacht. De gitaar speelt de klassieke reggae-skank op de tweede en vierde tel.'},
- {id:'heads',title:'Heads Are Down',slug:'heads-are-down',meta:'Es-groot · ca. 112 bpm',gtrAlone:true,note:'De akkoorden draaien vooral rond Fm, Bb, Eb en Cm. De baslijn heeft veel gesyncopeerde loopjes; begin op niveau 2 of 3.'},
- {id:'voices',title:'Talk To A Screen',slug:'talk-to-a-screen',meta:'Es-groot · ca. 161 bpm',gtrAlone:false,note:'De bas speelt vooral lange, aangehouden noten. Een paar keer zakt de bas naar een lage Es onder je E-snaar; die staat een octaaf hoger in de tab.'},
- {id:'leave',title:'Leave The Race Behind',slug:'leave-the-race-behind',meta:'ca. 112 bpm · rond G, F en C',gtrAlone:false,note:'De bas valt pas rond 0:20 in. Het refrein draait rond G, F en C.'}
+ {id:'switch',title:'Switch It Off',slug:'switch-it-off',meta:'Reggae · B♭ major · approx. 129 bpm',gtrAlone:true,note:'In the intro (until 0:28) and the quiet middle section (around 2:15 to 3:00) the bass plays little or softly. The guitar plays the classic reggae skank on the second and fourth beat.'},
+ {id:'heads',title:'Heads Are Down',slug:'heads-are-down',meta:'E♭ major · approx. 112 bpm',gtrAlone:true,note:'The chords mostly revolve around Fm, Bb, Eb and Cm. The bass line has lots of syncopated runs; start at level 2 or 3.'},
+ {id:'voices',title:'Talk To A Screen',slug:'talk-to-a-screen',meta:'E♭ major · approx. 161 bpm',gtrAlone:false,note:'The bass mostly plays long, sustained notes. A few times the bass drops to a low Eb below your E string; it is written an octave higher in the tab.'},
+ {id:'leave',title:'Leave The Race Behind',slug:'leave-the-race-behind',meta:'approx. 112 bpm · around G, F and C',gtrAlone:false,note:'The bass only comes in around 0:20. The chorus revolves around G, F and C.'}
 ];
 var $=function(id){return document.getElementById(id)};
 var COL4=['#f2b705','#3fa7d6','#ee8a4f','#e05a4f'],COL6=['#e8e3d3','#f2b705','#3fa7d6','#ee8a4f','#8fd16a','#e05a4f'];
-var PX=150,S=null,inst='bas',T=null,all=[],notes=[],bars=[],chords={},NS=4,cur='origineel',loop=null,lv=5,drawing=false,counted={},req=0;
+var PX=150,S=null,inst='bas',T=null,all=[],notes=[],bars=[],chords={},NS=4,cur='origineel',loop=null,lv=5,drawing=false,counted={},req=0,GRIP={},GORDER=[],mutes=[];
 var A=new Audio();A.preload='metadata';A.preservesPitch=true;
-var LV={bas:{1:'Eén grondtoon per akkoord, aangehouden',2:'Grondtonen op de tellen',3:'Alle noten op de tellen, plus het begin van elk loopje',4:'Bijna alles, zonder de snelste zestienden',5:'De volledige baslijn'},
- gitaar:{1:'Eén aanslag per akkoord, laten doorklinken',2:'Akkoorden op de tellen',3:'Tellen plus de eerste achtsten',4:'Alle achtsten',5:'Het volledige ritme'}};
+var LV={bas:{1:'One root note per chord, held',2:'Root notes on the beats',3:'All notes on the beats, plus the start of each run',4:'Almost everything, without the fastest sixteenths',5:'The full bass line'},
+ gitaar:{1:'One strum per chord, let it ring',2:'Chords on the beats',3:'Beats plus the first eighths',4:'All eighths',5:'The full rhythm'}};
+// Teksten in de gekozen taal. Namen: spelen_meta_switch, spelen_lv_bas_1 enzovoort (zie teksten.js).
+function lvTxt(i,k){return L('spelen_lv_'+i+'_'+k,LV[i][k])}
+function instNaam(i){return i==='bas'?L('spelen_inst_bas','bass'):L('spelen_inst_gitaar','guitar')}
+function instKnop(i){return i==='bas'?L('bas','Bass'):L('gitaar','Guitar')}
+var lastMsg=['spelen_laden','Loading…'];
+function msg(k,en){lastMsg=[k,en];$('load').textContent=L(k,en)}
+function playLbl(){$('play').textContent=A.paused?L('spelen_speel','Play'):L('spelen_pauze','Pause')}
+function loopLbl(){if(!loop){$('loop').textContent=L('spelen_herhaal','Loop 4 bars');return}var i=barAt(loop[0]);$('loop').textContent=L('spelen_herhaalt','Looping bars {a}–{b} · stop',{a:i+1,b:i+4})}
+function copyLbl(){$('copy').textContent=L('spelen_kopieer','Copy tab')}
+// Gitaar: meest gespeelde greep per akkoord ([E,A,D,G,B,e], 'x' = niet aanslaan). Standaardgreep als er geen volledige aanslag is.
+var STD={D:'xx0232',Fm:'133111',Dm:'xx0231',G:'320003',C:'x32010',Am:'x02210',Em:'022000',E:'022100',A:'x02220',F:'133211',Bb:'x13331',Eb:'x68886',Ab:'466544',Cm:'x35543',Gm:'355333',Bbm:'x13321'};
+function maakGrepen(){GRIP={};GORDER=[];if(NS!==6)return;var per={},tel={};
+  all.forEach(function(n){if(!n.only)(per[n.slot]=per[n.slot]||[]).push(n)});
+  Object.keys(per).forEach(function(k){var a=per[k];if(a.length<4)return;var c=a[0].c||chords[Math.floor(a[0].slot/16)];if(!c)return;var f=['x','x','x','x','x','x'];a.forEach(function(n){f[6-n.s]=String(n.f)});var g=f.join(' ');(tel[c]=tel[c]||{})[g]=(tel[c][g]||0)+1});
+  Object.keys(tel).forEach(function(c){var o=tel[c];GRIP[c]=Object.keys(o).sort(function(a,b){return o[b]-o[a]})[0].split(' ')});
+  Object.keys(chords).sort(function(a,b){return a-b}).forEach(function(b){var c=chords[b];if(!GRIP[c]&&STD[c])GRIP[c]=STD[c].split('');if(GRIP[c]&&GORDER.indexOf(c)<0)GORDER.push(c)});
+  all.forEach(function(n){var c=n.c;if(c&&!GRIP[c]&&STD[c])GRIP[c]=STD[c].split('');if(c&&GRIP[c]&&GORDER.indexOf(c)<0)GORDER.push(c)})}
+function gripTxt(c){return GRIP[c]?GRIP[c].join(''):''}
+function schema(c,f){var fr=f.filter(function(v){return v!=='x'}).map(Number).filter(function(n){return n>0}),lo=fr.length?Math.min.apply(null,fr):1,st=lo<=2?1:lo,x0=14,y0=34,dx=13,dy=17,W=100,H=132,ink='#191714';
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W*.8+'" height="'+H*.8+'" role="img" aria-label="'+c+' '+f.join('')+'"><text x="'+(x0+32)+'" y="14" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" font-family="Lora,Georgia,serif" fill="'+ink+'">'+c+'</text>';
+  for(var i=0;i<6;i++)s+='<line x1="'+(x0+i*dx)+'" y1="'+y0+'" x2="'+(x0+i*dx)+'" y2="'+(y0+4*dy)+'" stroke="'+ink+'"/>';
+  for(var k=0;k<=4;k++)s+='<line x1="'+x0+'" y1="'+(y0+k*dy)+'" x2="'+(x0+5*dx)+'" y2="'+(y0+k*dy)+'" stroke="'+ink+'" stroke-width="'+(k===0&&st===1?4:1)+'"/>';
+  if(st>1)s+='<text x="'+(x0+5*dx+9)+'" y="'+(y0+dy*.7)+'" font-size="10" fill="'+ink+'">'+st+'fr</text>';
+  f.forEach(function(v,i){var x=x0+i*dx;if(v==='x')s+='<text x="'+x+'" y="'+(y0-5)+'" text-anchor="middle" font-size="11" fill="'+ink+'">x</text>';else if(+v===0)s+='<circle cx="'+x+'" cy="'+(y0-8)+'" r="3.5" fill="none" stroke="'+ink+'"/>';else s+='<circle cx="'+x+'" cy="'+(y0+(+v-st+.5)*dy)+'" r="5.2" fill="#d8571a"/>'});
+  return s+'<text x="'+(x0+32)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" font-family="ui-monospace,Consolas,monospace" fill="'+ink+'">'+f.join('')+'</text></svg>'}
+function toonGrepen(){var g=$('grips');if(NS!==6||!GORDER.length){g.hidden=true;return}$('gripbox').innerHTML=GORDER.map(function(c){return schema(c,GRIP[c])}).join('');g.hidden=false}
 function SN(){return NS===4?'GDAE':'eBGDAE'}function COLS(){return NS===4?COL4:COL6}
 function fmt(s){s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 var cv=$('cv'),cx=cv.getContext('2d');
@@ -186,40 +235,44 @@ function fileFor(k){var nm=inst;
   if(k==='zonder')return '../bestanden/'+S.id+'/'+S.slug+'-backingtrack-zonder-'+nm+'.mp3';
   return S.id+'/alleen-'+nm+'.mp3'}
 // Zet een ander spoor klaar op dezelfde plek; speelt verder als het al speelde.
-function setSrc(k,t,play){cur=k;press('#trk button',function(b){return b.dataset.t===k});
+function setSrc(k,t,play){cur=k;press('#trk button',function(b){return b.dataset.k===k});
   var r=+$('spd').value;A.src=fileFor(k);A.preload=play?'auto':'metadata';
   A.addEventListener('loadedmetadata',function(){try{A.currentTime=t||0}catch(e){}A.playbackRate=r;A.preservesPitch=true;$('pos').max=A.duration||300;if(play)go()},{once:true});
   A.load()}
-function go(){var p=A.play();if(p&&p.catch)p.catch(function(){$('load').textContent='Je browser hield het afspelen tegen. Tik nog eens op Speel.';$('play').textContent='Speel'})}
-A.addEventListener('playing',function(){$('play').textContent='Pauze';$('load').textContent='Spatiebalk = start en pauze'});
-A.addEventListener('waiting',function(){$('load').textContent='Even laden…'});
-A.addEventListener('pause',function(){$('play').textContent='Speel'});
-A.addEventListener('ended',function(){$('play').textContent='Speel'});
-A.addEventListener('loadeddata',function(){if(A.paused)$('load').textContent='Klaar om te spelen'});
-A.addEventListener('error',function(){if(A.getAttribute('src'))$('load').textContent='Dit geluid kon niet laden. Probeer het opnieuw.'});
+function go(){var p=A.play();if(p&&p.catch)p.catch(function(){msg('spelen_tegengehouden','Your browser blocked playback. Tap Play again.');playLbl()})}
+A.addEventListener('playing',function(){playLbl();msg('spelen_spatie','Space bar = play and pause')});
+A.addEventListener('waiting',function(){msg('spelen_laden','Loading…')});
+A.addEventListener('pause',playLbl);
+A.addEventListener('ended',playLbl);
+A.addEventListener('loadeddata',function(){if(A.paused)msg('spelen_klaar','Ready to play')});
+A.addEventListener('error',function(){if(A.getAttribute('src'))msg('spelen_geluid_fout','This audio couldn\'t load. Please try again.')});
 function seek(t){try{A.currentTime=Math.max(0,t)}catch(e){}}
 
-function lvButtons(){var kd=inst;$('lvl').innerHTML=[1,2,3,4,5].map(function(k){return '<button type="button" data-l="'+k+'" aria-pressed="false">'+k+(k===1?(kd==='bas'?' · grondtoon':' · akkoord'):k===5?' · alles':'')+'</button>'}).join('');
+function lvButtons(){var kd=inst;$('lvl').innerHTML=[1,2,3,4,5].map(function(k){return '<button type="button" data-l="'+k+'" aria-pressed="false">'+k+(k===1?(kd==='bas'?' · '+L('spelen_lv_grondtoon','root'):' · '+L('spelen_lv_akkoord','chord')):k===5?' · '+L('spelen_lv_alles','all'):'')+'</button>'}).join('');
   document.querySelectorAll('#lvl button').forEach(function(b){b.onclick=function(){setLevel(+b.dataset.l)}})}
 function setLevel(k){lv=k;try{localStorage.setItem('uh-lv-'+S.id+'-'+inst,k)}catch(e){}
   var vis=all.filter(function(n){return n.only?k===1:n.lv<=k});
   var times=Array.from(new Set(vis.map(function(n){return n.t}))).sort(function(a,b){return a-b});
   notes=vis.map(function(n){var d=n.d;if(k<=2){var i=times.indexOf(n.t),nx=times[i+1],be=bars[Math.floor(n.slot/16)+1]||n.t+4;d=Math.max(d,Math.min(nx!=null?nx:be,be)-n.t-.05)}return Object.assign({},n,{d:d})});
+  mutes=[];if(NS===6){var grp={};vis.forEach(function(n){(grp[n.t]=grp[n.t]||[]).push(n.s)});Object.keys(grp).forEach(function(t){var ss=grp[t];if(ss.length<4)return;for(var s=1;s<=6;s++)if(ss.indexOf(s)<0)mutes.push({t:+t,s:s})});mutes.sort(function(a,b){return a.t-b.t})}
   press('#lvl button',function(b){return +b.dataset.l===k});
   var base=all.filter(function(n){return !n.only}).length||1,cnt=vis.filter(function(n){return !n.only}).length;
-  $('lvinfo').textContent=LV[inst][k]+(k>1||inst==='bas'?' · '+Math.round(100*cnt/base)+'% van de noten':'');
+  $('lvinfo').textContent=lvTxt(inst,k)+(k>1||inst==='bas'?' · '+L('spelen_procent','{p}% of the notes',{p:Math.round(100*cnt/base)}):'');
   $('txt').textContent=tabText(vis)}
 function tabText(vis){var SPB=16,cells={},mx=0,mn=1e9;vis.forEach(function(n){(cells[n.slot]=cells[n.slot]||{})[n.s]=String(n.f);mx=Math.max(mx,n.slot);mn=Math.min(mn,n.slot)});
+  if(NS===6)Object.keys(cells).forEach(function(k){if(Object.keys(cells[k]).length>=4)for(var s=1;s<=6;s++)if(!(s in cells[k]))cells[k][s]='x'});
   var nb=Math.floor(mx/SPB)+1,fb=Math.floor(mn/SPB),names=SN();
-  var L=[S.title.toUpperCase()+' - '+inst+', niveau '+lv+' ('+LV[inst][lv].toLowerCase()+')',(NS===4?'Standaardstemming E A D G':'Standaardstemming E A D G B E')+' · ca. '+Math.round(T.bpm)+' bpm · 4/4 · elke maat = 16 zestienden',''];
+  var R=[S.title.toUpperCase()+' - '+L('spelen_tab_kop','{inst}, level {lv} ({uitleg})',{inst:instNaam(inst),lv:lv,uitleg:lvTxt(inst,lv).toLowerCase()}),L('spelen_tab_stemming','Standard tuning {snaren} · approx. {bpm} bpm · 4/4 · each bar = 16 sixteenths',{snaren:NS===4?'E A D G':'E A D G B E',bpm:Math.round(T.bpm)})];
+  if(NS===6){R.push(L('spelen_tab_gitaar','Chords with strumming rhythm, not note-for-note. x = don\'t play this string.'));R.push(L('spelen_tab_grepen','Chord shapes (low E to high e): {lijst}',{lijst:GORDER.map(function(c){return c+' '+gripTxt(c)}).join(' · ')}))}
+  R.push('');
   for(var b0=fb;b0<nb;b0+=4){var bs=[];for(var b=b0;b<Math.min(b0+4,nb);b++)bs.push(b);
-    if(!vis.some(function(n){return bs.indexOf(Math.floor(n.slot/SPB))>=0}))continue;var t=bars[b0]||0;
-    L.push('['+Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')+']  maat '+(b0+1));
+    if(!vis.some(function(n){return bs.indexOf(Math.floor(n.slot/SPB))>=0}))continue;var t=Math.max(0,bars[b0]||0);
+    R.push('['+Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')+']  '+L('spelen_maat','bar {n}',{n:b0+1}));
     var rows=names.split('').map(function(c){return c+'|'}),cr=['  '];
     bs.forEach(function(b){var w0=rows[0].length;for(var k=0;k<SPB;k++){var col=cells[b*SPB+k]||{},nx=cells[b*SPB+k+1];var w=Math.max.apply(null,[1].concat(Object.keys(col).map(function(q){return col[q].length})));if(cells[b*SPB+k]&&nx&&k+1<SPB)w++;for(var i=0;i<rows.length;i++)rows[i]+=(col[i+1]||'').padEnd(w,'-')}
       cr.push((chords[b]||'').padEnd(rows[0].length-w0+1));for(var i2=0;i2<rows.length;i2++)rows[i2]+='|'});
-    L.push(cr.join('').trimEnd());L.push.apply(L,rows);L.push('')}
-  return L.join('\n')}
+    R.push(cr.join('').trimEnd());R.push.apply(R,rows);R.push('')}
+  return R.join('\n')}
 
 function draw(){
   var w=cv.clientWidth,h=cv.clientHeight,t=A.currentTime||0,C=COLS(),names=SN();
@@ -241,12 +294,13 @@ function draw(){
     var r=hit?R+3:R;cx.beginPath();if(cx.roundRect)cx.roundRect(x1-r,yy-r,r*2,r*2,5);else cx.rect(x1-r,yy-r,r*2,r*2);cx.fill();
     if(hit){cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.stroke()}
     cx.fillStyle='#14110e';cx.font='800 '+Math.round(r*1.15)+'px system-ui,sans-serif';cx.textAlign='center';cx.fillText(n.f,x1,yy+1);cx.textAlign='start';cx.globalAlpha=1}
+  if(mutes.length){cx.font='700 12px system-ui,sans-serif';cx.textAlign='center';for(var m=0;m<mutes.length;m++){var mu=mutes[m],mx=X(mu.t);if(mx<-20)continue;if(mx>w+20)break;cx.globalAlpha=mu.t<t?.2:.6;cx.fillStyle='#f4efe9';cx.fillText('x',mx,top+(mu.s-1)*gap)}cx.textAlign='start';cx.globalAlpha=1}
   cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(hx,top-18);cx.lineTo(hx,bot+10);cx.stroke();
   var bi=barAt(t);$('chord').textContent=bars.length&&t>=bars[0]?(chords[bi]||chords[bi-1]||'–'):'–';
   var nx=null;for(var q=0;q<notes.length;q++){if(notes[q].t>t){nx=notes[q];break}}
   if(!nx)$('nxt').textContent='–';
-  else if(inst==='bas')$('nxt').textContent=names[nx.s-1]+'-snaar fret '+nx.f+' ('+nx.name+') over '+(nx.t-t).toFixed(1)+' s';
-  else{var cc=nx.c||chords[Math.floor(nx.slot/16)]||'';$('nxt').textContent=cc+' over '+(nx.t-t).toFixed(1)+' s'}
+  else if(inst==='bas')$('nxt').textContent=L('spelen_volgende_bas','{snaar} string fret {fret} ({noot}) in {s} s',{snaar:names[nx.s-1],fret:nx.f,noot:nx.name,s:(nx.t-t).toFixed(1)});
+  else{var cc=nx.c||chords[Math.floor(nx.slot/16)]||'';$('nxt').textContent=L('spelen_volgende_gitaar','{akkoord} in {s} s',{akkoord:cc+(gripTxt(cc)?' ('+gripTxt(cc)+')':''),s:(nx.t-t).toFixed(1)})}
   $('clock').textContent=fmt(t)+' / '+fmt(A.duration);
   if(document.activeElement!==$('pos'))$('pos').value=t;
   if(loop&&t>=loop[1])seek(loop[0]);
@@ -254,37 +308,45 @@ function draw(){
 
 $('play').onclick=function(){if(A.paused){go();if(!counted[S.id]&&window.goatcounter&&goatcounter.count){counted[S.id]=1;goatcounter.count({path:'meespelen-'+S.slug,title:'Meespelen: '+S.title,event:true})}}else A.pause()};
 $('back').onclick=function(){var t=A.currentTime,i=Math.max(0,barAt(t)-4);seek(t<bars[0]?0:bars[i])};
-document.querySelectorAll('#trk button').forEach(function(b){b.onclick=function(){if(b.dataset.t!==cur)setSrc(b.dataset.t,A.currentTime,!A.paused)}});
+document.querySelectorAll('#trk button').forEach(function(b){b.onclick=function(){if(b.dataset.k!==cur)setSrc(b.dataset.k,A.currentTime,!A.paused)}});
 $('spd').onchange=function(e){A.playbackRate=+e.target.value;A.preservesPitch=true};
-$('loop').onclick=function(){if(loop){loop=null;$('loop').setAttribute('aria-pressed','false');$('loop').textContent='Herhaal 4 maten';return}
-  var t=A.currentTime,i=Math.max(0,barAt(t));loop=[bars[i],bars[Math.min(bars.length-1,i+4)]];$('loop').setAttribute('aria-pressed','true');$('loop').textContent='Herhaalt maat '+(i+1)+'–'+(i+4)+' · stop';seek(loop[0])};
+$('loop').onclick=function(){if(loop){loop=null;$('loop').setAttribute('aria-pressed','false');loopLbl();return}
+  var t=A.currentTime,i=Math.max(0,barAt(t));loop=[bars[i],bars[Math.min(bars.length-1,i+4)]];$('loop').setAttribute('aria-pressed','true');loopLbl();seek(loop[0])};
 $('pos').oninput=function(e){seek(+e.target.value)};
 document.addEventListener('keydown',function(e){if(e.code==='Space'&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('play').click()}});
-$('copy').onclick=function(){var b=$('copy');if(!navigator.clipboard){b.textContent='Kopiëren lukte niet';return}navigator.clipboard.writeText($('txt').textContent).then(function(){b.textContent='Gekopieerd'},function(){b.textContent='Kopiëren lukte niet'})};
+$('copy').onclick=function(){var b=$('copy'),mis=L('spelen_kopie_mis','Copying didn\'t work');if(!navigator.clipboard){b.textContent=mis;return}navigator.clipboard.writeText($('txt').textContent).then(function(){b.textContent=L('spelen_gekopieerd','Copied')},function(){b.textContent=mis})};
 
 function setInst(i){var t=A.currentTime||0,pl=!A.paused;inst=i;var my=++req;
   press('#inst button',function(b){return b.dataset.i===i});
-  $('tz').textContent='Zonder '+i;$('ta').textContent='Alleen '+i;
+  trkLbl();
   var noAlone=i==='gitaar'&&!S.gtrAlone;$('ta').hidden=noAlone;
   var k=cur;if(k==='alleen'&&noAlone)k='origineel';
   if(k!=='origineel'||!A.getAttribute('src'))setSrc(k,t,pl);
-  $('copy').textContent='Kopieer tab';
+  copyLbl();
   fetch(S.id+'/'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(my!==req)return;T=j;all=j.notes;bars=j.bars;chords=j.chords;NS=j.strings||4;
-    $('leg').textContent=NS===4?'Snaren van boven naar onder: G D A E':'Snaren van boven naar onder: e B G D A E, zoals in een tab';
+    legLbl();maakGrepen();toonGrepen();
     lvButtons();var k2=5;try{k2=+localStorage.getItem('uh-lv-'+S.id+'-'+i)||5}catch(e){}setLevel(k2);size();if(!drawing){drawing=true;requestAnimationFrame(draw)}})
-  .catch(function(){$('load').textContent='De tab kon niet laden. Herlaad de pagina.'})}
+  .catch(function(){msg('spelen_tab_fout','The tab couldn\'t load. Please reload the page.')})}
 function loadSong(id){S=SONGS.filter(function(x){return x.id===id})[0]||SONGS[0];
-  A.pause();A.removeAttribute('src');A.load();loop=null;$('loop').setAttribute('aria-pressed','false');$('loop').textContent='Herhaal 4 maten';$('play').textContent='Speel';
+  A.pause();A.removeAttribute('src');A.load();loop=null;$('loop').setAttribute('aria-pressed','false');loopLbl();playLbl();
   press('#songs button',function(b){return b.dataset.s===S.id});
-  $('meta').textContent=S.meta;$('songnote').textContent=S.note;
-  document.title=S.title+' · meespelen – Unplugged Hearts';
+  songLbl();
   if(location.hash.slice(1)!==S.id)history.replaceState(null,'','#'+S.id);
-  $('load').textContent='Even laden…';
-  $('inst').innerHTML='<button type="button" data-i="bas" aria-pressed="false">Bas</button><button type="button" data-i="gitaar" aria-pressed="false">Gitaar</button>';
+  msg('spelen_laden','Loading…');
+  $('inst').innerHTML='<button type="button" data-i="bas" aria-pressed="false">'+instKnop('bas')+'</button><button type="button" data-i="gitaar" aria-pressed="false">'+instKnop('gitaar')+'</button>';
   document.querySelectorAll('#inst button').forEach(function(b){b.onclick=function(){if(b.dataset.i!==inst)setInst(b.dataset.i)}});
   cur='origineel';setSrc('origineel',0,false);setInst(inst)}
 $('songs').innerHTML=SONGS.map(function(x){return '<button type="button" lang="en" data-s="'+x.id+'" aria-pressed="false">'+x.title+'</button>'}).join('');
 document.querySelectorAll('#songs button').forEach(function(b){b.onclick=function(){if(b.dataset.s!==S.id)loadSong(b.dataset.s)}});
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function trkLbl(){var n=instNaam(inst);$('tz').textContent=L('spelen_zonder','Without {inst}',{inst:n});$('ta').textContent=L('spelen_alleen','{Inst} only',{inst:n,Inst:cap(n)})}
+function legLbl(){if(T)$('leg').textContent=NS===4?L('spelen_snaren4','Strings from top to bottom: G D A E'):L('spelen_snaren6','Strings from top to bottom: e B G D A E, as in a tab')}
+function songLbl(){$('meta').textContent=L('spelen_meta_'+S.id,S.meta);$('songnote').textContent=L('spelen_noot_'+S.id,S.note);
+  document.title=L('spelen_titel_nummer','{titel} · play along – Unplugged Hearts',{titel:S.title})}
+// Andere taal gekozen: alle teksten die het script zelf maakt opnieuw zetten.
+if(window.UH)UH.bijWissel(function(){if(!S)return;songLbl();trkLbl();legLbl();playLbl();loopLbl();copyLbl();msg(lastMsg[0],lastMsg[1]);
+  document.querySelectorAll('#inst button').forEach(function(b){b.textContent=instKnop(b.dataset.i)});
+  if(T){lvButtons();setLevel(lv)}});
 addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h&&h!==S.id)loadSong(h)});
 loadSong(location.hash.slice(1)||SONGS[0].id);
 })();
