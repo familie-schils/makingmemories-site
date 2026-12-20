@@ -222,11 +222,30 @@ footer p{margin:0}
 .bol-links{margin:.4rem 0 1rem;padding-left:1.2rem}
 .bol-links li{margin:.35rem 0}
 
-/* Communicatie (aflevering 3): twee tegels zoals bij Laat je waarschuwen, daaronder per land de info */
-.tegels-rij{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 .5rem}
-@media screen and (max-width:40rem){.tegels-rij{gap:.6rem}.tegels-rij .tegel{padding:.1rem .8rem .2rem}.tegels-rij .tegel h3{font-size:1.1rem}.tegels-rij .tegel p{font-size:1rem}.tegels-rij .downloads a{padding:.55rem .8rem}}
-.communicatie .nummers td{font-size:1.1rem}
+/* Communicatie (aflevering 3): rustige tegels, om en om donker en licht, op een zachte band.
+   Daaronder per land de info, open. Alle bronnen samen onderaan het blok. */
+.communicatie > h2,.com-intro{text-align:center}
+.com-intro{max-width:32rem;margin:0 auto 1.6rem}
+.com-tegels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;align-items:stretch;margin:0 0 2rem;padding:1.6rem 0;background:linear-gradient(transparent 22%,rgba(255,176,32,.16) 22%,rgba(255,176,32,.16) 78%,transparent 78%)}
+.com-tegel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.6rem 1.2rem;min-height:15rem}
+.com-tegel h3{margin:0 0 .6rem;font-size:1.25rem}
+.com-tegel p{margin:0 0 1rem;font-size:1rem}
+.com-donker{background:#0F1B2D;color:#F5F1E8}
+.com-licht{background:var(--vlak);color:var(--inkt);border:1px solid var(--lijn)}
+.com-meer{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:.15rem solid var(--lamp);padding-bottom:.1rem}
+.com-meer:hover{color:var(--kaars)}
+.com-foto{width:100%;height:100%;object-fit:cover;min-height:15rem}
 .communicatie h3[id]{font-size:1.4rem;margin-top:2rem}
+.communicatie .nummers td{font-size:1.1rem}
 .zenders{list-style:none;padding:0;margin:0 0 1rem}
 .zenders li{padding:.45rem 0;border-bottom:1px solid var(--lijn)}
-@media print{.tegels-rij{display:none}}
+.com-bronnen{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--lijn);color:var(--zacht);font-size:1rem}
+.com-bronnen h3{color:var(--inkt)}
+.com-bronnen p{margin:.6rem 0 .2rem}
+.com-bronnen ul{margin:0 0 .6rem;padding-left:1.2rem}
+@media screen and (max-width:40rem){
+  .com-tegels{grid-template-columns:1fr 1fr;gap:.6rem;background:linear-gradient(transparent 15%,rgba(255,176,32,.16) 15%,rgba(255,176,32,.16) 85%,transparent 85%)}
+  .com-foto{display:none}
+  .com-tegel{min-height:12rem;padding:1.2rem .8rem}
+}
+@media print{.com-tegels{display:none}.com-bronnen a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}}
