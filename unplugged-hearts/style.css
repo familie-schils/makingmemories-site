@@ -1,76 +1,85 @@
-/* Unplugged Hearts. Alleen voor deze map; los van de stijl van Arkamemo. */
+/* Unplugged Hearts, muziekpagina. Zelfde stijl als de tabs en meespelen; los van de stijl van Arkamemo. */
 @font-face{font-family:"Lora";src:url("lora-italic.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
-
-:root{
-  --blad:#dfab62;       /* bovenblad van een gitaar */
-  --palissander:#2a1512;/* donker hout */
-  --vlak:#3b211c;
-  --tekst:#fbeedd;
-  --zacht:#d5b9a4;
-  --lijn:#6b463b;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
+:root{--bg:#f4efe9;--card:#faf7f3;--ink:#191714;--mute:#6a6259;--body:#5a524a;--line:#e2d9ce;--line2:#ddd3c6;--acc:#d8571a;--acc-ink:#a63f0d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--palissander);color:var(--tekst);font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:var(--blad);text-underline-offset:.18em}
-:focus-visible{outline:3px solid var(--blad);outline-offset:3px}
-img,svg{display:block}
-img{max-width:100%}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:"Lora",Georgia,serif;font-style:italic;line-height:1.15;margin:0}
-
-/* Kop: het bovenblad van een gitaar, met klankgat en snaren */
-.gitaar{background:var(--blad);color:var(--palissander);overflow:hidden}
-.gitaar .wrap{display:grid;gap:1.5rem;padding-top:2.75rem}
-/* Taalknop EN / NL rechtsboven in de kop */
-.lang{justify-self:end;display:inline-flex;border:1px solid var(--palissander);border-radius:999px;padding:2px;margin-bottom:-1rem}
-.lang button{min-width:44px;min-height:32px;padding:.2rem .7rem;border:0;border-radius:999px;background:transparent;color:var(--palissander);font:600 .8rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--palissander);color:var(--tekst)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc-ink);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+img{display:block;max-width:100%}
+.serif,h1,h2,h3{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:74rem;margin:0 auto;padding-left:max(4vw,1rem);padding-right:max(4vw,1rem)}
 [hidden]{display:none !important}
-h1{font-size:clamp(3.4rem,17vw,7rem);line-height:.95;letter-spacing:-.02em;font-weight:700}
-h1 span{display:block}
-.gitaar p{margin:1.2rem 0 0;font-size:1.25rem;line-height:1.45;max-width:24rem}
-.klankgat{width:min(78vw,22rem);margin:0 auto -4.5rem;overflow:visible;transform:rotate(90deg)}
-@media (min-width:62rem){
-  .gitaar .wrap{grid-template-columns:1fr 24rem;align-items:center;gap:2rem;padding-top:4rem;padding-bottom:4rem}
-  .klankgat{width:24rem;margin:0;transform:none}
-  .lang{grid-column:1/-1;margin-bottom:0}
-}
 
-.binnenkort{margin:2.5rem 0 1rem;font-size:1.25rem;font-weight:700}
-section{padding:2rem 0}
-h2{font-size:2.1rem;margin-bottom:1.2rem}
-h3{font-size:1.4rem}
+/* Menu met taalknop */
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.logo{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.menu{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9rem}.menu a{color:var(--mute);text-decoration:none}.menu a:hover{color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;background:var(--card);padding:2px}
+.lang button{min-width:44px;min-height:32px;padding:.2rem .7rem;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 .8rem system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* Kop */
+header{border-top:1px solid var(--line);padding-top:3.5rem;padding-bottom:2.5rem;text-align:center}
+.tag{display:inline-block;font-size:.8rem;color:var(--mute);border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:.3rem .9rem;margin-bottom:1.4rem}
+h1{font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1;letter-spacing:-.01em;margin:0 auto 1.25rem;max-width:14ch}
+h1 span{color:#9a9086}
+.lead{font-size:1.125rem;line-height:1.6;color:var(--body);margin:0 auto 1.75rem;max-width:56ch}
+.ctas{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;padding:.75rem 1.25rem;border-radius:10px;min-height:44px;font-weight:500}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.dark:hover{color:#fff}
+.btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.btn.acc{background:var(--acc);color:#fff}
+
+section{padding-top:3.5rem}
+h2{font-size:clamp(2.2rem,4vw,3rem);line-height:1.05;margin:0 0 1rem}
+h3{font-size:1.6rem;line-height:1.1;margin:0}
 p{margin:0 0 1rem}
-.tekst{max-width:38rem}
+.intro{color:var(--body);max-width:62ch;margin-bottom:1.75rem}
+.note{font-size:.85rem;color:var(--mute);margin:1rem 0 0;max-width:70ch}
 
-/* Nummers en video's: gewone link met voorbeeldbeeld */
-.nummers{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
-.nummers a{display:block;font-weight:700}
-.nummers img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--vlak);margin-bottom:.6rem}
-.nummers p{margin:.25rem 0 0;color:var(--zacht);font-size:1rem}
+/* Nummers en video's: gewone link met voorbeeldbeeld, geen ingesloten speler */
+.nummers{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.nummers li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.nummers img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:.8rem}
+.nummers small{font-size:.75rem;color:var(--mute)}
+.nummers h3{margin:.15rem 0 .5rem}
+.nummers p{margin:.25rem 0 0;color:var(--body);font-size:.9rem}
+.yt{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:500;min-height:24px}
+
+/* Twee grote vakken: tabs en meespelen */
+.duo{display:flex;flex-wrap:wrap;gap:1.1rem}
+.box{flex:1 1 24rem;border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;align-items:flex-start}
+.box h2{font-size:2.1rem;margin:0 0 .5rem}
+.box p{font-size:.95rem;margin:0 0 1.25rem}
+.box .btn{margin-top:auto}
+.light-box{background:var(--card);border:1px solid var(--line)}.light-box p{color:var(--body)}
+.dark-box{background:var(--ink);color:var(--bg)}.dark-box p{color:#cfc6bc}
+.pill{display:inline-block;font-size:.75rem;border-radius:999px;padding:.25rem .75rem;margin-bottom:.9rem}
+.light-box .pill{color:var(--acc-ink);border:1px solid var(--line2)}
+.dark-box .pill{color:#f3c9a8;border:1px solid #4a423b}
 
 /* Songteksten: open- en dichtklappen werkt zonder JavaScript */
-.songtekst{border-top:1px solid var(--lijn)}
-.songtekst:last-child{border-bottom:1px solid var(--lijn)}
+.songtekst{border-top:1px solid var(--line)}
+.songtekst:last-child{border-bottom:1px solid var(--line)}
 .songtekst summary{cursor:pointer;padding:.9rem 0}
 .songtekst summary h3{display:inline}
 .songtekst div{padding:.25rem 0 1.25rem;max-width:34rem}
-.songtekst .rechten{color:var(--zacht);font-size:1rem}
-
+.songtekst .rechten{color:var(--mute);font-size:.9rem}
+.tekst{max-width:62ch;color:var(--body)}
 .links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
 
-footer{border-top:1px solid var(--lijn);margin-top:2.5rem;padding:1.25rem 0 2rem;font-size:1rem}
-footer p{margin:0}
+/* Voet */
+footer{overflow:hidden;padding-top:4.5rem;padding-bottom:1.75rem}
+.word{font-size:clamp(2.6rem,10vw,7.5rem);line-height:.95;color:#e3d9cc;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding-top:1.1rem;font-size:.82rem;color:var(--mute)}
+.foot span{display:flex;flex-wrap:wrap;gap:1.1rem}
 
 @media print{
-  :root{--palissander:#fff;--vlak:#fff;--tekst:#000;--zacht:#333;--blad:#000;--lijn:#777;color-scheme:light}
-  .gitaar{background:none;color:#000}
-  .gitaar .wrap{display:block;padding-top:0;padding-bottom:0}
-  h1{font-size:30pt}
-  h1 span{display:inline}
-  .klankgat,.binnenkort,footer,.lang{display:none}
+  nav .right,.ctas,.duo .btn,footer .word{display:none}
+  body{background:#fff}
   h2,h3{break-after:avoid}
   .songtekst p,.nummers li{break-inside:avoid}
 }
