@@ -29,6 +29,29 @@
 <link rel="alternate" hreflang="nl-BE" href="https://arkamemo.be/feesten.html">
 <link rel="alternate" hreflang="en" href="https://arkamemo.be/en/feesten.html">
 <link rel="alternate" hreflang="x-default" href="https://arkamemo.be/feesten.html">
+<link rel="preconnect" href="https://hktczewqpevvgxqcswov.supabase.co" crossorigin>
+<style>
+/* Standaard staat de normale inhoud er meteen; het script wisselt pas bij een echt antwoord van de server. */
+html:not(.js) [data-koop="open"]:not(#kopen),html.koop-dicht [data-koop="open"]{display:none!important}
+html:not(.js) #kopen>:not(h2):not(noscript){display:none}
+html.js [data-koop="dicht"]{display:none}
+html.koop-dicht [data-koop="dicht"]{display:block}
+html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{display:none!important}
+</style>
+<script>
+/* Zo vroeg mogelijk: gratis-klasse op de datum in Belgische tijd, en de verkoopstatus alvast opvragen (feestkoop.js neemt dat antwoord over). */
+(function(){
+  var h=document.documentElement,v='';
+  h.className+=' js';
+  try{v=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){}
+  if(!/^\d{4}-\d\d-\d\d$/.test(v)){var n=new Date();v=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
+  if(v<='2026-12-27')h.className+=' gratis';
+  try{
+    var lokaal=location.hostname==='localhost';
+    window.feestVraag={t:Date.now(),p:fetch('https://'+(lokaal?'whebrmytlidfzvcickdh':'hktczewqpevvgxqcswov')+'.supabase.co/functions/v1/feest-koop',{headers:{'apikey':lokaal?'sb_publishable_LPdEmMiecZRwwuV8b0Ai5A_cKDsCzK-':'sb_publishable_YmfLKfk25pED0oqoTbSYPA_LWhZIuZC'}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})};
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -44,8 +67,8 @@
       <h1>Alle foto's van het feest, in één album dat blijft.</h1>
       <p class="lead">Na een feest staan de mooiste foto's verspreid over tientallen telefoons. Met Arkamemo komen ze samen in één album, en dat album blijft van jou. Je downloadt alles in één keer, en tijdens het feest lopen de foto's live over de tv.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feestalbum regelen (tot 27&nbsp;december)</a>
-        <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan">Gratis feestalbum regelen (tot 27&nbsp;december)</a>
+        <a class="button" href="#kopen" data-koop="open" data-kies="betaald">Koop je feest (€ <span data-prijs>4,95</span>)</a>
         <a class="quiet-link" href="#gasten">Ik ben gast</a>
         <a class="quiet-link" href="#zaken">Voor feestzalen, fotografen en DJ's</a>
       </div>
@@ -100,7 +123,7 @@
             <li>Je album blijft 30 dagen bewaard</li>
             <li>De link komt op jouw e-mailadres</li>
           </ul>
-          <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan" hidden>Gratis feestalbum regelen</a>
+          <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan">Gratis feestalbum regelen</a>
           <p class="keuze-tekst noodlijn">Lukt het niet? Mail <a href="mailto:info@arkamemo.be?subject=Gratis%20feest">info@arkamemo.be</a>.</p>
         </div>
         <div class="keuze">
@@ -109,38 +132,38 @@
             <p class="prijs">Vanaf € 4,95</p>
             <p class="keuze-tekst">Kopen lukt op dit moment niet. Probeer het later opnieuw, of mail <a href="mailto:info@arkamemo.be?subject=Feest%20kopen">info@arkamemo.be</a>.</p>
           </div>
-          <div data-koop="open" hidden>
+          <div data-koop="open">
             <p class="prijs">Vanaf € <span data-prijs>4,95</span></p>
             <ul>
-              <li data-pakketten hidden>Kopen kan nu al, voor elke datum</li>
-              <li data-pakketten hidden>Klein, tot <span data-pakket-gasten="klein">30</span> gasten: € <span data-pakket-prijs="klein">4,95</span>, 30 dagen bewaard</li>
-              <li data-pakketten hidden>Middelgroot, tot <span data-pakket-gasten="midden">150</span> gasten: € <span data-pakket-prijs="midden">14,95</span>, 1 jaar bewaard</li>
-              <li data-pakketten hidden>Groot, tot <span data-pakket-gasten="groot">500</span> gasten: € <span data-pakket-prijs="groot">29,95</span>, 1 jaar bewaard</li>
+              <li data-pakketten>Kopen kan nu al, voor elke datum</li>
+              <li data-pakketten>Klein, tot <span data-pakket-gasten="klein">30</span> gasten: € <span data-pakket-prijs="klein">4,95</span>, 30 dagen bewaard</li>
+              <li data-pakketten>Middelgroot, tot <span data-pakket-gasten="midden">150</span> gasten: € <span data-pakket-prijs="midden">14,95</span>, 1 jaar bewaard</li>
+              <li data-pakketten>Groot, tot <span data-pakket-gasten="groot">500</span> gasten: € <span data-pakket-prijs="groot">29,95</span>, 1 jaar bewaard</li>
               <li>Je koopt het zelf en krijgt een mail met je link</li>
               <li>Foto's toevoegen vanaf <span data-dagen>3</span> dagen voor het feest</li>
               <li>Te koop tot een jaar vooruit</li>
             </ul>
           </div>
-          <a class="button" href="#kopen" data-koop="open" data-kies="betaald" hidden>Koop je feest (€ <span data-prijs>4,95</span>)</a>
+          <a class="button" href="#kopen" data-koop="open" data-kies="betaald">Koop je feest (€ <span data-prijs>4,95</span>)</a>
         </div>
       </div>
       <p style="margin-top:1.5rem">Bij allebei krijg je een affiche met QR-code, een fotoscherm voor op de tv en een fotoboek als PDF. Foto's toevoegen kan tot 24 uur na het einde. Je album blijft 1 jaar bewaard bij Middelgroot en Groot, en 30 dagen bij het gratis album en Klein. Langer bewaren kan via Arkamemo Album.</p>
     </section>
 
 
-    <section id="kopen" aria-labelledby="koop-kop" data-koop="open" hidden>
+    <section id="kopen" aria-labelledby="koop-kop" data-koop="open">
       <h2 id="koop-kop"><span data-modus="betaald">Koop je feest</span><span data-modus="gratis" hidden>Regel je gratis feestalbum</span></h2>
-      <p data-modus="betaald">Voor een feest tot een jaar vooruit<span data-pakketten hidden>, ook nu al</span>. <span data-pakketten hidden>Kies hoeveel gasten je verwacht. </span>Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <p data-modus="betaald">Voor een feest tot een jaar vooruit<span data-pakketten>, ook nu al</span>. <span data-pakketten>Kies hoeveel gasten je verwacht. </span>Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <p data-modus="gratis" hidden>Voor een feest tot en met 27 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <noscript><p>Kopen werkt niet zonder JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
-          <fieldset class="soortkeuze" data-gratis="aan" hidden>
+          <fieldset class="soortkeuze" data-gratis="aan">
             <legend>Wat voor feest?</legend>
             <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feestalbum (tot en met 27 december)</span></label>
             <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Feest kopen: vanaf € <span data-prijs>4,95</span></span></label>
           </fieldset>
-            <fieldset class="pakketkeuze" data-modus="betaald" data-pakketten hidden>
+            <fieldset class="pakketkeuze" data-modus="betaald" data-pakketten>
               <legend>Hoeveel gasten?</legend>
               <label class="vink"><input type="radio" name="pakket" value="klein" checked><span>Klein: tot <span data-pakket-gasten="klein">30</span> gasten, € <span data-pakket-prijs="klein">4,95</span>, 30 dagen bewaard</span></label>
               <label class="vink"><input type="radio" name="pakket" value="midden"><span>Middelgroot: tot <span data-pakket-gasten="midden">150</span> gasten, € <span data-pakket-prijs="midden">14,95</span>, 1 jaar bewaard</span></label>
@@ -315,6 +338,6 @@
     <p>© 2026 Arkamemo</p>
   </footer>
 </div>
-<script src="feestkoop.js"></script>
+<script src="feestkoop.js?v=2"></script>
 </body>
 </html>
