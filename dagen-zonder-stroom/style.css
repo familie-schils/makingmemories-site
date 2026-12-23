@@ -1,24 +1,25 @@
 /* Dagen zonder stroom. Alleen voor deze map; los van de stijl van Arkamemo.
    Bewust licht: geen webfont, geen JavaScript, geen achtergrondbeelden. */
 :root{
-  /* Kanaalpalet (zie LEESMIJ.md): nachtblauw #0F1B2D, avondblauw #1C2E4A,
-     signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8, veilig-groen #2FA36B. */
+  /* Alleen de huisstijl van Dagen Zonder Stroom (3 Look\Dagen Zonder Stroom\design.md):
+     nachtblauw #0F1B2D, signaalgeel #FFB020, kaarsoranje #F2762E, creme #F5F1E8,
+     veilig-groen #2FA36B. Lichtere tinten zijn die kleuren met minder dekking. */
   --nacht:#0F1B2D;
-  --avond:#1C2E4A;
   --lamp:#FFB020;
   --kaars:#F2762E;
   --groen:#2FA36B;
   --grond:#F5F1E8;
-  --vlak:#fff;
+  --vlak:#F5F1E8;
   --inkt:#0F1B2D;
-  --zacht:#4a5568;
-  --lijn:#c9c2b2;
-  --link:#1C2E4A;
+  --zacht:rgba(15,27,45,.72);
+  --lijn:rgba(15,27,45,.22);
+  --link:#0F1B2D;
   color-scheme:light dark;
 }
 /* Donker toestel: donkere pagina. Aangenamer in een donkere kamer. */
 @media screen and (prefers-color-scheme:dark){
-  :root{--grond:#0F1B2D;--vlak:#1C2E4A;--inkt:#F5F1E8;--zacht:#b9c2cf;--lijn:#34496a;--link:#FFB020}
+  :root{--grond:#0F1B2D;--vlak:rgba(245,241,232,.07);--inkt:#F5F1E8;--zacht:rgba(245,241,232,.75);--lijn:rgba(245,241,232,.22);--link:#FFB020}
+  .raster .donker{border:1px solid rgba(245,241,232,.22)}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -29,7 +30,7 @@ img,svg{display:block;max-width:100%}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
 
 /* Kop: een straat zonder stroom, één raam met licht */
-.straat{background:var(--nacht);color:#fff;padding-top:clamp(2.5rem,8vw,5rem);overflow:hidden}
+.straat{background:var(--nacht);color:#F5F1E8;padding-top:clamp(2.5rem,8vw,5rem);overflow:hidden}
 h1{margin:0 0 1rem;font-size:clamp(2.6rem,12vw,5.2rem);line-height:.98;letter-spacing:-.035em;font-weight:800}
 .straat p{margin:0;max-width:34rem;font-size:1.25rem;line-height:1.45}
 /* Smal scherm: de straat schuift op, zodat het verlichte raam in beeld blijft. */
@@ -131,28 +132,6 @@ footer p{margin:0}
 .tegel h3{margin-top:.9rem}
 .tegel .downloads{margin-bottom:1.1rem}
 .tegel p{margin:.4rem 0 1.1rem}
-/* Heel brede schermen: de video's in een smalle kolom helemaal links, links van BE-Alert. */
-@media screen and (min-width:104rem){
-  main.wrap{--kant:calc((100vw - 46rem)/2 - 5rem)}
-  .tegels .kolom-be{width:min(18rem,calc((var(--kant) - 1rem)*.55))}
-  #videos{position:absolute;top:2rem;right:calc(100% + 3rem + min(18rem,calc((var(--kant) - 1rem)*.55)));width:min(15rem,calc((var(--kant) - 1rem)*.45));box-sizing:border-box;background:var(--vlak);border:1px solid var(--lijn);border-top:.35rem solid var(--lamp);border-radius:.5rem;padding:.2rem 1rem .6rem;font-size:1rem}
-  #videos h2{font-size:1.17rem;margin:.9rem 0 .7rem}
-  #videos .videos{display:block;margin:0 0 .6rem}
-  #videos .videos li{margin:0 0 1rem}
-  #videos .videos a{font-size:.9rem;line-height:1.35}
-  #videos .videos img{margin-bottom:.3rem}
-  #videos .videos li p{display:none}
-  #videos > p{font-size:.85rem;margin:.4rem 0}
-}
-/* Brede schermen: de tegels staan bovenaan in de lege kantlijn, naast de inhoud. */
-@media screen and (min-width:88rem){
-  main.wrap{position:relative}
-  .tegels{display:block;margin:0}
-  .kolom{position:absolute;top:2rem;width:min(20rem,calc((100vw - 46rem)/2 - 4rem));font-size:1rem}
-  .kolom-be{right:calc(100% + 2rem)}
-  .kolom-nl{left:calc(100% + 2rem)}
-  .tegel .downloads a{padding:.55rem .9rem}
-}
 @media screen and (max-width:40rem){
   .tegels{grid-template-columns:1fr}
   .blad{padding:1.2rem 1rem 1rem;box-shadow:none}
@@ -202,7 +181,7 @@ footer p{margin:0}
   .huizen,.inhoud,#videos,.volg,footer,.terug{display:none}
   .draaiboek{border-left:2pt solid #000}
   .downloads{display:none}
-  .draaiboek .bron::before{content:"Online invullen of downloaden: https://arkamemo.be/dagen-zonder-stroom/draaiboek/";display:block;color:#000;font-weight:700;margin-bottom:.5em}
+  .draaiboek::after{content:"Online invullen of downloaden: https://arkamemo.be/dagen-zonder-stroom/draaiboek/";display:block;color:#000;font-weight:700;margin-top:.5em}
   h2,h3{break-after:avoid}
   li,tr{break-inside:avoid}
   .bron a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
@@ -221,3 +200,38 @@ footer p{margin:0}
 /* Lijstjes: zichtbare bol-links per aflevering */
 .bol-links{margin:.4rem 0 1rem;padding-left:1.2rem}
 .bol-links li{margin:.35rem 0}
+
+/* Rustig tegelraster bovenaan (wens Marcel, 20-12-2026): om en om donker en licht,
+   op een zachte gele band, met een knopje "Meer" naar het onderwerp. */
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 1rem;padding:1.5rem 0;background:linear-gradient(transparent 12%,rgba(255,176,32,.16) 12%,rgba(255,176,32,.16) 88%,transparent 88%)}
+.raster-tegel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem 1rem;min-height:12.5rem}
+.raster-titel{font-weight:800;font-size:1.2rem;line-height:1.25;margin:0 0 .5rem}
+.raster-tegel p{margin:0 0 .9rem;font-size:1rem;line-height:1.4}
+.raster-tegel p.raster-titel{font-size:1.2rem;margin-bottom:.5rem}
+.raster .donker{background:#0F1B2D;color:#F5F1E8}
+.raster .licht{background:#F5F1E8;color:#0F1B2D;border:1px solid rgba(15,27,45,.22)}
+.meer{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:.15rem solid var(--lamp);padding-bottom:.1rem}
+.meer:hover{color:var(--kaars)}
+.raster a.meer{display:inline;padding:0 0 .1rem}
+.raster-foto{width:100%;height:100%;min-height:12.5rem;object-fit:cover}
+@media screen and (max-width:40rem){
+  .raster{grid-template-columns:1fr 1fr;gap:.6rem;background:linear-gradient(transparent 5%,rgba(255,176,32,.16) 5%,rgba(255,176,32,.16) 95%,transparent 95%)}
+  .raster-foto{display:none}
+  .raster-tegel{min-height:10.5rem;padding:1.1rem .7rem}
+}
+
+/* Communicatie (aflevering 3): per land open, BE eerst zoals op de rest van de pagina */
+.com-intro{max-width:34rem}
+.communicatie h3[id]{font-size:1.4rem;margin-top:2rem}
+.communicatie .nummers td{font-size:1.1rem}
+.zenders{list-style:none;padding:0;margin:0 0 1rem}
+.zenders li{padding:.45rem 0;border-bottom:1px solid var(--lijn)}
+
+/* Alle bronnen samen onderaan de pagina */
+.bronnen{color:var(--zacht);font-size:1rem;border-top:1px solid var(--lijn);margin-top:2rem}
+.bronnen h2{color:var(--inkt);font-size:1.4rem}
+.bronnen h3{color:var(--inkt);font-size:1.05rem;margin:1.2rem 0 .3rem}
+.bronnen ul{margin:0;padding-left:1.2rem}
+.bronnen li{margin:.2rem 0}
+.bronnen .nagekeken{margin:.3rem 0 0;font-size:.95rem}
+@media print{.raster{display:none}.bronnen{color:#000}.bronnen a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}}
