@@ -45,7 +45,7 @@ html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{displa
   h.className+=' js';
   try{v=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){}
   if(!/^\d{4}-\d\d-\d\d$/.test(v)){var n=new Date();v=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);}
-  if(v<='2026-12-27')h.className+=' gratis';
+  if(v<='2027-01-01')h.className+=' gratis';
   try{
     var lokaal=location.hostname==='localhost';
     window.feestVraag={t:Date.now(),p:fetch('https://'+(lokaal?'whebrmytlidfzvcickdh':'hktczewqpevvgxqcswov')+'.supabase.co/functions/v1/feest-koop',{headers:{'apikey':lokaal?'sb_publishable_LPdEmMiecZRwwuV8b0Ai5A_cKDsCzK-':'sb_publishable_YmfLKfk25pED0oqoTbSYPA_LWhZIuZC'}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})};
@@ -67,7 +67,7 @@ html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{displa
       <h1>Alle foto's van het feest, in één album dat blijft.</h1>
       <p class="lead">Na een feest staan de mooiste foto's verspreid over tientallen telefoons. Met Arkamemo komen ze samen in één album, en dat album blijft van jou. Je downloadt alles in één keer, en tijdens het feest lopen de foto's live over de tv.</p>
       <div class="actions">
-        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan">Gratis feestalbum regelen (tot 27&nbsp;december)</a>
+        <a class="button" href="#kopen" data-kies="gratis" data-gratis="aan">Gratis feestalbum regelen (tot <span data-gt="kort">1&nbsp;januari</span>)</a>
         <a class="button" href="#kopen" data-koop="open" data-kies="betaald">Koop je feest (€ <span data-prijs>4,95</span>)</a>
         <a class="quiet-link" href="#gasten">Ik ben gast</a>
         <a class="quiet-link" href="#zaken">Voor feestzalen, fotografen en DJ's</a>
@@ -114,10 +114,10 @@ html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{displa
       <h2 id="eigen-kop">Zelf een feest? Zo kom je eraan.</h2>
       <div class="keuzes">
         <div class="keuze">
-          <h3>Gratis tot 27-12-2026</h3>
+          <h3>Gratis tot <span data-gt="num">01-01-2027</span></h3>
           <p class="prijs">€ 0</p>
           <ul>
-            <li>Voor een feest tot en met 27 december 2026</li>
+            <li>Voor een feest tot en met <span data-gt="lang">1 januari 2027</span></li>
             <li>Je vraagt het zelf aan en krijgt meteen een mail met je link</li>
             <li>Tot 30 gasten</li>
             <li>Je album blijft 30 dagen bewaard</li>
@@ -154,13 +154,13 @@ html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{displa
     <section id="kopen" aria-labelledby="koop-kop" data-koop="open">
       <h2 id="koop-kop"><span data-modus="betaald">Koop je feest</span><span data-modus="gratis" hidden>Regel je gratis feestalbum</span></h2>
       <p data-modus="betaald">Voor een feest tot een jaar vooruit<span data-pakketten>, ook nu al</span>. <span data-pakketten>Kies hoeveel gasten je verwacht. </span>Je betaalt via Mollie. Daarna krijg je een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
-      <p data-modus="gratis" hidden>Voor een feest tot en met 27 december 2026, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
+      <p data-modus="gratis" hidden>Voor een feest tot en met <span data-gt="lang">1 januari 2027</span>, tot <span data-gratisgasten>30</span> gasten. Je betaalt niets. Je krijgt meteen een mail met je persoonlijke link als feestorganisator en de QR-code voor je gasten.</p>
       <noscript><p>Kopen werkt niet zonder JavaScript.</p></noscript>
       <div class="request">
         <form id="koopForm" method="post" novalidate>
           <fieldset class="soortkeuze" data-gratis="aan">
             <legend>Wat voor feest?</legend>
-            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feestalbum (tot en met 27 december)</span></label>
+            <label class="vink"><input type="radio" name="soort_feest" value="gratis"><span>Gratis feestalbum (tot en met <span data-gt="kort">1 januari</span>)</span></label>
             <label class="vink"><input type="radio" name="soort_feest" value="betaald" checked><span>Feest kopen: vanaf € <span data-prijs>4,95</span></span></label>
           </fieldset>
             <fieldset class="pakketkeuze" data-modus="betaald" data-pakketten>
@@ -338,6 +338,6 @@ html:not(.gratis) [data-gratis="aan"],html.koop-dicht [data-gratis="aan"]{displa
     <p>© 2026 Arkamemo</p>
   </footer>
 </div>
-<script src="feestkoop.js?v=2"></script>
+<script src="feestkoop.js?v=3"></script>
 </body>
 </html>
