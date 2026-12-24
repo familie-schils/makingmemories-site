@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unplugged Hearts – music</title>
-<meta name="description" content="The music page of Unplugged Hearts.">
-<!-- Zolang de pagina leeg is, blijft noindex staan. Zie LEESMIJ.md. -->
+<meta name="description" content="Unplugged Hearts: songs about putting the screen down. Watch The Analog Sessions on YouTube, download bass and guitar tabs, or play along in your browser.">
+<!-- Zolang Marcel de pagina niet vindbaar wil, blijft noindex staan. Zie LEESMIJ.md. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#dfab62">
+<meta name="theme-color" content="#f4efe9">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unplugged Hearts">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="nl_BE">
 <meta property="og:title" content="Unplugged Hearts">
-<meta property="og:description" content="The music page of Unplugged Hearts.">
+<meta property="og:description" content="Songs about putting the screen down. Watch The Analog Sessions, download the tabs, or play along in your browser.">
 <meta property="og:url" content="https://arkamemo.be/unplugged-hearts/">
 <meta property="og:image" content="https://arkamemo.be/unplugged-hearts/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
@@ -26,91 +26,113 @@
 </head>
 <body>
 
-<header class="gitaar">
-  <div class="wrap">
+<nav class="wrap" aria-label="Menu">
+  <a class="logo" href="./" lang="en">Unplugged Hearts</a>
+  <div class="right">
+    <div class="menu">
+      <a href="#nummers" data-t="menu_nummers">Songs</a>
+      <a href="tabs/" data-t="menu_tabs">Tabs</a>
+      <a href="tabs/meespelen/" data-t="menu_meespelen">Play along</a>
+      <a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a>
+    </div>
     <!-- Taalknop: taal.js vult dit met een knop per taal uit teksten.js. -->
     <div class="lang" id="taal" role="group" aria-label="Language" hidden></div>
-    <div>
-      <h1><span lang="en">Unplugged </span><span lang="en">Hearts</span></h1>
-      <p data-t="muziek_intro">This is the music page of Unplugged&nbsp;Hearts.</p>
-    </div>
-    <svg class="klankgat" viewBox="0 0 400 400" aria-hidden="true">
-      <g fill="none" stroke="#7a3b22"><circle cx="200" cy="200" r="192" stroke-width="3"/><circle cx="200" cy="200" r="177" stroke-width="12" stroke-dasharray="7 4"/><circle cx="200" cy="200" r="162" stroke-width="3"/></g>
-      <circle cx="200" cy="200" r="148" fill="#2a1512"/>
-      <g stroke="#fff3dc"><path stroke-width="5" d="M115-2000v4400"/><path stroke-width="4.4" d="M149-2000v4400"/><path stroke-width="3.8" d="M183-2000v4400"/><path stroke-width="3" d="M217-2000v4400"/><path stroke-width="2.4" d="M251-2000v4400"/><path stroke-width="1.8" d="M285-2000v4400"/></g>
-    </svg>
+  </div>
+</nav>
+
+<header class="wrap">
+  <span class="tag"><span lang="en">Unplugged Hearts · The Analog Sessions</span></span>
+  <h1 data-t="muziek_h1">Put the screen <span>down for a while</span></h1>
+  <p class="lead" data-t="muziek_lead">Unplugged Hearts makes songs about phones, screens and the people right next to you. The first record, <span lang="en">The Analog Sessions</span>, has four songs. Watch them on YouTube, or grab your bass or guitar and play along.</p>
+  <div class="ctas">
+    <a class="btn dark" href="https://www.youtube.com/playlist?list=PLRLgAton21io"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span data-t="album_yt">Album on YouTube</span></a>
+    <a class="btn acc" href="tabs/meespelen/" data-t="meespelen_browser">Play along in your browser</a>
+    <a class="btn light" href="tabs/" data-t="tabs_downloaden">Download the tabs</a>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- Haal deze regel weg zodra het eerste nummer of de eerste video erop staat. -->
-  <p class="binnenkort" data-t="muziek_binnenkort">The first music is coming here soon.</p>
-
-  <section id="tabs">
-    <h2 data-t="muziek_speel_mee">Play along</h2>
-    <p data-t="muziek_speel_mee_uitleg">Bass and guitar tabs and backing tracks for the four songs of The Analog Sessions. Or play along right away in your browser: the notes scroll along with the music.</p>
-    <ul class="links">
-      <li><a href="tabs/" data-t="tabs_downloaden">Download the tabs</a></li>
-      <li><a href="tabs/meespelen/" data-t="meespelen_browser">Play along in your browser</a></li>
-    </ul>
+  <section id="over" class="tekst">
+    <h2 data-t="muziek_over">About Unplugged Hearts</h2>
+    <p data-t="muziek_over_tekst1">We look at our phones more than at each other. Heads down at the table, a screen instead of a conversation, always in a hurry. The songs of Unplugged Hearts are about that, and about what happens when you switch it off.</p>
+    <p data-t="muziek_over_tekst2">The lyrics are written by M.&nbsp;Schils. The music and the vocals are made with AI. The songs are free to play along with: there are bass and guitar tabs and backing tracks for every song.</p>
   </section>
 
   <!-- =====================================================================
        ZO VUL JE DEZE PAGINA
-       Onder elke regel "VUL" staat een voorbeeld in commentaar. Kopieer het
-       voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen
-       [vierkante haken]. Zichtbare tekst schrijf je in het Engels, met een
-       naam in data-t="..."; dezelfde naam met de Nederlandse tekst komt in
-       ../teksten.js (blok nl). Zie LEESMIJ.md, "Talen".
-       Een vak zonder inhoud laat je in commentaar staan:
-       bezoekers zien het dan niet. Alleen eigen muziek en teksten, of met
-       toestemming van de rechthebbende. Lees eerst LEESMIJ.md.
+       Een nieuw nummer: kopieer een <li> hieronder, zet het bovenaan (nieuwste
+       eerst) en vervang titel, hoes, nummer en YouTube-link. Zichtbare tekst
+       schrijf je in het Engels, met een naam in data-t="..."; dezelfde naam
+       met de Nederlandse tekst komt in teksten.js (blok nl). Zie LEESMIJ.md,
+       "Talen". Alleen eigen muziek en teksten, of met toestemming van de
+       rechthebbende. Geen ingesloten speler: alleen een gewone link.
        ===================================================================== -->
-
-
-  <!-- VUL: nummers en video's -->
-  <!-- VOORBEELD nummers en video's (een <li> per nummer; nieuwste eerst; laat de regel over AI weg als er geen AI gebruikt is)
   <section id="nummers">
     <h2 data-t="muziek_nummers">Songs and videos</h2>
+    <p class="intro" data-t="muziek_nummers_uitleg">The four songs of <span lang="en">The Analog Sessions</span>, each with its own video on YouTube.</p>
     <ul class="nummers">
       <li>
-        <a href="[link naar het nummer of de video]"><img src="beelden/[naam-van-het-nummer].jpg" width="640" height="360" alt="" loading="lazy">[Titel van het nummer]</a>
-        <p>[Eén zin over het nummer]</p>
-        <p>[Wat er met AI gemaakt is, bijvoorbeeld de muziek, de stem of het beeld]</p>
+        <img src="tabs/hoezen/switch.jpg" width="480" height="480" alt="" loading="lazy">
+        <small><span data-t="nummer">Song</span> 1</small>
+        <h3 lang="en">Switch It Off</h3>
+        <a class="yt" href="https://youtu.be/YN-imSPfa0M"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span data-t="video_yt">Video on YouTube</span></a>
+      </li>
+      <li>
+        <img src="tabs/hoezen/heads.jpg" width="480" height="480" alt="" loading="lazy">
+        <small><span data-t="nummer">Song</span> 2</small>
+        <h3 lang="en">Heads Are Down</h3>
+        <a class="yt" href="https://youtu.be/IK9ZCT7V6YA"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span data-t="video_yt">Video on YouTube</span></a>
+      </li>
+      <li>
+        <img src="tabs/hoezen/voices.jpg" width="480" height="480" alt="" loading="lazy">
+        <small><span data-t="nummer">Song</span> 3</small>
+        <h3 lang="en">Talk To A Screen</h3>
+        <a class="yt" href="https://youtu.be/06PQ-UuLvh4"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span data-t="video_yt">Video on YouTube</span></a>
+      </li>
+      <li>
+        <img src="tabs/hoezen/leave.jpg" width="480" height="480" alt="" loading="lazy">
+        <small><span data-t="nummer">Song</span> 4</small>
+        <h3 lang="en">Leave The Race Behind</h3>
+        <a class="yt" href="https://youtu.be/z1-VtMxx2YE"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg><span data-t="video_yt">Video on YouTube</span></a>
       </li>
     </ul>
+    <p class="note" data-t="noot_ai">Made with AI: the music and vocals of these songs, and the cover art. The lyrics are by M.&nbsp;Schils.</p>
   </section>
-  EINDE VOORBEELD nummers en video's -->
 
+  <section id="spelen" class="duo">
+    <div class="box light-box">
+      <span class="pill" data-t="muziek_gratis">Free</span>
+      <h2 data-t="tabs_downloaden">Download the tabs</h2>
+      <p data-t="muziek_tabs_uitleg">A bass tab and a guitar tab for every song, plus a backing track without bass or without guitar. As a PDF to print, as MusicXML for MuseScore, and the bass line as MIDI.</p>
+      <a class="btn dark" href="tabs/" data-t="naar_tabs">Go to the tabs</a>
+    </div>
+    <div class="box dark-box">
+      <span class="pill" data-t="muziek_in_browser">In your browser</span>
+      <h2 data-t="meespelen_browser">Play along in your browser</h2>
+      <p data-t="meespelen_uitleg">The notes scroll along with the music, just like in a guitar game. Choose bass or guitar, a level from 1 to 5 and your tempo. Works on your computer and your phone, no account needed.</p>
+      <a class="btn acc" href="tabs/meespelen/" data-t="start_meespelen">Start playing along</a>
+    </div>
+  </section>
 
   <!-- VUL: songteksten -->
-  <!-- VOORBEELD songteksten (een <details> per nummer; een <p> per strofe; een songtekst wordt niet vertaald: zet de taal van de tekst erbij, zoals lang="en" of lang="nl" op de <div>)
+  <!-- VOORBEELD songteksten (een <details> per nummer; een <p> per strofe; een songtekst wordt niet vertaald: zet de taal van de tekst erbij, zoals lang="en" op de <div>)
   <section id="songteksten">
     <h2 data-t="muziek_songteksten">Lyrics</h2>
     <details class="songtekst" id="[naam-van-het-nummer]">
       <summary><h3>[Titel van het nummer]</h3></summary>
-      <div>
+      <div lang="en">
         <p>[Eerste regel]<br>[Tweede regel]</p>
         <p>[Eerste regel]<br>[Tweede regel]</p>
-        <p class="rechten">Tekst: [wie de tekst schreef]. Muziek: [wie de muziek maakte].</p>
+        <p class="rechten">Lyrics: [wie de tekst schreef]. Music: [wie de muziek maakte].</p>
       </div>
     </details>
   </section>
   EINDE VOORBEELD songteksten -->
 
-
-  <!-- VUL: over Unplugged Hearts -->
-  <!-- VOORBEELD over Unplugged Hearts
-  <section id="over" class="tekst">
-    <h2 data-t="muziek_over">About Unplugged Hearts</h2>
-    <p>[Wie of wat is Unplugged Hearts]</p>
-  </section>
-  EINDE VOORBEELD over Unplugged Hearts -->
-
-
   <!-- VUL: beluister op -->
-  <!-- VOORBEELD beluister op (alleen diensten waar de muziek echt staat, zoals YouTube of Spotify)
+  <!-- VOORBEELD beluister op (alleen diensten waar de muziek echt staat, zoals Spotify)
   <section id="beluister">
     <h2 data-t="muziek_beluister">Listen on</h2>
     <ul class="links">
@@ -119,24 +141,18 @@
   </section>
   EINDE VOORBEELD beluister op -->
 
-
-  <!-- VUL: volg -->
-  <!-- VOORBEELD volg (alleen accounts die echt bestaan)
-  <section id="volg">
-    <h2 data-t="muziek_volg">Follow Unplugged Hearts</h2>
-    <ul class="links">
-      <li><a href="[link naar het account]">[Naam van het platform]</a></li>
-    </ul>
-  </section>
-  EINDE VOORBEELD volg -->
-
 </main>
 
-<footer><div class="wrap"><p data-t="muziek_voet"><a href="/en/privacy.html">Arkamemo privacy policy</a></p></div></footer>
+<footer class="wrap">
+  <div class="word serif" aria-hidden="true" lang="en">Unplugged Hearts</div>
+  <div class="foot">
+    <div data-t="voet">Lyrics: M.&nbsp;Schils · <a href="/en/privacy.html">Arkamemo privacy policy</a></div>
+    <span><a href="https://www.youtube.com/channel/UCtdRbXI9LCBya735e2JoIOw">YouTube</a><a href="https://www.facebook.com/profile.php?id=61596812326567">Facebook</a></span>
+  </div>
+</footer>
 
 <!-- Talen: Engels staat hierboven in de HTML; de andere talen staan in teksten.js. Zie LEESMIJ.md. -->
 <script src="teksten.js"></script>
 <script src="taal.js"></script>
-
 </body>
 </html>
