@@ -249,6 +249,9 @@ footer p{margin:0}
 .bewaar input{width:1.4rem;height:1.4rem;flex:none}
 .balk p{margin:0;flex-basis:100%;color:var(--zacht);font-size:1rem}
 .liever{margin-bottom:.5rem}
+.uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
+.uitleg-app p:last-child{margin:0}
+.met-js .balk [hidden]{display:none!important}
 .alleen-lezer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .blad textarea{flex:1;min-width:0;width:100%;font:inherit;line-height:1.35;color:inherit;background:transparent;border:0;border-bottom:1px solid #9AA3AF;border-radius:0;min-height:1.9rem;padding:.42rem .25rem .1rem;margin:0;resize:none;overflow:hidden;field-sizing:content;overflow-wrap:anywhere;display:block}
 .blad textarea:focus{outline:none;background:#FFF6E0;border-bottom-color:#0F1B2D}

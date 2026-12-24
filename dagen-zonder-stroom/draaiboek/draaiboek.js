@@ -1,5 +1,5 @@
 // Contactdraaiboek: vakken erbij zetten, weghalen en (alleen als je dat aanvinkt) bewaren op dit toestel.
-// Er wordt niets verstuurd. Zonder dit bestand blijft het draaiboek gewoon invulbaar en afdrukbaar.
+// Er wordt niets verstuurd, behalve als je zelf op Doorsturen klikt. Zonder dit bestand blijft het draaiboek gewoon invulbaar en afdrukbaar.
 (() => {
   const blad = document.getElementById('blad'), SLEUTEL = 'dzs-draaiboek-1';
   const $ = id => document.getElementById(id);
@@ -24,7 +24,7 @@
   const zet = (r, d) => {
     velden(r).forEach((v, i) => { v.value = (d.v || [])[i] || ''; hoogte(v); });
     lijsten(r).forEach(l => {
-      const w = (d.l || {})[l.dataset.lijst]; if (!Array.isArray(w) || !w.length) return;
+      const w = (d.l || {})[l.dataset.lijst]; if (!Array.isArray(w) || !w.length || w.length > 200) return;
       while (rijen(l).length < w.length) erbij(l);
       while (rijen(l).length > w.length) rijen(l).pop().remove();
       rijen(l).forEach((x, i) => zet(x, w[i])); nummer(l);
@@ -38,7 +38,7 @@
   const stand = t => { $('stand').textContent = t; };
   const bewaar = () => {
     if (!$('bewaar').checked) { vuil = gevuld(blad); return; }
-    try { localStorage.setItem(SLEUTEL, JSON.stringify(lees(blad))); vuil = false; stand('Bewaard op dit toestel. Alleen wie dit toestel gebruikt, kan het zien.'); }
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(lees(blad))); vuil = false; navigator.storage?.persist?.(); stand('Bewaard op dit toestel. Alleen wie dit toestel gebruikt, kan het zien.'); }
     catch (e) { vuil = true; stand('Bewaren lukt niet in deze browser. Druk het af of bewaar het als pdf.'); }
   };
 
@@ -89,6 +89,49 @@
     } catch (e) { stand('Dit is geen bestand van het contactdraaiboek.'); }
     finally { $('kies').value = ''; }
   });
+
+  // Doorsturen: alles zit in de link zelf, achter het #. Dat stuk gaat nooit naar een server;
+  // alleen wie de link krijgt, kan het lezen.
+  const pers = async (soort, b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(soort)).arrayBuffer());
+  const naarLink = async d => {
+    const b = await pers(new CompressionStream('deflate-raw'), new TextEncoder().encode(JSON.stringify(d)));
+    let t = ''; b.forEach(x => { t += String.fromCharCode(x); });
+    return location.origin + location.pathname + '#d=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  const uitLink = async () => {
+    if (!location.hash.startsWith('#d=')) return;
+    const t = location.hash.slice(3); history.replaceState(null, '', location.pathname);
+    try {
+      const b = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+      const d = JSON.parse(new TextDecoder().decode(await pers(new DecompressionStream('deflate-raw'), b)));
+      if (!Array.isArray(d.v)) throw 0;
+      if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return;
+      zet(blad, d); suggesties(); bewaar();
+      stand($('bewaar').checked ? 'Het doorgestuurde draaiboek staat erin en is bewaard.' : 'Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
+    } catch (e) { stand('Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen.'); }
+  };
+  $('deel').addEventListener('click', async () => {
+    if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het doorsturen.');
+    if (!confirm('In deze link staan de namen, adressen en nummers die je ingevuld hebt. Stuur hem alleen naar mensen die je vertrouwt.')) return;
+    try {
+      const url = await naarLink(lees(blad));
+      if (navigator.share) await navigator.share({ title: 'Ons contactdraaiboek', text: 'Ons contactdraaiboek voor als de stroom uitvalt:', url });
+      else { await navigator.clipboard.writeText(url); stand('De link is gekopieerd. Plak hem in WhatsApp of in een mail.'); }
+    } catch (e) { if (e.name !== 'AbortError') stand('Doorsturen lukt niet in deze browser. Gebruik "Bewaar als bestand" en stuur dat bestand door.'); }
+  });
+  addEventListener('hashchange', uitLink);
+
+  // Als app op de gsm: werkt daarna ook zonder internet (sw.js bewaart alleen de pagina zelf).
+  let vraag = null;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); vraag = e; });
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('app').hidden = true;
+  $('app').addEventListener('click', async () => {
+    if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; bewaar(); }
+    if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }
+    $('uitleg-app').hidden = false; $('uitleg-app').scrollIntoView({ block: 'nearest' });
+  });
+
   $('druk').addEventListener('click', () => print());
   addEventListener('beforeunload', e => { if (vuil) e.preventDefault(); });
 
@@ -97,4 +140,5 @@
     if (d) { zet(blad, d); $('bewaar').checked = true; stand('Je draaiboek van de vorige keer staat er weer.'); }
   } catch (e) {}
   suggesties();
+  uitLink();
 })();
