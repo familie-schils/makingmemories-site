@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="app-180.png">
 <meta name="apple-mobile-web-app-title" content="Draaiboek">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body class="draaiboekpagina">
 
@@ -38,7 +38,29 @@
   <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knoppen <b>Stuur</b> geef je het zelf aan iemand.</p>
   <div class="balk js">
     <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
-    <button type="button" id="app">Zet op mijn gsm</button>
+    <button type="button" id="app" aria-expanded="false" aria-controls="uitleg-app">Zet op mijn gsm</button>
+    <div id="uitleg-app" hidden>
+      <details id="ip"><summary>iPhone (Safari)</summary>
+        <p id="ip-eerst"><b>Heb je al iets ingevuld?</b> Klik dan eerst hieronder op <b>Reservekopie maken</b>. Een iPhone neemt het niet vanzelf mee.</p>
+        <ol class="stapjes">
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Balk onderaan in Safari, met 3 streepjes links van het adres"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><rect x="14" y="26" width="212" height="42" rx="21" fill="#EEF0F3"/><rect x="20" y="29" width="36" height="36" rx="18.0" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><path d="M29 41h18M29 47h18M29 53h11" stroke="#0F1B2D" stroke-width="2.4" stroke-linecap="round"/><text x="132" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">arkamemo.be</text></svg><span>Tik onderaan, naast het adres, op de <b>3 streepjes</b>.</span></li>
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Menu met de knop Deel"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><rect x="14" y="24" width="212" height="44" rx="10" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><path d="M36 43h-4v14h16v-14h-4M40 51v-17m-5 5 5-5 5 5" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="64" y="51" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">Deel</text></svg><span>Tik op <b>Deel</b>.</span></li>
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Lijst met de regel Zet op beginscherm"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><text x="24" y="24" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D" opacity=".45">Voeg toe aan leeslijst</text><rect x="14" y="36" width="212" height="42" rx="10" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><text x="24" y="62" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">Zet op beginscherm</text><rect x="197" y="48" width="18" height="18" rx="4" fill="none" stroke="#0F1B2D" stroke-width="2"/><path d="M202 57h8M206 53v8" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round"/></svg><span>Schuif naar beneden en tik op <b>Zet op beginscherm</b>.</span></li>
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Venster met rechtsboven de knop Voeg toe"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><rect x="142" y="12" width="86" height="32" rx="10" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><text x="185" y="33" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D" font-weight="700">Voeg toe</text><rect x="16" y="40" width="40" height="40" rx="9" fill="#0F1B2D"/><path d="M25 61l11-10 11 10M28 59v12h16V59" fill="none" stroke="#FFB020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="66" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">Draaiboek</text></svg><span>Tik rechtsboven op <b>Voeg toe</b>. Klaar!</span></li>
+        </ol>
+        <p>Zie je geen 3 streepjes, maar een vierkantje met een pijl omhoog? Tik daarop en ga verder met stap 3.</p>
+        <p>Open daarna de app <b>Draaiboek</b> en klik op <b>Reservekopie terugzetten</b>.</p>
+      </details>
+      <details id="an"><summary>Android (Chrome)</summary>
+        <ol class="stapjes">
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Balk bovenaan in Chrome, met 3 puntjes rechts"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><rect x="14" y="26" width="170" height="40" rx="20" fill="#EEF0F3"/><text x="99" y="51" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">arkamemo.be</text><rect x="192" y="28" width="36" height="36" rx="18.0" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><circle cx="210" cy="38" r="2.4"/><circle cx="210" cy="46" r="2.4"/><circle cx="210" cy="54" r="2.4"/></svg><span>Tik rechtsboven op de <b>3 puntjes</b>.</span></li>
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Menu met de regel Toevoegen aan startscherm"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><rect x="10" y="24" width="220" height="44" rx="10" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><text x="22" y="51" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">Toevoegen aan startscherm</text></svg><span>Tik op <b>Toevoegen aan startscherm</b>.</span></li>
+          <li><svg viewBox="0 0 240 92" role="img" aria-label="Venster met de knop Installeren"><rect x="1" y="1" width="238" height="90" rx="12" fill="#fff" stroke="#9AA3AF"/><text x="22" y="34" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D">Draaiboek</text><rect x="116" y="46" width="112" height="34" rx="10" fill="#FFE9BF" stroke="#F2762E" stroke-width="3"/><text x="172" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#0F1B2D" font-weight="700">Installeren</text></svg><span>Tik op <b>Installeren</b> of <b>Toevoegen</b>. Klaar!</span></li>
+        </ol>
+      </details>
+      <p>Open de app één keer met internet. Daarna werkt hij ook zonder. Druk het draaiboek ook af, want een gsm kan leeg zijn.</p>
+      <p><b>Pas je later iets aan?</b> Dan verandert het alleen op jouw toestel. Stuur daarna opnieuw de pdf naar je familie.</p>
+    </div>
     <label class="bewaar"><input type="checkbox" id="bewaar"> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
     <button type="button" class="klein" id="deel">Stuur een link (zelf invullen)</button>
     <button type="button" class="klein" id="druk">Afdrukken</button>
@@ -47,14 +69,6 @@
     <button type="button" class="klein" id="wis">Alles leegmaken</button>
     <p id="stand" role="status">Nog niet bewaard: sluit je de pagina, dan is het weg.</p>
     <p>In de pdf en de link staan de namen, adressen en nummers die je invult. Stuur ze alleen naar mensen die je vertrouwt.</p>
-  </div>
-  <div id="uitleg-app" class="uitleg-app" hidden>
-    <p><b>Zo zet je het draaiboek op je gsm:</b></p>
-    <ul>
-      <li><b>Android (Chrome):</b> tik rechtsboven op de drie puntjes en kies <b>Toevoegen aan startscherm</b>.</li>
-      <li><b>iPhone (Safari):</b> tik op de deelknop en kies <b>Zet op beginscherm</b>. Maak eerst een <b>reservekopie</b> en zet die daarna in de app terug. Een iPhone neemt je gegevens niet vanzelf mee.</li>
-    </ul>
-    <p>Open het daarna één keer met internet. Vanaf dan werkt het ook zonder internet. Druk het ook af, want een gsm kan leeg zijn.</p>
   </div>
   <p class="liever">Liever met pen op papier?</p>
   <ul class="downloads">
@@ -83,6 +97,7 @@
   <section class="stap1">
     <h2><span class="nr">1</span>Met wie houden we contact?</h2>
     <p class="uitleg">Zet hier iedereen die belangrijk voor je is. Kies ook iemand die verder weg woont. Lukt het niet om elkaar te bereiken, dan bel je allebei naar die persoon.</p>
+    <p class="boek-tip" hidden><b>Uit je telefoonboek:</b> tik op een leeg vak, tik boven het toetsenbord op <b>Vul contact automatisch in</b>, dan op <b>Ander contact</b>, en kies de persoon. Zie je dat niet? Zet het aan bij Instellingen, Apps, Safari, Vul automatisch in.</p>
     <h3 class="tussen">Dichtbij <span class="s">bv. je kinderen, ouders of buren</span></h3>
     <div class="twee" data-lijst="dichtbij">
       <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
@@ -94,7 +109,7 @@
       <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
         <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. onze dochter"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
     </div>
-    <p class="knoppen js"><button type="button" data-erbij="dichtbij">+ Persoon erbij</button></p>
+    <p class="knoppen js"><button type="button" data-erbij="dichtbij">+ Persoon erbij</button> <button type="button" class="klein" data-boek="dichtbij" hidden>Kies uit telefoonboek</button></p>
     <h3 class="tussen">Verder weg <span class="s">bv. familie in een andere stad of regio</span></h3>
     <div class="twee" data-lijst="ver">
       <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
@@ -102,7 +117,7 @@
       <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
         <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. mijn zus"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
     </div>
-    <p class="knoppen js"><button type="button" data-erbij="ver">+ Persoon erbij</button></p>
+    <p class="knoppen js"><button type="button" data-erbij="ver">+ Persoon erbij</button> <button type="button" class="klein" data-boek="ver" hidden>Kies uit telefoonboek</button></p>
   </section>
 
   <section class="stap2">
@@ -193,7 +208,7 @@
       <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
       <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
     </div>
-    <p class="knoppen js"><button type="button" data-erbij="nummers">+ Nummer erbij</button></p>
+    <p class="knoppen js"><button type="button" data-erbij="nummers">+ Nummer erbij</button> <button type="button" class="klein" data-boek="nummers" hidden>Kies uit telefoonboek</button></p>
   </section>
 
   <section class="stap7">
@@ -222,6 +237,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=7"></script>
+<script src="draaiboek.js?v=8"></script>
 </body>
 </html>

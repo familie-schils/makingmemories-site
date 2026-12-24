@@ -249,8 +249,14 @@ footer p{margin:0}
 .bewaar input{width:1.4rem;height:1.4rem;flex:none}
 .balk p{margin:0;flex-basis:100%;color:var(--zacht);font-size:1rem}
 .liever{margin-bottom:.5rem}
-.uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
-.uitleg-app p:last-child{margin:0}
+#uitleg-app{flex-basis:100%;border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);padding:.8rem 0}
+.balk #uitleg-app p{color:inherit;margin:.6rem 0}
+#uitleg-app summary{font-weight:800;cursor:pointer;padding:.5rem 0}
+.stapjes{list-style:none;counter-reset:stap;margin:.5rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.stapjes li{counter-increment:stap;margin:0}
+.stapjes svg{width:100%;max-width:18rem;height:auto;margin-bottom:.4rem}
+.stapjes span::before{content:counter(stap) ". ";font-weight:800}
+.boek-tip{font-size:.92rem;border-left:.25rem solid #FFB020;padding:.3rem .7rem;margin:.5rem 0!important}
 .met-js .balk [hidden]{display:none!important}
 .alleen-lezer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .blad textarea{flex:1;min-width:0;width:100%;font:inherit;line-height:1.35;color:inherit;background:transparent;border:0;border-bottom:1px solid #9AA3AF;border-radius:0;min-height:1.9rem;padding:.42rem .25rem .1rem;margin:0;resize:none;overflow:hidden;field-sizing:content;overflow-wrap:anywhere;display:block}
@@ -301,6 +307,7 @@ footer p{margin:0}
   .blad .veld>span{flex:none;max-width:60%}
 }
 @media print{
+  .boek-tip{display:none}
   .met-js .js,.met-js .blad .knoppen.js,.met-js .balk.js{display:none!important}
   .blad ::placeholder{color:transparent}
   .blad .dag,.blad .drie .kaart{break-inside:avoid}

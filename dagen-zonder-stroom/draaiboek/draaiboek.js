@@ -49,6 +49,8 @@
       const doos = b.closest('[data-rij]') || blad;
       const r = erbij(doos.querySelector('[data-lijst="' + b.dataset.erbij + '"]'));
       r.querySelector('input,textarea').focus();
+    } else if (b.dataset.boek) {
+      return uitBoek(b.dataset.boek);
     } else if ('weg' in b.dataset) {
       const r = b.closest('[data-rij]'), l = r.parentElement;
       if (gevuld(r) && !confirm('Weghalen? Wat hier ingevuld staat, is dan weg.')) return;
@@ -202,6 +204,43 @@
   });
   addEventListener('hashchange', uitLink);
 
+  // Telefoonboek. Android (Chrome) heeft een kiezer: de bezoeker kiest zelf wie, wij zien alleen die mensen.
+  const uitBoek = async l => {
+    let wie;
+    try {
+      const kan = await navigator.contacts.getProperties();
+      wie = await navigator.contacts.select(['name', 'tel', 'address'].filter(x => kan.includes(x)), { multiple: true });
+    } catch (e) { return stand('Het telefoonboek openen lukt niet in deze browser. Typ het nummer zelf in.'); }
+    const lijst = blad.querySelector('[data-lijst="' + l + '"]'); let meer = false;
+    for (const c of wie) {
+      const r = rijen(lijst).find(x => !gevuld(x)) || erbij(lijst), v = velden(r), tel = [...new Set((c.tel || []).map(t => t.trim()).filter(Boolean))], a = (c.address || [])[0];
+      if (tel.length > 1) meer = true;
+      v[0].value = (c.name || [])[0] || '';
+      r.querySelector('input[type=tel]').value = tel[0] || '';
+      if (a && v[3]) v[3].value = [(a.addressLine || []).join(' '), [a.postalCode, a.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      v.forEach(hoogte);
+    }
+    if (!wie.length) return;
+    suggesties(); bewaar(); if (meer) alert('Iemand heeft meer dan 1 nummer. Het eerste is ingevuld. Kijk even of dat het juiste is.');
+  };
+  if ('contacts' in navigator && 'ContactsManager' in window) blad.querySelectorAll('[data-boek]').forEach(b => { b.hidden = false; });
+
+  // iPhone heeft geen kiezer, wel "Vul contact automatisch in" boven het toetsenbord. Alleen het vak dat je
+  // aantikt doet mee, zodat de iPhone niet per ongeluk andere mensen overschrijft.
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  if (iphone) {
+    blad.querySelectorAll('.boek-tip').forEach(p => { p.hidden = false; });
+    const zetAan = e => {
+      const r = e.target.closest('[data-rij]'), tel = r && r.querySelector('input[type=tel]');
+      blad.querySelectorAll('[data-contact]').forEach(v => { if (!r || !r.contains(v)) { v.autocomplete = 'off'; v.removeAttribute('data-contact'); } });
+      if (!tel) return;
+      const v = velden(r), vakken = [[v[0], 'name'], [tel, 'tel'], [v[3], 'street-address']];
+      vakken.forEach(([x, soort]) => { if (x) { x.removeAttribute('list'); x.autocomplete = soort; x.setAttribute('data-contact', ''); } });
+    };
+    blad.addEventListener('pointerdown', zetAan, true); blad.addEventListener('focusin', zetAan);
+  }
+  $('ip').open = !android; $('an').open = !iphone;
+
   // Als app op de gsm: werkt daarna ook zonder internet (sw.js bewaart alleen de pagina zelf).
   let vraag = null;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -210,7 +249,7 @@
   $('app').addEventListener('click', async () => {
     if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; bewaar(); }
     if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }
-    $('uitleg-app').hidden = false; $('uitleg-app').scrollIntoView({ block: 'nearest' });
+    const u = $('uitleg-app'); u.hidden = !u.hidden; $('app').setAttribute('aria-expanded', String(!u.hidden));
   });
 
   $('druk').addEventListener('click', () => print());
