@@ -189,8 +189,7 @@ var SONGS=[
  {id:'heads',title:'Heads Are Down',slug:'heads-are-down',meta:'E♭ major · approx. 112 bpm',gtrAlone:true,note:'The chords mostly revolve around Fm, Bb, Eb and Cm. The bass line has lots of syncopated runs; start at level 2 or 3.'},
  {id:'voices',title:'Talk To A Screen',slug:'talk-to-a-screen',meta:'E♭ major · approx. 161 bpm',gtrAlone:false,note:'The bass mostly plays long, sustained notes. A few times the bass drops to a low Eb below your E string; it is written an octave higher in the tab.'},
  {id:'leave',title:'Leave The Race Behind',slug:'leave-the-race-behind',meta:'approx. 112 bpm · around G, F and C',gtrAlone:false,note:'The bass only comes in around 0:20. The chorus revolves around G, F and C.'},
- {id:'riding',title:'Riding Nowhere',slug:'riding-nowhere',meta:'G minor · 12/8 shuffle · approx. 66 bpm',gtrAlone:false,maat:'12/8 (shuffle) · each beat = three eighths, written on 3 of the 4 sixteenths',note:'A shuffle: count four beats of three. Verse G5 – Eb5 – F, chorus G5 – Cm – Gm – F. A 5 after the chord (G5) is a power chord: root and fifth.'},
- {id:'man',title:'The Man I Became',slug:'the-man-i-became',meta:'B♭ major · approx. 136 bpm · bass only',gtrAlone:false,noGtr:true,note:'Only a bass tab for this song. The bass mostly plays eighth notes on Cm and Bb. The tempo of the recording drifts a little; the notes follow the recording.'}
+ {id:'riding',title:'Riding Nowhere',slug:'riding-nowhere',meta:'G minor · 12/8 shuffle · approx. 66 bpm',gtrAlone:false,maat:'12/8 (shuffle) · each beat = three eighths, written on 3 of the 4 sixteenths',note:'A shuffle: count four beats of three. Verse G5 – Eb5 – F, chorus G5 – Cm – Gm – F. A 5 after the chord (G5) is a power chord: root and fifth.'}
 ];
 var $=function(id){return document.getElementById(id)};
 var COL4=['#f2b705','#3fa7d6','#ee8a4f','#e05a4f'],COL6=['#e8e3d3','#f2b705','#3fa7d6','#ee8a4f','#8fd16a','#e05a4f'];
@@ -336,9 +335,8 @@ function loadSong(id){S=SONGS.filter(function(x){return x.id===id})[0]||SONGS[0]
   songLbl();
   if(location.hash.slice(1)!==S.id)history.replaceState(null,'','#'+S.id);
   msg('spelen_laden','Loading…');
-  $('inst').innerHTML='<button type="button" data-i="bas" aria-pressed="false">'+instKnop('bas')+'</button>'+(S.noGtr?'':'<button type="button" data-i="gitaar" aria-pressed="false">'+instKnop('gitaar')+'</button>');
+  $('inst').innerHTML='<button type="button" data-i="bas" aria-pressed="false">'+instKnop('bas')+'</button>'+'<button type="button" data-i="gitaar" aria-pressed="false">'+instKnop('gitaar')+'</button>';
   document.querySelectorAll('#inst button').forEach(function(b){b.onclick=function(){if(b.dataset.i!==inst)setInst(b.dataset.i)}});
-  if(S.noGtr)inst='bas';  // nummer met alleen een bastab
   cur='origineel';setSrc('origineel',0,false);setInst(inst)}
 $('songs').innerHTML=SONGS.map(function(x){return '<button type="button" lang="en" data-s="'+x.id+'" aria-pressed="false">'+x.title+'</button>'}).join('');
 document.querySelectorAll('#songs button').forEach(function(b){b.onclick=function(){if(b.dataset.s!==S.id)loadSong(b.dataset.s)}});
