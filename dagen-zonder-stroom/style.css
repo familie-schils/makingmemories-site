@@ -272,7 +272,7 @@ footer p{margin:0}
 .blad .dagkop h3{font-size:1.15rem;border-bottom:.2rem solid #FFB020}
 .dagkop .klein{font-size:.9rem;min-height:2.2rem;padding:.2rem .7rem}
 .dagkop .weg{margin-left:auto}
-.dag:first-child .klein{display:none!important}
+.dag:first-child [data-zelfde]{display:none!important}
 .nummer{display:flex;gap:.6rem;align-items:flex-end}
 .nummer .veld{flex:1}
 .blad .vast112{margin:0 0 .4rem 2.4rem}

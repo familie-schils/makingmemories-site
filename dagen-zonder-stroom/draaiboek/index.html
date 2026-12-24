@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Een donkere straat met licht achter één raam en de tekst Dagen zonder stroom">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body class="draaiboekpagina">
 
@@ -109,15 +109,12 @@
       <label class="veld"><span>Elke dag om</span><textarea rows="1" placeholder="bv. 10 uur"></textarea></label><label class="veld"><span>Op deze plek</span><textarea rows="1" placeholder=""></textarea></label>
     </div>
     <label class="veld"><span>Komt iemand niet opdagen, dan</span><textarea rows="1" placeholder="bv. gaat Jan kijken"></textarea></label>
-    <h3 class="tussen">Is het een dag anders? <span class="s">vul dan die dag in</span></h3>
+    <h3 class="tussen">Is het een dag anders? <span class="s">vul dan die dag in<span class='js'>, met de knop zet je er een dag bij</span></span></h3>
     <table class="invultabel groot">
       <colgroup><col style="width:12%"><col style="width:14%"><col style="width:32%"><col style="width:42%"><col class="js" style="width:1.8rem"></colgroup>
       <thead><tr><th scope="col">Dag</th><th scope="col">Hoe laat</th><th scope="col">Waar</th><th scope="col">Wie komt er</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
       <tbody data-lijst="samen">
       <tr data-rij><th scope="row" data-nr="Dag">Dag 1</th><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Waar"><textarea rows="1" aria-label="Waar"></textarea></td><td data-label="Wie komt er"><textarea rows="1" aria-label="Wie komt er"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><th scope="row" data-nr="Dag">Dag 2</th><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Waar"><textarea rows="1" aria-label="Waar"></textarea></td><td data-label="Wie komt er"><textarea rows="1" aria-label="Wie komt er"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><th scope="row" data-nr="Dag">Dag 3</th><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Waar"><textarea rows="1" aria-label="Waar"></textarea></td><td data-label="Wie komt er"><textarea rows="1" aria-label="Wie komt er"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><th scope="row" data-nr="Dag">Dag 4</th><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Waar"><textarea rows="1" aria-label="Waar"></textarea></td><td data-label="Wie komt er"><textarea rows="1" aria-label="Wie komt er"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       </tbody>
     </table>
     <p class="knoppen js"><button type="button" data-erbij="samen">+ Dag erbij</button></p>
@@ -129,9 +126,6 @@
       <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       </tbody>
     </table>
     <p class="knoppen js"><button type="button" data-erbij="gaat">+ Naam erbij</button> <button type="button" class="klein" id="neem">Namen overnemen van stap 1</button></p>
@@ -139,7 +133,7 @@
 
   <section class="stap4">
     <h2><span class="nr">4</span>Wie haalt wie op?</h2>
-    <p class="uitleg">Dag per dag, want het kan elke dag iemand anders zijn. Denk aan de kinderen van school of opvang, en aan je ouders of grootouders. Bijvoorbeeld: op dag 1 haal ik oma op en breng ik haar ’s avonds weer thuis, op dag 2 doet mijn zus dat.</p>
+    <p class="uitleg">Dag per dag, want het kan elke dag iemand anders zijn. Denk aan de kinderen van school of opvang, en aan je ouders of grootouders. <span class='js'>Vul eerst dag 1 in en zet er dan een dag bij. </span>Bijvoorbeeld: op dag 1 haal ik oma op en breng ik haar ’s avonds weer thuis, op dag 2 doet mijn zus dat.</p>
     <div data-lijst="dagen">
     <div class="dag" data-rij>
     <div class="dagkop"><h3 data-nr="Dag">Dag 1</h3><button type="button" class="klein js" data-zelfde>Zelfde als de dag ervoor</button><button type="button" class="weg js" data-weg aria-label="Dag weghalen" title="Weghalen">×</button></div>
@@ -149,49 +143,9 @@
       <tbody data-lijst="ritten">
       <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       </tbody>
     </table>
-    <p class="knoppen js"><button type="button" data-erbij="ritten">+ Rit erbij</button></p>
-    </div>
-    <div class="dag" data-rij>
-    <div class="dagkop"><h3 data-nr="Dag">Dag 2</h3><button type="button" class="klein js" data-zelfde>Zelfde als de dag ervoor</button><button type="button" class="weg js" data-weg aria-label="Dag weghalen" title="Weghalen">×</button></div>
-    <table class="invultabel groot">
-      <colgroup><col style="width:17%"><col style="width:22%"><col style="width:11%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col class="js" style="width:1.8rem"></colgroup>
-      <thead><tr><th scope="col">Wie</th><th scope="col">Waar ophalen</th><th scope="col">Hoe laat</th><th scope="col">Haalt op</th><th scope="col">Brengt terug</th><th scope="col">Als dat niet lukt</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
-      <tbody data-lijst="ritten">
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      </tbody>
-    </table>
-    <p class="knoppen js"><button type="button" data-erbij="ritten">+ Rit erbij</button></p>
-    </div>
-    <div class="dag" data-rij>
-    <div class="dagkop"><h3 data-nr="Dag">Dag 3</h3><button type="button" class="klein js" data-zelfde>Zelfde als de dag ervoor</button><button type="button" class="weg js" data-weg aria-label="Dag weghalen" title="Weghalen">×</button></div>
-    <table class="invultabel groot">
-      <colgroup><col style="width:17%"><col style="width:22%"><col style="width:11%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col class="js" style="width:1.8rem"></colgroup>
-      <thead><tr><th scope="col">Wie</th><th scope="col">Waar ophalen</th><th scope="col">Hoe laat</th><th scope="col">Haalt op</th><th scope="col">Brengt terug</th><th scope="col">Als dat niet lukt</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
-      <tbody data-lijst="ritten">
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      </tbody>
-    </table>
-    <p class="knoppen js"><button type="button" data-erbij="ritten">+ Rit erbij</button></p>
-    </div>
-    <div class="dag" data-rij>
-    <div class="dagkop"><h3 data-nr="Dag">Dag 4</h3><button type="button" class="klein js" data-zelfde>Zelfde als de dag ervoor</button><button type="button" class="weg js" data-weg aria-label="Dag weghalen" title="Weghalen">×</button></div>
-    <table class="invultabel groot">
-      <colgroup><col style="width:17%"><col style="width:22%"><col style="width:11%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col class="js" style="width:1.8rem"></colgroup>
-      <thead><tr><th scope="col">Wie</th><th scope="col">Waar ophalen</th><th scope="col">Hoe laat</th><th scope="col">Haalt op</th><th scope="col">Brengt terug</th><th scope="col">Als dat niet lukt</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
-      <tbody data-lijst="ritten">
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
-      </tbody>
-    </table>
-    <p class="knoppen js"><button type="button" data-erbij="ritten">+ Rit erbij</button></p>
+    <p class="knoppen js"><button type="button" class="klein" data-erbij="ritten">+ Rit erbij</button></p>
     </div>
     </div>
     <p class="knoppen js"><button type="button" data-erbij="dagen">+ Dag erbij</button></p>
@@ -251,6 +205,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js"></script>
+<script src="draaiboek.js?v=3"></script>
 </body>
 </html>
