@@ -177,8 +177,8 @@ footer{overflow:hidden;padding-top:4rem;padding-bottom:1.75rem}
 
 <!-- Teller zonder cookies: GoatCounter telt bezoeken en de eerste keer Speel per nummer. -->
 <!-- Talen: Engels staat hierboven in de HTML en in het script hieronder (L("naam", "English")); de andere talen staan in ../../teksten.js. -->
-<script src="../../teksten.js?v=20261224"></script>
-<script src="../../taal.js?v=20261224"></script>
+<script src="../../teksten.js?v=20261224b"></script>
+<script src="../../taal.js?v=20261224b"></script>
 <script data-goatcounter="https://unpluggedhearts.goatcounter.com/count" async src="../count.js"></script>
 <script>
 (function(){
@@ -208,7 +208,7 @@ function playLbl(){$('play').textContent=A.paused?L('spelen_speel','Play'):L('sp
 function loopLbl(){if(!loop){$('loop').textContent=L('spelen_herhaal','Loop 4 bars');return}var i=barAt(loop[0]);$('loop').textContent=L('spelen_herhaalt','Looping bars {a}–{b} · stop',{a:i+1,b:i+4})}
 function copyLbl(){$('copy').textContent=L('spelen_kopieer','Copy tab')}
 // Gitaar: meest gespeelde greep per akkoord ([E,A,D,G,B,e], 'x' = niet aanslaan). Standaardgreep als er geen volledige aanslag is.
-var STD={D:'xx0232',Fm:'133111',Dm:'xx0231',G:'320003',C:'x32010',Am:'x02210',Em:'022000',E:'022100',A:'x02220',F:'133211',Bb:'x13331',Eb:'x68886',Ab:'466544',Cm:'x35543',Gm:'355333',Bbm:'x13321'};
+var STD={D:'xx0232',Fm:'133111',Dm:'xx0231',G:'320003',C:'x32010',Am:'x02210',Em:'022000',E:'022100',A:'x02220',F:'133211',Bb:'x13331',Eb:'x68886',Ab:'466544',Cm:'x35543',Gm:'355333',Bbm:'x13321',G5:'355xxx',F5:'133xxx',C5:'x355xx',D5:'x577xx',Eb5:'x688xx'};
 function maakGrepen(){GRIP={};GORDER=[];if(NS!==6)return;var per={},tel={};
   all.forEach(function(n){if(!n.only)(per[n.slot]=per[n.slot]||[]).push(n)});
   Object.keys(per).forEach(function(k){var a=per[k];if(a.length<4)return;var c=a[0].c||chords[Math.floor(a[0].slot/16)];if(!c)return;var f=['x','x','x','x','x','x'];a.forEach(function(n){f[6-n.s]=String(n.f)});var g=f.join(' ');(tel[c]=tel[c]||{})[g]=(tel[c][g]||0)+1});

@@ -5,7 +5,7 @@
 <measure number="1">
 <attributes><divisions>2</divisions><key><fifths>-2</fifths><mode>minor</mode></key><time><beats>12</beats><beat-type>8</beat-type></time><clef><sign>TAB</sign><line>5</line></clef><staff-details><staff-lines>6</staff-lines><staff-tuning line="1"><tuning-step>E</tuning-step><tuning-octave>2</tuning-octave></staff-tuning><staff-tuning line="2"><tuning-step>A</tuning-step><tuning-octave>2</tuning-octave></staff-tuning><staff-tuning line="3"><tuning-step>D</tuning-step><tuning-octave>3</tuning-octave></staff-tuning><staff-tuning line="4"><tuning-step>G</tuning-step><tuning-octave>3</tuning-octave></staff-tuning><staff-tuning line="5"><tuning-step>B</tuning-step><tuning-octave>3</tuning-octave></staff-tuning><staff-tuning line="6"><tuning-step>E</tuning-step><tuning-octave>4</tuning-octave></staff-tuning></staff-details><transpose><diatonic>0</diatonic><chromatic>0</chromatic><octave-change>-1</octave-change></transpose></attributes>
 <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><beat-unit-dot/><per-minute>66</per-minute></metronome></direction-type><sound tempo="99.0"/></direction>
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -62,7 +62,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="2">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -92,7 +92,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="3">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -111,7 +111,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="4">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -163,7 +163,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="5">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -197,7 +197,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="6">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -230,7 +230,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="7">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -288,7 +288,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="8">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -310,7 +310,7 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="9">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -329,7 +329,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="10">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
@@ -343,7 +343,7 @@
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="11">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -371,7 +371,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="12">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -422,7 +422,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="13">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -435,7 +435,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>8</duration><voice>1</voice><type>whole</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="14">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
@@ -466,7 +466,7 @@
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="15">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -493,14 +493,14 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="16">
-<harmony><root><root-step>D</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>D</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>5</first-fret><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>7</fret></frame-note><frame-note><string>3</string><fret>7</fret></frame-note></frame></harmony>
 <note><pitch><step>D</step><octave>4</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>4</string><fret>7</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>5</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>3</string><fret>7</fret></technical></notations></note>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 </measure>
 <measure number="17">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -521,7 +521,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="18">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -560,7 +560,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="19">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -605,7 +605,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="20">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -650,7 +650,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="21">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -696,7 +696,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="22">
-<harmony><root><root-step>C</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
@@ -714,7 +714,7 @@
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="23">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -772,7 +772,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="24">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -800,7 +800,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="25">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
@@ -815,7 +815,7 @@
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="26">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -843,7 +843,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="27">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -876,7 +876,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="28">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
@@ -893,7 +893,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="29">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
@@ -926,7 +926,7 @@
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="30">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -951,7 +951,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="31">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
@@ -974,7 +974,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="32">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1001,7 +1001,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="33">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
@@ -1022,7 +1022,7 @@
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="34">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1079,7 +1079,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="35">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -1113,7 +1113,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="36">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
@@ -1146,7 +1146,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="37">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1215,7 +1215,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="38">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1272,7 +1272,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="39">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1335,7 +1335,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="40">
-<harmony><root><root-step>C</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1349,7 +1349,7 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="41">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1394,7 +1394,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="42">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1418,14 +1418,14 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="43">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>9</duration><voice>1</voice><type>whole</type><dot/><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
 </measure>
 <measure number="44">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1449,7 +1449,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="45">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note><frame-note><string>2</string><fret>8</fret></frame-note><frame-note><string>1</string><fret>6</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
@@ -1488,7 +1488,7 @@
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>1</string><fret>6</fret></technical></notations></note>
 </measure>
 <measure number="46">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -1507,7 +1507,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="47">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1532,7 +1532,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="48">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1595,7 +1595,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="49">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note><frame-note><string>2</string><fret>8</fret></frame-note><frame-note><string>1</string><fret>6</fret></frame-note></frame></harmony>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
 <note><chord/><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>3</string><fret>8</fret></technical></notations></note>
@@ -1638,7 +1638,7 @@
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>1</string><fret>6</fret></technical></notations></note>
 </measure>
 <measure number="50">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1665,7 +1665,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="51">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1695,7 +1695,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="52">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1734,7 +1734,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="53">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1803,7 +1803,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="54">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1854,7 +1854,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="55">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -1873,7 +1873,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="56">
-<harmony><root><root-step>C</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -1887,7 +1887,7 @@
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="57">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1903,7 +1903,7 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="58">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -1954,7 +1954,7 @@
 <note><chord/><pitch><step>F</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>1</fret></technical></notations></note>
 </measure>
 <measure number="59">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -1976,7 +1976,7 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="60">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
@@ -2000,22 +2000,22 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="61">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>9</duration><voice>1</voice><type>whole</type><dot/></note>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 </measure>
 <measure number="62">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>9</duration><voice>1</voice><type>whole</type><dot/></note>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 </measure>
 <measure number="63">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>9</duration><voice>1</voice><type>whole</type><dot/></note>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 </measure>
 <measure number="64">
-<harmony><root><root-step>C</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note><frame-note><string>2</string><fret>4</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
@@ -2039,7 +2039,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="65">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
@@ -2068,12 +2068,12 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="66">
-<harmony><root><root-step>F</root-step></root><kind>major</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note><frame-note><string>3</string><fret>2</fret></frame-note><frame-note><string>2</string><fret>1</fret></frame-note><frame-note><string>1</string><fret>1</fret></frame-note></frame></harmony>
 <note><rest/><duration>9</duration><voice>1</voice><type>whole</type><dot/></note>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 </measure>
 <measure number="67">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
@@ -2096,14 +2096,14 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="68">
-<harmony><root><root-step>C</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>C</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>8</duration><voice>1</voice><type>whole</type></note>
 <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>3</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="69">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>6</duration><voice>1</voice><type>half</type><dot/><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>half</type><dot/><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -2126,7 +2126,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="70">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -2140,7 +2140,7 @@
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 </measure>
 <measure number="71">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
@@ -2204,7 +2204,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="72">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
@@ -2238,7 +2238,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="73">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>4</duration><voice>1</voice><type>half</type></note>
 <note><rest/><duration>1</duration><voice>1</voice><type>eighth</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
@@ -2255,7 +2255,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="74">
-<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind></harmony>
+<harmony><root><root-step>E</root-step><root-alter>-1</root-alter></root><kind>major</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>6</first-fret><frame-note><string>5</string><fret>6</fret></frame-note><frame-note><string>4</string><fret>8</fret></frame-note><frame-note><string>3</string><fret>8</fret></frame-note><frame-note><string>2</string><fret>8</fret></frame-note><frame-note><string>1</string><fret>6</fret></frame-note></frame></harmony>
 <note><rest/><duration>3</duration><voice>1</voice><type>quarter</type><dot/></note>
 <note><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>5</string><fret>6</fret></technical></notations></note>
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>3</duration><voice>1</voice><type>quarter</type><dot/><notations><technical><string>4</string><fret>8</fret></technical></notations></note>
@@ -2279,7 +2279,7 @@
 <note><chord/><pitch><step>B</step><alter>-1</alter><octave>5</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>1</string><fret>6</fret></technical></notations></note>
 </measure>
 <measure number="75">
-<harmony><root><root-step>F</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>F</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><frame-note><string>6</string><fret>1</fret></frame-note><frame-note><string>5</string><fret>3</fret></frame-note><frame-note><string>4</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>F</step><octave>3</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>6</string><fret>1</fret></technical></notations></note>
 <note><chord/><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>5</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
@@ -2309,7 +2309,7 @@
 <note><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>eighth</type><notations><technical><string>4</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="76">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -2327,7 +2327,7 @@
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>half</type><dot/><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
 </measure>
 <measure number="77">
-<harmony><root><root-step>G</root-step></root><kind>minor</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>minor</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note><frame-note><string>3</string><fret>3</fret></frame-note><frame-note><string>2</string><fret>3</fret></frame-note><frame-note><string>1</string><fret>3</fret></frame-note></frame></harmony>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
 <note><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><type>half</type><notations><technical><string>4</string><fret>5</fret></technical></notations></note>
@@ -2348,7 +2348,7 @@
 <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>6</duration><voice>1</voice><type>half</type><dot/><notations><technical><string>1</string><fret>3</fret></technical></notations></note>
 </measure>
 <measure number="78">
-<harmony><root><root-step>G</root-step></root><kind>power</kind></harmony>
+<harmony><root><root-step>G</root-step></root><kind>power</kind><frame><frame-strings>6</frame-strings><frame-frets>4</frame-frets><first-fret>3</first-fret><frame-note><string>6</string><fret>3</fret></frame-note><frame-note><string>5</string><fret>5</fret></frame-note><frame-note><string>4</string><fret>5</fret></frame-note></frame></harmony>
 <note><rest/><duration>2</duration><voice>1</voice><type>quarter</type></note>
 <note><pitch><step>G</step><octave>3</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>6</string><fret>3</fret></technical></notations></note>
 <note><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>quarter</type><notations><technical><string>5</string><fret>5</fret></technical></notations></note>
