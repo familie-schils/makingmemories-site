@@ -1,7 +1,7 @@
-// Contactdraaiboek: vakken erbij zetten, weghalen en (alleen als je dat aanvinkt) bewaren op dit toestel.
+// Contactdraaiboek: vakken erbij zetten, weghalen en (zolang het vinkje aan staat) bewaren op dit toestel.
 // Er wordt niets verstuurd, behalve als je zelf op een van de knoppen Stuur klikt. Zonder dit bestand blijft het draaiboek gewoon invulbaar en afdrukbaar.
 (() => {
-  const blad = document.getElementById('blad'), SLEUTEL = 'dzs-draaiboek-1';
+  const blad = document.getElementById('blad'), SLEUTEL = 'dzs-draaiboek-1', NIET = 'dzs-draaiboek-niet';
   const $ = id => document.getElementById(id);
   document.documentElement.classList.add('met-js');
 
@@ -65,8 +65,8 @@
   });
 
   $('bewaar').addEventListener('change', () => {
-    if ($('bewaar').checked) return bewaar();
-    try { localStorage.removeItem(SLEUTEL); } catch (e) {}
+    if ($('bewaar').checked) { try { localStorage.removeItem(NIET); } catch (e) {} return bewaar(); }
+    try { localStorage.removeItem(SLEUTEL); localStorage.setItem(NIET, '1'); } catch (e) {}
     vuil = gevuld(blad); stand('Niet meer bewaard op dit toestel: sluit je de pagina, dan is het weg.');
   });
   $('wis').addEventListener('click', () => {
@@ -208,7 +208,7 @@
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); vraag = e; });
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('app').hidden = true;
   $('app').addEventListener('click', async () => {
-    if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; bewaar(); }
+    if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {} bewaar(); }
     if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }
     $('uitleg-app').hidden = false; $('uitleg-app').scrollIntoView({ block: 'nearest' });
   });
@@ -216,7 +216,9 @@
   $('druk').addEventListener('click', () => print());
   addEventListener('beforeunload', e => { if (vuil) e.preventDefault(); });
 
+  // Bewaren staat vanzelf aan; wie het vinkje uitzet, houdt het uit.
   try {
+    if (localStorage.getItem(NIET)) { $('bewaar').checked = false; stand('Er wordt niets bewaard: sluit je de pagina, dan is het weg.'); }
     const d = JSON.parse(localStorage.getItem(SLEUTEL));
     if (d) { zet(blad, d); $('bewaar').checked = true; stand('Je draaiboek van de vorige keer staat er weer.'); }
   } catch (e) {}
