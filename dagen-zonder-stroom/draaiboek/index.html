@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Een donkere straat met licht achter één raam en de tekst Dagen zonder stroom">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body class="draaiboekpagina">
 
@@ -36,6 +36,8 @@
   <div class="balk js">
     <button type="button" id="druk">Afdrukken of bewaren als pdf</button>
     <label class="bewaar"><input type="checkbox" id="bewaar"> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
+    <button type="button" class="klein" id="uit">Bewaar als bestand</button>
+    <button type="button" class="klein" id="in">Bestand openen</button><input type="file" id="kies" accept=".json,application/json" hidden>
     <button type="button" class="klein" id="wis">Alles leegmaken</button>
     <p id="stand" role="status">Nog niet bewaard: sluit je de pagina, dan is het weg.</p>
   </div>
@@ -171,10 +173,10 @@
     <p class="uitleg">Bijvoorbeeld de huisarts, de apotheek, de school en het werk.</p>
     <p class="vast112"><b>Noodnummer 112</b> (NL en BE)</p>
     <div class="twee" data-lijst="nummers">
-      <div class="nummer" data-rij><label class="veld"><span>Wie</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button></div>
-      <div class="nummer" data-rij><label class="veld"><span>Wie</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button></div>
-      <div class="nummer" data-rij><label class="veld"><span>Wie</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button></div>
-      <div class="nummer" data-rij><label class="veld"><span>Wie</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
     </div>
     <p class="knoppen js"><button type="button" data-erbij="nummers">+ Nummer erbij</button></p>
   </section>
@@ -205,6 +207,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=3"></script>
+<script src="draaiboek.js?v=4"></script>
 </body>
 </html>

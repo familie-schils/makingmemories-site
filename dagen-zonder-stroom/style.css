@@ -273,8 +273,6 @@ footer p{margin:0}
 .dagkop .klein{font-size:.9rem;min-height:2.2rem;padding:.2rem .7rem}
 .dagkop .weg{margin-left:auto}
 .dag:first-child [data-zelfde]{display:none!important}
-.nummer{display:flex;gap:.6rem;align-items:flex-end}
-.nummer .veld{flex:1}
 .blad .vast112{margin:0 0 .4rem 2.4rem}
 .blad .ruim{border:1px solid #9AA3AF;border-radius:.3rem;min-height:5rem;margin:.5rem 0 .4rem}
 @media screen and (max-width:40rem){
@@ -295,13 +293,13 @@ footer p{margin:0}
 @media print{
   .met-js .js,.met-js .blad .knoppen.js,.met-js .balk.js{display:none!important}
   .blad ::placeholder{color:transparent}
-  .blad .dag,.nummer,.blad .drie .kaart{break-inside:avoid}
+  .blad .dag,.blad .drie .kaart{break-inside:avoid}
   .blad .uitleg,.blad .tussen,.dagkop{break-after:avoid}
   .blad section{margin-top:1.4rem}
   /* Ruimte om met pen te schrijven */
   .invultabel.groot textarea,.invultabel.groot input{min-height:2.7rem;padding-top:.85rem}
   .invultabel.groot tbody th{padding-top:.85rem}
-  .blad .kaart textarea,.blad .kaart input,.nummer textarea,.nummer input{min-height:2.3rem;padding-top:.7rem}
+  .blad .kaart textarea,.blad .kaart input{min-height:2.3rem;padding-top:.7rem}
   .blad .kaart>.weg+.veld{padding-right:0}
   .blad .kaart .ruim{min-height:9rem}
   .blad .stap3{break-inside:avoid}

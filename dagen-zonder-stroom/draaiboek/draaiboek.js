@@ -73,6 +73,22 @@
     if (!confirm('Alles leegmaken? Dat kun je niet terughalen.')) return;
     leeg(blad); suggesties(); bewaar();
   });
+  // Meenemen naar een ander toestel: een bestand dat de bezoeker zelf bewaart en weer opent.
+  $('uit').addEventListener('click', () => {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ draaiboek: lees(blad) })], { type: 'application/json' })), download: 'ons-contactdraaiboek.json' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    stand('Bestand gemaakt. Met "Bestand openen" zet je alles er weer in, ook op een ander toestel.');
+  });
+  $('in').addEventListener('click', () => $('kies').click());
+  $('kies').addEventListener('change', async () => {
+    const f = $('kies').files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()).draaiboek; if (!Array.isArray(d.v)) throw 0;
+      if (gevuld(blad) && !confirm('Wat je nu ingevuld hebt, wordt vervangen. Doorgaan?')) return;
+      zet(blad, d); suggesties(); bewaar(); stand('Je draaiboek staat er weer in.');
+    } catch (e) { stand('Dit is geen bestand van het contactdraaiboek.'); }
+    finally { $('kies').value = ''; }
+  });
   $('druk').addEventListener('click', () => print());
   addEventListener('beforeunload', e => { if (vuil) e.preventDefault(); });
 
