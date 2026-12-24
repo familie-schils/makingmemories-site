@@ -235,3 +235,83 @@ footer p{margin:0}
 .bronnen li{margin:.2rem 0}
 .bronnen .nagekeken{margin:.3rem 0 0;font-size:.95rem}
 @media print{.raster{display:none}.bronnen{color:#000}.bronnen a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}}
+
+/* ===== Groot contactdraaiboek (24-12-2026): vakken erbij zetten en dag per dag ===== */
+.js{display:none!important}
+.met-js .js{display:revert!important}
+.met-js .balk.js{display:flex!important}
+.balk{flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
+.balk button,.knoppen button,.dagkop .klein{font:inherit;font-weight:800;cursor:pointer;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;border:2px solid #FFB020;background:#FFB020;color:#0F1B2D}
+.balk button:hover,.knoppen button:hover{background:#F2762E;border-color:#F2762E}
+.balk .klein,.knoppen .klein,.dagkop .klein{background:transparent;color:inherit;font-weight:600}
+.balk .klein:hover,.knoppen .klein:hover,.dagkop .klein:hover{background:rgba(255,176,32,.25);border-color:#FFB020}
+.bewaar{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer}
+.bewaar input{width:1.4rem;height:1.4rem;flex:none}
+.balk p{margin:0;flex-basis:100%;color:var(--zacht);font-size:1rem}
+.liever{margin-bottom:.5rem}
+.uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
+.uitleg-app p:last-child{margin:0}
+.met-js .balk [hidden]{display:none!important}
+.alleen-lezer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.blad textarea{flex:1;min-width:0;width:100%;font:inherit;line-height:1.35;color:inherit;background:transparent;border:0;border-bottom:1px solid #9AA3AF;border-radius:0;min-height:1.9rem;padding:.42rem .25rem .1rem;margin:0;resize:none;overflow:hidden;field-sizing:content;overflow-wrap:anywhere;display:block}
+.blad textarea:focus{outline:none;background:#FFF6E0;border-bottom-color:#0F1B2D}
+.blad ::placeholder{color:#6b7686;opacity:1}
+.blad .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.blad .kaart{position:relative}
+/* Een heel telefoonnummer met landcode moet altijd passen: is er te weinig plaats, dan 1 vak per rij. */
+.blad .twee[data-lijst]{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.blad .kaart{padding-left:.7rem;padding-right:.6rem}
+.blad .veld:has(input[type=tel]){flex-wrap:wrap;row-gap:0}
+.blad input[type=tel]{flex:1 1 13em;padding-right:0}
+.blad .tussen{margin:1rem 0 .4rem}
+.blad .tussen .s{font-weight:400;margin-left:.3rem}
+.blad .knoppen{margin-top:.6rem}
+.met-js .blad .knoppen.js{display:flex!important;flex-wrap:wrap;gap:.6rem}
+.blad .weg{border:0;background:transparent;color:#3a4658;font-size:1.3rem;line-height:1;width:1.8rem;height:1.8rem;padding:0;cursor:pointer;border-radius:.3rem;flex:none}
+.blad .weg:hover{background:#FFF6E0;color:#0F1B2D}
+.blad .kaart>.weg{position:absolute;top:.3rem;right:.3rem}
+.blad .kaart>.weg+.veld{padding-right:1.8rem}
+.invultabel.groot textarea,.invultabel.groot input{border-bottom:0;min-height:2rem}
+.invultabel.groot td,.invultabel.groot tbody th{vertical-align:top}
+.invultabel.groot tbody th{font-size:1rem;text-transform:none;letter-spacing:0;color:inherit;border-bottom:1px solid #9AA3AF;padding:.3rem .4rem .3rem 0}
+.invultabel .weg-cel{padding:0}
+.dag{margin-top:1rem}
+.dagkop{display:flex;align-items:center;gap:.8rem;margin-bottom:.3rem}
+.blad .dagkop h3{font-size:1.15rem;border-bottom:.2rem solid #FFB020}
+.dagkop .klein{font-size:.9rem;min-height:2.2rem;padding:.2rem .7rem}
+.dagkop .weg{margin-left:auto}
+.dag:first-child [data-zelfde]{display:none!important}
+.blad .vast112{margin:0 0 .4rem 2.4rem}
+.blad .ruim{border:1px solid #9AA3AF;border-radius:.3rem;min-height:5rem;margin:.5rem 0 .4rem}
+@media screen and (max-width:40rem){
+  .blad .drie{grid-template-columns:1fr}
+  .blad .vast112{margin-left:0}
+  .blad input,.blad textarea{font-size:1rem;min-height:2.4rem}
+  .invultabel.groot tr{position:relative}
+  .invultabel.groot [data-lijst=hulp] td:nth-child(4){flex-wrap:wrap}
+  .invultabel.groot [data-lijst=hulp] td:nth-child(4) textarea{flex:1 1 13em}
+  .invultabel.groot tbody th{display:block;border:0;padding-bottom:0}
+  .invultabel.groot textarea,.invultabel.groot input{border-bottom:1px solid #9AA3AF}
+  .invultabel.groot td.weg-cel{position:absolute;top:.2rem;right:.2rem;width:auto}
+  .invultabel.groot td.weg-cel::before{content:none}
+  .invultabel.groot td:first-child{padding-right:2rem}
+  .blad .weg{width:2.4rem;height:2.4rem}
+  .dagkop{flex-wrap:wrap}
+  .blad .veld{white-space:normal}
+  .blad .veld>span{flex:none;max-width:60%}
+}
+@media print{
+  .met-js .js,.met-js .blad .knoppen.js,.met-js .balk.js{display:none!important}
+  .blad ::placeholder{color:transparent}
+  .blad .dag,.blad .drie .kaart{break-inside:avoid}
+  .blad .uitleg,.blad .tussen,.dagkop{break-after:avoid}
+  .blad section{margin-top:1.4rem}
+  /* Ruimte om met pen te schrijven */
+  .invultabel.groot textarea,.invultabel.groot input{min-height:2.7rem;padding-top:.85rem}
+  .invultabel.groot tbody th{padding-top:.85rem}
+  .blad .kaart textarea,.blad .kaart input{min-height:2.3rem;padding-top:.7rem}
+  .blad .kaart>.weg+.veld{padding-right:0}
+  .blad .kaart .ruim{min-height:9rem}
+  .blad .stap3{break-inside:avoid}
+  .blad .twee[data-lijst]{grid-template-columns:1fr 1fr}
+}
