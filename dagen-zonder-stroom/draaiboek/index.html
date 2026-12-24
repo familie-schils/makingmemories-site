@@ -4,41 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contactdraaiboek bij stroomuitval – Dagen zonder stroom</title>
-<meta name="description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Vul het draaiboek hier in, of download het als pdf of afbeelding.">
+<meta name="description" content="Maak nu afspraken voor als stroom en telefoon uitvallen: wie haalt wie op, en waar zie je elkaar elke dag? Vul in en druk af.">
 <meta name="theme-color" content="#0F1B2D">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagen zonder stroom">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Ons contactdraaiboek – Dagen zonder stroom">
-<meta property="og:description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Eén A4 om in te vullen.">
+<meta property="og:description" content="Spreek nu af wie wat doet als de stroom en de telefoon uitvallen. Met plek voor je hele familie, dag per dag.">
 <meta property="og:url" content="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
 <meta property="og:image" content="https://arkamemo.be/dagen-zonder-stroom/beelden/deelbeeld.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Een donkere straat met licht achter één raam en de tekst Dagen zonder stroom">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app-180.png">
+<meta name="apple-mobile-web-app-title" content="Draaiboek">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body class="draaiboekpagina">
 
 <!-- Vaste link uit de beschrijving van aflevering 1:
      https://arkamemo.be/dagen-zonder-stroom/draaiboek/
      Verplaats of hernoem deze map, contactdraaiboek.pdf en contactdraaiboek.png niet.
-     Het formulier hieronder werkt zonder JavaScript: wat je typt blijft in de browser
-     en wordt nergens opgeslagen of verstuurd. Er is bewust geen <form>. -->
+     Grote versie (wens van Marcel, 24-12-2026). Zonder JavaScript blijft alles invulbaar en
+     afdrukbaar; draaiboek.js voegt alleen de knoppen toe (erbij, weghalen, bewaren op dit toestel).
+     Er wordt niets verstuurd. Er is bewust geen <form>. -->
 
 <div class="wrap scherm">
   <p class="terug"><a href="../">Dagen zonder stroom</a></p>
-  <p>Vul het draaiboek hieronder in en druk het af, of maak er een schermafbeelding van. Wat je typt, wordt nergens opgeslagen of verstuurd: sluit je de pagina, dan is het weg. Liever op papier?</p>
+  <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knoppen <b>Stuur</b> geef je het zelf aan iemand.</p>
+  <div class="balk js">
+    <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
+    <button type="button" id="app">Zet op mijn gsm</button>
+    <label class="bewaar"><input type="checkbox" id="bewaar"> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
+    <button type="button" class="klein" id="deel">Stuur een link (zelf invullen)</button>
+    <button type="button" class="klein" id="druk">Afdrukken</button>
+    <button type="button" class="klein" id="uit">Reservekopie maken</button>
+    <button type="button" class="klein" id="in">Reservekopie terugzetten</button><input type="file" id="kies" hidden>
+    <button type="button" class="klein" id="wis">Alles leegmaken</button>
+    <p id="stand" role="status">Nog niet bewaard: sluit je de pagina, dan is het weg.</p>
+    <p>In de pdf en de link staan de namen, adressen en nummers die je invult. Stuur ze alleen naar mensen die je vertrouwt.</p>
+  </div>
+  <div id="uitleg-app" class="uitleg-app" hidden>
+    <p><b>Zo zet je het draaiboek op je gsm:</b></p>
+    <ul>
+      <li><b>Android (Chrome):</b> tik rechtsboven op de drie puntjes en kies <b>Toevoegen aan startscherm</b>.</li>
+      <li><b>iPhone (Safari):</b> tik op de deelknop en kies <b>Zet op beginscherm</b>. Maak eerst een <b>reservekopie</b> en zet die daarna in de app terug. Een iPhone neemt je gegevens niet vanzelf mee.</li>
+    </ul>
+    <p>Open het daarna één keer met internet. Vanaf dan werkt het ook zonder internet. Druk het ook af, want een gsm kan leeg zijn.</p>
+  </div>
+  <p class="liever">Liever met pen op papier?</p>
   <ul class="downloads">
-    <li><a href="contactdraaiboek.pdf" download>Pdf om te printen (A4, 100 kB)</a></li>
-    <li><a href="contactdraaiboek.png" download>Afbeelding om te delen (110 kB)</a></li>
+    <li><a href="contactdraaiboek-groot.pdf" download>Groot draaiboek, leeg (pdf)</a></li>
+    <li><a href="contactdraaiboek.pdf" download>Korte versie, 1 blad (pdf)</a></li>
+    <li><a href="contactdraaiboek.png" download>Korte versie (afbeelding)</a></li>
   </ul>
 </div>
 
-<main class="blad">
+<datalist id="namen"></datalist>
+<main class="blad" id="blad">
   <header class="blad-kop">
     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#FFB020" stroke-width="5"/><path d="M20 46 L50 20 L80 46 M28 40 V74 H72 V40" fill="none" stroke="#0F1B2D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 41 L43 59 H51 L47 72 L59 52 H51 Z" fill="#FFB020"/></svg>
     <div>
@@ -53,62 +80,135 @@
     <label class="veld" style="min-width:13rem"><span>Ingevuld op</span><input></label>
   </div>
 
-  <section>
+  <section class="stap1">
     <h2><span class="nr">1</span>Met wie houden we contact?</h2>
-    <p class="uitleg">Eén contactpersoon dichtbij en één verder weg. Lukt het niet om elkaar te bereiken, dan bel je allebei naar de persoon verder weg.</p>
-    <div class="twee">
-      <div class="kaart"><h3>Contactpersoon dichtbij</h3><p class="s">bv. buren of familie in de buurt</p>
-        <label class="veld"><span>Naam</span><input></label><label class="veld"><span>Telefoon</span><input></label><label class="veld"><span>Adres</span><input></label></div>
-      <div class="kaart"><h3>Contactpersoon verder weg</h3><p class="s">bv. familie in een andere stad of regio</p>
-        <label class="veld"><span>Naam</span><input></label><label class="veld"><span>Telefoon</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+    <p class="uitleg">Zet hier iedereen die belangrijk voor je is. Kies ook iemand die verder weg woont. Lukt het niet om elkaar te bereiken, dan bel je allebei naar die persoon.</p>
+    <h3 class="tussen">Dichtbij <span class="s">bv. je kinderen, ouders of buren</span></h3>
+    <div class="twee" data-lijst="dichtbij">
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. onze dochter"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. onze dochter"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. onze dochter"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. onze dochter"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
     </div>
+    <p class="knoppen js"><button type="button" data-erbij="dichtbij">+ Persoon erbij</button></p>
+    <h3 class="tussen">Verder weg <span class="s">bv. familie in een andere stad of regio</span></h3>
+    <div class="twee" data-lijst="ver">
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. mijn zus"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Persoon weghalen" title="Weghalen">×</button>
+        <label class="veld naam"><span>Naam</span><input list="namen" autocomplete="off" placeholder=""></label><label class="veld"><span>Wie is dat</span><textarea rows="1" placeholder="bv. mijn zus"></textarea></label><label class="veld"><span>Telefoon</span><input type="tel" autocomplete="off"></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+    </div>
+    <p class="knoppen js"><button type="button" data-erbij="ver">+ Persoon erbij</button></p>
   </section>
 
-  <section>
+  <section class="stap2">
     <h2><span class="nr">2</span>Waar komen we samen?</h2>
-    <p class="uitleg">Spreek een vaste plek af waar je elkaar terugvindt als je niet thuis bent en niet kunt bellen.</p>
-    <div class="twee">
-      <div class="kaart"><h3>Plek in de buurt</h3><label class="veld"><span>Waar</span><input></label><label class="veld"><span>Adres</span><input></label></div>
-      <div class="kaart"><h3>Als we niet in de buurt kunnen komen</h3><label class="veld"><span>Waar</span><input></label><label class="veld"><span>Adres</span><input></label></div>
+    <p class="uitleg">Je gaat eerst naar plek 1. Kan dat niet, dan ga je naar plek 2, en daarna naar plek 3. Zo vind je elkaar terug, ook als je niet kunt bellen.</p>
+    <div class="drie" data-lijst="plekken">
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Plek weghalen" title="Weghalen">×</button><h3 data-nr="Plek">Plek 1</h3><p class="s">hier gaan we eerst naartoe, bv. thuis</p>
+        <label class="veld"><span>Waar</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Plek weghalen" title="Weghalen">×</button><h3 data-nr="Plek">Plek 2</h3><p class="s">als plek 1 niet kan</p>
+        <label class="veld"><span>Waar</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
+      <div class="kaart" data-rij><button type="button" class="weg js" data-weg aria-label="Plek weghalen" title="Weghalen">×</button><h3 data-nr="Plek">Plek 3</h3><p class="s">als we niet in de buurt kunnen komen</p>
+        <label class="veld"><span>Waar</span><textarea rows="1" placeholder=""></textarea></label><label class="veld"><span>Adres</span><textarea rows="1" placeholder=""></textarea></label></div>
     </div>
+    <p class="knoppen js"><button type="button" data-erbij="plekken">+ Plek erbij</button></p>
   </section>
 
-  <section>
-    <h2><span class="nr">3</span>Wie haalt wie op?</h2>
-    <p class="uitleg">Kinderen van school of opvang, ouders of grootouders. Spreek ook af wie het overneemt als de eerste niet kan.</p>
-    <table class="invultabel">
-      <colgroup><col style="width:23%"><col style="width:31%"><col style="width:23%"><col style="width:23%"></colgroup>
-      <thead><tr><th scope="col">Wie</th><th scope="col">Waar (school, opvang, adres)</th><th scope="col">Haalt op</th><th scope="col">Anders</th></tr></thead>
-      <tbody>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 1"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 1"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 1"></td><td data-label="Anders"><input aria-label="Anders, rij 1"></td></tr>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 2"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 2"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 2"></td><td data-label="Anders"><input aria-label="Anders, rij 2"></td></tr>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 3"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 3"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 3"></td><td data-label="Anders"><input aria-label="Anders, rij 3"></td></tr>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 4"></td><td data-label="Waar (school, opvang, adres)"><input aria-label="Waar (school, opvang, adres), rij 4"></td><td data-label="Haalt op"><input aria-label="Haalt op, rij 4"></td><td data-label="Anders"><input aria-label="Anders, rij 4"></td></tr>
+  <section class="stap3">
+    <h2><span class="nr">3</span>Elke dag bij elkaar komen</h2>
+    <p class="uitleg">Kies een vast uur en een vaste plek, bijvoorbeeld elke dag om 10 uur. Zo weet je elke dag hoe het met iedereen gaat, ook zonder telefoon.</p>
+    <div class="twee vast-uur">
+      <label class="veld"><span>Elke dag om</span><textarea rows="1" placeholder="bv. 10 uur"></textarea></label><label class="veld"><span>Op deze plek</span><textarea rows="1" placeholder=""></textarea></label>
+    </div>
+    <label class="veld"><span>Komt iemand niet opdagen, dan</span><textarea rows="1" placeholder="bv. gaat Jan kijken"></textarea></label>
+    <h3 class="tussen">Is het een dag anders? <span class="s">vul dan die dag in<span class='js'>, met de knop zet je er een dag bij</span></span></h3>
+    <table class="invultabel groot">
+      <colgroup><col style="width:12%"><col style="width:14%"><col style="width:32%"><col style="width:42%"><col class="js" style="width:1.8rem"></colgroup>
+      <thead><tr><th scope="col">Dag</th><th scope="col">Hoe laat</th><th scope="col">Waar</th><th scope="col">Wie komt er</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
+      <tbody data-lijst="samen">
+      <tr data-rij><th scope="row" data-nr="Dag">Dag 1</th><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Waar"><textarea rows="1" aria-label="Waar"></textarea></td><td data-label="Wie komt er"><textarea rows="1" aria-label="Wie komt er"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       </tbody>
     </table>
+    <p class="knoppen js"><button type="button" data-erbij="samen">+ Dag erbij</button></p>
+    <h3 class="tussen">Hoe gaat het met iedereen? <span class="s">schrijf elke dag op hoe het gaat, bv. goed, gezien om 10 uur</span></h3>
+    <table class="invultabel groot">
+      <colgroup><col style="width:25%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col class="js" style="width:1.8rem"></colgroup>
+      <thead><tr><th scope="col">Naam</th><th scope="col">Dag 1</th><th scope="col">Dag 2</th><th scope="col">Dag 3</th><th scope="col">Dag 4</th><th scope="col">Dag 5</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
+      <tbody data-lijst="gaat">
+      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      <tr data-rij><td data-label="Naam"><input list="namen" autocomplete="off" aria-label="Naam"></td><td data-label="Dag 1"><textarea rows="1" aria-label="Dag 1"></textarea></td><td data-label="Dag 2"><textarea rows="1" aria-label="Dag 2"></textarea></td><td data-label="Dag 3"><textarea rows="1" aria-label="Dag 3"></textarea></td><td data-label="Dag 4"><textarea rows="1" aria-label="Dag 4"></textarea></td><td data-label="Dag 5"><textarea rows="1" aria-label="Dag 5"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      </tbody>
+    </table>
+    <p class="knoppen js"><button type="button" data-erbij="gaat">+ Naam erbij</button> <button type="button" class="klein" id="neem">Namen overnemen van stap 1</button></p>
   </section>
 
-  <section>
-    <h2><span class="nr">4</span>Wie heeft extra hulp nodig?</h2>
+  <section class="stap4">
+    <h2><span class="nr">4</span>Wie haalt wie op?</h2>
+    <p class="uitleg">Dag per dag, want het kan elke dag iemand anders zijn. Denk aan de kinderen van school of opvang, en aan je ouders of grootouders. <span class='js'>Vul eerst dag 1 in en zet er dan een dag bij. </span>Bijvoorbeeld: op dag 1 haal ik oma op en breng ik haar ’s avonds weer thuis, op dag 2 doet mijn zus dat.</p>
+    <div data-lijst="dagen">
+    <div class="dag" data-rij>
+    <div class="dagkop"><h3 data-nr="Dag">Dag 1</h3><button type="button" class="klein js" data-zelfde>Zelfde als de dag ervoor</button><button type="button" class="weg js" data-weg aria-label="Dag weghalen" title="Weghalen">×</button></div>
+    <table class="invultabel groot">
+      <colgroup><col style="width:17%"><col style="width:22%"><col style="width:11%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col class="js" style="width:1.8rem"></colgroup>
+      <thead><tr><th scope="col">Wie</th><th scope="col">Waar ophalen</th><th scope="col">Hoe laat</th><th scope="col">Haalt op</th><th scope="col">Brengt terug</th><th scope="col">Als dat niet lukt</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
+      <tbody data-lijst="ritten">
+      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Waar ophalen"><textarea rows="1" aria-label="Waar ophalen"></textarea></td><td data-label="Hoe laat"><textarea rows="1" aria-label="Hoe laat"></textarea></td><td data-label="Haalt op"><textarea rows="1" aria-label="Haalt op"></textarea></td><td data-label="Brengt terug"><textarea rows="1" aria-label="Brengt terug"></textarea></td><td data-label="Als dat niet lukt"><textarea rows="1" aria-label="Als dat niet lukt"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      </tbody>
+    </table>
+    <p class="knoppen js"><button type="button" class="klein" data-erbij="ritten">+ Rit erbij</button></p>
+    </div>
+    </div>
+    <p class="knoppen js"><button type="button" data-erbij="dagen">+ Dag erbij</button></p>
+  </section>
+
+  <section class="stap5">
+    <h2><span class="nr">5</span>Wie heeft extra hulp nodig?</h2>
     <p class="uitleg">Bijvoorbeeld door een beperking, ouderdom, jonge kinderen, medicijnen of een medisch apparaat dat op stroom werkt.</p>
-    <table class="invultabel">
-      <colgroup><col style="width:23%"><col style="width:31%"><col style="width:23%"><col style="width:23%"></colgroup>
-      <thead><tr><th scope="col">Wie</th><th scope="col">Welke hulp</th><th scope="col">Wie helpt</th><th scope="col">Telefoon / adres</th></tr></thead>
-      <tbody>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 1"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 1"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 1"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 1"></td></tr>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 2"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 2"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 2"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 2"></td></tr>
-      <tr><td data-label="Wie"><input aria-label="Wie, rij 3"></td><td data-label="Welke hulp"><input aria-label="Welke hulp, rij 3"></td><td data-label="Wie helpt"><input aria-label="Wie helpt, rij 3"></td><td data-label="Telefoon / adres"><input aria-label="Telefoon / adres, rij 3"></td></tr>
+    <table class="invultabel groot">
+      <colgroup><col style="width:19%"><col style="width:26%"><col style="width:19%"><col style="width:36%"><col class="js" style="width:1.8rem"></colgroup>
+      <thead><tr><th scope="col">Wie</th><th scope="col">Welke hulp</th><th scope="col">Wie helpt</th><th scope="col">Telefoon / adres</th><th class="js"><span class="alleen-lezer">Weghalen</span></th></tr></thead>
+      <tbody data-lijst="hulp">
+      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Welke hulp"><textarea rows="1" aria-label="Welke hulp"></textarea></td><td data-label="Wie helpt"><textarea rows="1" aria-label="Wie helpt"></textarea></td><td data-label="Telefoon / adres"><textarea rows="1" aria-label="Telefoon / adres"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Welke hulp"><textarea rows="1" aria-label="Welke hulp"></textarea></td><td data-label="Wie helpt"><textarea rows="1" aria-label="Wie helpt"></textarea></td><td data-label="Telefoon / adres"><textarea rows="1" aria-label="Telefoon / adres"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
+      <tr data-rij><td data-label="Wie"><input list="namen" autocomplete="off" aria-label="Wie"></td><td data-label="Welke hulp"><textarea rows="1" aria-label="Welke hulp"></textarea></td><td data-label="Wie helpt"><textarea rows="1" aria-label="Wie helpt"></textarea></td><td data-label="Telefoon / adres"><textarea rows="1" aria-label="Telefoon / adres"></textarea></td><td class="js weg-cel"><button type="button" class="weg js" data-weg aria-label="Rij weghalen" title="Weghalen">×</button></td></tr>
       </tbody>
     </table>
+    <p class="knoppen js"><button type="button" data-erbij="hulp">+ Rij erbij</button></p>
   </section>
 
-  <div class="blad-nummers">
-    <p class="vast"><b>Noodnummer 112</b> (NL en BE)</p>
-    <label class="veld"><span>Huisarts</span><input></label>
-    <label class="veld"><span>Ander nummer</span><input></label>
-  </div>
+  <section class="stap6">
+    <h2><span class="nr">6</span>Belangrijke nummers</h2>
+    <p class="uitleg">Bijvoorbeeld de huisarts, de apotheek, de school en het werk.</p>
+    <p class="vast112"><b>Noodnummer 112</b> (NL en BE)</p>
+    <div class="twee" data-lijst="nummers">
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+      <div class="kaart nummer" data-rij><button type="button" class="weg js" data-weg aria-label="Nummer weghalen" title="Weghalen">×</button><label class="veld"><span>Wie</span><textarea rows="1" placeholder="bv. huisarts"></textarea></label><label class="veld"><span>Nummer</span><input type="tel" autocomplete="off"></label></div>
+    </div>
+    <p class="knoppen js"><button type="button" data-erbij="nummers">+ Nummer erbij</button></p>
+  </section>
 
-  <p class="tip"><b>Zo gebruik je dit blad.</b> Bespreek het met iedereen in huis. Hang het op een vaste plek (bv. bij de meterkast of op de koelkast) of bewaar het bij je noodpakket. Geef een foto of kopie aan je contactpersonen, zodat zij weten wat jullie hebben afgesproken.</p>
+  <section class="stap7">
+    <h2><span class="nr">7</span>Onze eigen afspraken</h2>
+    <p class="uitleg">Alles wat hierboven niet past, bijvoorbeeld de huisdieren, een sleutel bij de buren of wie er voor het eten zorgt.</p>
+    <div class="twee" data-lijst="eigen">
+      <div class="kaart eigen" data-rij><button type="button" class="weg js" data-weg aria-label="Afspraak weghalen" title="Weghalen">×</button>
+        <label class="veld"><span>Waarover</span><textarea rows="1" placeholder=""></textarea></label><textarea class="ruim" rows="3" aria-label="Wat spreken we af"></textarea></div>
+      <div class="kaart eigen" data-rij><button type="button" class="weg js" data-weg aria-label="Afspraak weghalen" title="Weghalen">×</button>
+        <label class="veld"><span>Waarover</span><textarea rows="1" placeholder=""></textarea></label><textarea class="ruim" rows="3" aria-label="Wat spreken we af"></textarea></div>
+    </div>
+    <p class="knoppen js"><button type="button" data-erbij="eigen">+ Afspraak erbij</button></p>
+  </section>
+
+  <p class="tip"><b>Zo gebruik je dit draaiboek.</b> Bespreek het met iedereen in huis. Hang het op een vaste plek (bv. bij de meterkast of op de koelkast) en leg er ook een in je noodpakket. Geef een kopie aan iedereen die erin staat, zodat zij weten wat jullie hebben afgesproken.</p>
 
   <footer class="blad-voet">
     <span>Download en vul online in: <b>arkamemo.be/dagen-zonder-stroom/draaiboek</b></span>
@@ -117,10 +217,11 @@
 </main>
 
 <div class="wrap scherm">
-  <p class="bron">Waar dit draaiboek op gebaseerd is, staat op de <a href="../#draaiboek">pagina van Dagen zonder stroom</a>.</p>
+  <p class="bron">Waar dit draaiboek op gebaseerd is, staat op de <a href="../#draaiboek">pagina van Dagen zonder stroom</a>. Het is uitgebreider dan het officiële advies: de dagen, de vaste plek en de eigen afspraken hebben we er zelf bij gezet.</p>
 </div>
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
+<script src="draaiboek.js?v=7"></script>
 </body>
 </html>

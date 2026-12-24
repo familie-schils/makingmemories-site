@@ -29,7 +29,7 @@
     <p>De stroom valt uit. Wat doe je dan? Dit videokanaal gaat over de eerste uren, en over wat je doet als het langer duurt.</p>
   </div>
   <svg class="huizen" viewBox="0 0 1200 190" aria-hidden="true">
-    <path fill="#1C2E4A" d="M0 190V90l70-50 70 50v100zM140 190V70h130v120zM270 190v-80l85-65 85 65v80zM440 190V95h40V75h30v20h60v95zM570 190V80l75-60 75 60v110zM720 190v-85h140v85zM860 190V85l70-55 70 55v105zM1000 190V75h90v115zM1090 190V100l60-45 50 38v97z"/>
+    <path fill="#F5F1E8" fill-opacity=".09" d="M0 190V90l70-50 70 50v100zM140 190V70h130v120zM270 190v-80l85-65 85 65v80zM440 190V95h40V75h30v20h60v95zM570 190V80l75-60 75 60v110zM720 190v-85h140v85zM860 190V85l70-55 70 55v105zM1000 190V75h90v115zM1090 190V100l60-45 50 38v97z"/>
     <path fill="#0F1B2D" d="M35 110h22v28H35zM85 110h22v28H85zM162 92h22v28h-22zM226 92h22v28h-22zM162 138h22v28h-22zM226 138h22v28h-22zM310 122h24v30h-24zM376 122h24v30h-24zM465 118h24v28h-24zM523 118h24v28h-24zM602 100h24v30h-24zM745 125h26v26h-26zM809 125h26v26h-26zM890 105h24v30h-24zM946 105h24v30h-24zM1022 96h20v28h-20zM1054 96h20v28h-20zM1022 142h20v28h-20zM1054 142h20v28h-20zM1120 118h22v28h-22zM1158 118h22v28h-22z"/>
     <path fill="#FFB020" d="M664 100h24v30h-24z"/>
   </svg>
@@ -61,17 +61,59 @@
     </ul>
   </nav>
   EINDE VOORBEELD inhoud -->
-  <nav class="inhoud" aria-label="Op deze pagina">
-    <ul>
-      <li><a href="#videos">Video's</a></li>
-      <li><a href="#draaiboek">Contactdraaiboek om te printen</a></li>
-      <li><a href="#gewaarschuwd">Laat je waarschuwen</a></li>
-      <li><a href="#eerste-uren">De eerste uren</a></li>
-      <li><a href="#checklist">Checklist noodpakket</a></li>
-      <li><a href="lijsten/">Lijstjes per aflevering</a></li>
-      <li><a href="#langer">Als het langer duurt</a></li>
-      <li><a href="#nummers">Belangrijke nummers</a></li>
-    </ul>
+  <nav class="inhoud raster" aria-label="Op deze pagina">
+    <div class="raster-tegel donker">
+      <p class="raster-titel">Video&rsquo;s</p>
+      <p>Alle afleveringen, met een korte uitleg.</p>
+      <a class="meer" href="#videos">Meer</a>
+    </div>
+    <div class="raster-tegel licht">
+      <p class="raster-titel">Contactdraaiboek</p>
+      <p>Eén A4: wie belt wie, en waar je samenkomt.</p>
+      <a class="meer" href="#draaiboek">Meer</a>
+    </div>
+    <img class="raster-foto" src="beelden/aflevering-1.jpg" width="640" height="360" alt="" loading="eager">
+    <div class="raster-tegel donker">
+      <p class="raster-titel">Laat je waarschuwen</p>
+      <p>BE-Alert, NL-Alert en de apps.</p>
+      <a class="meer" href="#gewaarschuwd">Meer</a>
+    </div>
+    <div class="raster-tegel licht">
+      <p class="raster-titel">Communicatie BE</p>
+      <p>Radio per provincie, de nummers en de 112-app.</p>
+      <a class="meer" href="#communicatie-belgie">Meer</a>
+    </div>
+    <div class="raster-tegel donker">
+      <p class="raster-titel">Communicatie NL</p>
+      <p>Radio per regio, de nummers en de noodsteunpunten.</p>
+      <a class="meer" href="#communicatie-nederland">Meer</a>
+    </div>
+    <div class="raster-tegel licht">
+      <p class="raster-titel">De eerste uren</p>
+      <p>Wat er uitvalt, en wat je meteen doet.</p>
+      <a class="meer" href="#eerste-uren">Meer</a>
+    </div>
+    <div class="raster-tegel donker">
+      <p class="raster-titel">Checklist noodpakket</p>
+      <p>Voor de eerste drie dagen. Om af te vinken.</p>
+      <a class="meer" href="#checklist">Meer</a>
+    </div>
+    <img class="raster-foto" src="beelden/aflevering-2.jpg" width="640" height="360" alt="" loading="eager">
+    <div class="raster-tegel licht">
+      <p class="raster-titel">Lijstjes per aflevering</p>
+      <p>De lijstjes uit de video's.</p>
+      <a class="meer" href="lijsten/">Meer</a>
+    </div>
+    <div class="raster-tegel donker">
+      <p class="raster-titel">Als het langer duurt</p>
+      <p>Water, eten en opwarmen zonder stroom.</p>
+      <a class="meer" href="#langer">Meer</a>
+    </div>
+    <div class="raster-tegel licht">
+      <p class="raster-titel">Belangrijke nummers</p>
+      <p>Op papier, voor als bellen niet lukt.</p>
+      <a class="meer" href="#nummers">Meer</a>
+    </div>
   </nav>
 
   <section id="videos">
@@ -85,6 +127,16 @@
         <a href="https://www.youtube.com/watch?v=sce0CUHdfm0"><img src="beelden/aflevering-2.jpg" width="640" height="360" alt="" loading="eager">Aflevering 2: Water en eten op voorraad, zo bouw je het rustig op</a>
         <p>Hoeveel water heb je nodig, hoe bewaar je kraanwater, en hoe bouw je rustig een voorraad op? Met <a href="lijsten/#aflevering-2">het lijstje</a> uit de video.</p>
       </li>
+      <!-- Aflevering 3 komt hier zodra ze openbaar is. Eén video per land:
+      <li>
+        <a href="[link naar aflevering 3 België]"><img src="beelden/aflevering-3-belgie.jpg" width="640" height="360" alt="" loading="lazy">Aflevering 3: [titel], België</a>
+        <p>[Eén zin.] Zenders en nummers: <a href="#communicatie-belgie">Communicatie België</a>.</p>
+      </li>
+      <li>
+        <a href="[link naar aflevering 3 Nederland]"><img src="beelden/aflevering-3-nederland.jpg" width="640" height="360" alt="" loading="lazy">Aflevering 3: [titel], Nederland</a>
+        <p>[Eén zin.] Zenders en nummers: <a href="#communicatie-nederland">Communicatie Nederland</a>.</p>
+      </li>
+      -->
     </ul>
     <p>Volgende aflevering: de rest van je noodpakket. De <a href="lijsten/">lijstjes</a> staan al klaar.</p>
   </section>
@@ -94,14 +146,14 @@
        Verander die adressen niet meer. -->
   <section id="draaiboek" class="draaiboek">
     <h2>Je contactdraaiboek</h2>
-    <p>Bij een grote stroomuitval kan ook het gsm-netwerk wegvallen. Spreek dus nu af met wie je contact houdt, waar je samenkomt, wie wie ophaalt en wie extra hulp nodig heeft. Eén A4, om met pen in te vullen.</p>
+    <p>Bij een grote stroomuitval kan ook het gsm-netwerk wegvallen. Spreek dus nu af met wie je contact houdt, waar je elke dag samenkomt, wie wie ophaalt en wie extra hulp nodig heeft. In het grote draaiboek is plek voor je hele familie, dag per dag. De korte versie is één A4.</p>
     <ul class="downloads">
       <li><a href="draaiboek/">Online invullen</a></li>
-      <li><a href="draaiboek/contactdraaiboek.pdf" download>Pdf om te printen (A4)</a></li>
-      <li><a href="draaiboek/contactdraaiboek.png" download>Afbeelding om te delen</a></li>
+      <li><a href="draaiboek/contactdraaiboek-groot.pdf" download>Groot draaiboek (pdf)</a></li>
+      <li><a href="draaiboek/contactdraaiboek.pdf" download>Korte versie, één A4 (pdf)</a></li>
+      <li><a href="draaiboek/contactdraaiboek.png" download>Korte versie (afbeelding)</a></li>
     </ul>
     <p>Woon je in Nederland? Er is ook het officiële noodplan van de overheid: <a href="https://www.denkvooruit.nl/bereid-je-voor/noodplan">maak een noodplan op denkvooruit.nl</a>.</p>
-    <p class="bron">Gebaseerd op: <a href="https://www.denkvooruit.nl/informatieboekje">Denk Vooruit, informatieboekje (Rijksoverheid, NL)</a> en <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-plan/een-plan-bij-je-thuis">Nationaal Crisiscentrum, een plan bij je thuis (BE)</a>, nagekeken op 12 december 2026. Noodplan: <a href="https://www.denkvooruit.nl/bereid-je-voor/noodplan">Denk Vooruit, maak een noodplan (NL)</a>, nagekeken op 14 december 2026.</p>
   </section>
 
 
@@ -158,24 +210,71 @@
     </div>
     </div>
 
-    <p>BE-Alert waarschuwt je bij een noodsituatie met een sms, e-mail of telefoontje. Inschrijven is gratis, en je kunt meerdere adressen opgeven, zoals je werk of de school van de kinderen. Een noodbericht komt van 1789 of 0477 77 77 55, en vraagt nooit naar je bankgegevens.</p>
+    <p>BE-Alert waarschuwt je met een sms, e-mail of telefoontje. Inschrijven is gratis, en je kunt ook je werk of de school van de kinderen opgeven. Een bericht komt van 1789 of 0477 77 77 55, en vraagt nooit naar je bankgegevens.</p>
 
-    <p>Voor NL-Alert hoef je je niet aan te melden. Aan de grens kan je telefoon op een Belgische of Duitse zendmast zitten, en die stuurt geen NL-Alert door. Daarvoor is er de gratis NL-Alert-app van de politie: die ontvangt het bericht via mobiel internet, als data roaming aanstaat. Zoek op NL-Alert in je app-winkel.</p>
+    <p>Voor NL-Alert hoef je je niet aan te melden. Aan de grens kan je telefoon op een Belgische of Duitse mast zitten, en die stuurt geen NL-Alert door. Dan helpt de gratis NL-Alert-app van de politie, als data roaming aanstaat.</p>
 
-    <p>De Zuidlimburgveilig-app is van de Veiligheidsregio Zuid-Limburg: je krijgt een melding als er iets gebeurt in je buurt, en de uitleg over bijvoorbeeld stroomuitval blijft na het downloaden ook zonder internet beschikbaar. Bij een ramp in Zuid-Limburg is L1 de officiële rampenzender. Zet je radio dan op FM 95.3: die is ook te ontvangen als stroom en internet uitvallen. NPO Radio 1 is de landelijke rampenzender.</p>
+    <p>De Zuidlimburgveilig-app van de Veiligheidsregio Zuid-Limburg meldt wat er in je buurt gebeurt. De uitleg blijft na het downloaden ook zonder internet beschikbaar. In Zuid-Limburg is L1 op FM 95.3 de rampenzender, landelijk is dat NPO Radio 1.</p>
 
     <p>Let op: valt bij een grote stroomuitval ook het gsm-netwerk weg, dan komt zo'n bericht niet aan. Houd daarom ook een radio op batterijen bij de hand, zoals in de <a href="#checklist">checklist</a>.</p>
 
     <h3>Klaar voor elkaar</h3>
-    <p>Klaar voor elkaar is de campagne van de Dienst Noodplanning en Crisisbeheer van de provincie Limburg in België. De boodschap: samen voorbereid, samen sterker. Maak samen met je gezin, familie of buren een noodplan, let op kinderen, ouderen en buren die hulp nodig hebben, en volg de officiële kanalen van je gemeente. Meer op <a href="https://klaarvoorelkaar.be/">klaarvoorelkaar.be</a>.</p>
+    <p>De campagne van de Dienst Noodplanning en Crisisbeheer van de provincie Limburg (BE): maak samen met je gezin, familie of buren een noodplan, en let op wie hulp nodig heeft. Meer op <a href="https://klaarvoorelkaar.be/">klaarvoorelkaar.be</a>.</p>
 
-    <p class="bron">Bron: <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/informeer-je/be-alert-waarschuwingen-op-je-telefoon">Nationaal Crisiscentrum, BE-Alert: waarschuwingen op je telefoon (BE)</a>, <a href="https://www.be-alert.be/nl/wat-be-alert">BE-Alert, wat is BE-Alert (BE)</a>, <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-is-nl-alert">Rijksoverheid, wat is NL-Alert (NL)</a>, <a href="https://apps.apple.com/nl/app/nl-alert/id6443585319">Politie, NL-Alert-app in de App Store (NL)</a>, <a href="https://klaarvoorelkaar.be/">Klaar voor elkaar, Dienst Noodplanning en Crisisbeheer Limburg (BE)</a>, <a href="https://www.gemeentemaastricht.nl/veiligheid/blijf-72-uur-veilig">Gemeente Maastricht, blijf 72 uur veilig (NL)</a>, <a href="https://www.zuidlimburgveilig.nl/">Veiligheidsregio Zuid-Limburg (NL)</a>, <a href="https://www.vrzl.nl/rampenzender">Veiligheidsregio Zuid-Limburg, rampenzender (NL)</a> en <a href="https://www.zuidlimburgveilig.nl/blijf-72-uur-veilig-veel-gestelde-vragen">Veiligheidsregio Zuid-Limburg, veelgestelde vragen (NL)</a>, nagekeken op 14 december 2026.</p>
+  </section>
+
+  <!-- Communicatie (aflevering 3). Vaste adressen, nooit meer wijzigen:
+       #communicatie, #communicatie-belgie en #communicatie-nederland.
+       Ze staan in de YouTube-beschrijvingen en op Facebook. -->
+  <section id="communicatie" class="communicatie">
+    <h2>Communicatie</h2>
+    <p class="com-intro">Valt de stroom uit, dan houden de gsm-masten het maar even vol. Een radio op batterijen werkt dan nog wel.</p>
+
+    <h3 id="communicatie-belgie">Communicatie België</h3>
+    <ul class="zenders">
+      <li><strong>Radio 2</strong>: Antwerpen 97.5 · Limburg 97.9 · Oost-Vlaanderen 98.6 · West-Vlaanderen 100.1 · Vlaams-Brabant 93.7 FM</li>
+      <li><strong>VivaCité</strong>: Brussel 99.3 · Waals-Brabant 97.3 · Charleroi 92.3 · Bergen 97.1 · Centrum (La Louvière) 99.5 · West-Henegouwen 101.8 · Luik 90.5 · Verviers 103.0 · Namen 98.3 · Ardennen en Zuid-Luxemburg 91.5 FM</li>
+      <li><strong>BRF1</strong> (Eupen en zuiden Oostkantons): 94.9 FM</li>
+    </ul>
+    <table class="nummers">
+      <tr><th scope="row">Dringende hulp: brandweer, ziekenwagen, politie</th><td><a href="tel:112">112</a></td></tr>
+      <tr><th scope="row">Dringende politiehulp</th><td><a href="tel:101">101</a></td></tr>
+      <tr><th scope="row">Huisarts van wacht</th><td><a href="tel:1733">1733</a></td></tr>
+    </table>
+    <p>Download vooraf de gratis <a href="https://112.be/nl/app">112-app</a>. BE-Alert: zie <a href="#gewaarschuwd">Laat je waarschuwen</a>.</p>
+
+    <h3 id="communicatie-nederland">Communicatie Nederland</h3>
+    <p><strong>Landelijk:</strong> NPO Radio 1 (Maastricht 105.3 FM). <strong>Regionaal:</strong> je regionale omroep.</p>
+    <ul class="zenders">
+      <li><strong>L1 (Limburg)</strong>: 95.3 · 100.3 FM</li>
+      <li><strong>Omroep Brabant</strong>: 91.0 · 91.9 · 95.8 · 87.6 FM</li>
+      <li><strong>Omroep Zeeland</strong>: 87.9 · 98.4 FM</li>
+      <li><strong>Radio Rijnmond</strong>: 93.4 FM</li>
+      <li><strong>Radio West</strong>: 89.3 · 88.0 FM</li>
+      <li><strong>NH Radio</strong>: 88.9 · 88.7 · 93.9 FM</li>
+      <li><strong>Radio M Utrecht</strong>: 93.1 · 97.9 FM</li>
+      <li><strong>Omroep Flevoland</strong>: 89.8 FM</li>
+      <li><strong>Radio Gelderland</strong>: 88.9 · 103.5 · 90.4 · 89.1 · 99.6 FM</li>
+      <li><strong>Radio Oost</strong>: 89.4 · 95.6 · 97.9 · 99.4 FM</li>
+      <li><strong>Radio Drenthe</strong>: 90.8 · 99.3 FM</li>
+      <li><strong>Radio Noord</strong>: 97.5 FM</li>
+      <li><strong>Omrop Fryslân</strong>: 92.2 · 92.5 FM</li>
+    </ul>
+    <p>Geen noodradio? Je autoradio werkt ook, zolang je de auto kunt starten.</p>
+    <table class="nummers">
+      <tr><th scope="row">Spoed</th><td><a href="tel:112">112</a></td></tr>
+      <tr><th scope="row">Politie, geen spoed</th><td><a href="tel:09008844">0900-8844</a></td></tr>
+      <tr><th scope="row">Stroomstoring</th><td><a href="tel:08009009">0800-9009</a></td></tr>
+    </table>
+    <p>Huisartsenpost: zoek het nummer van je eigen regio op en schrijf het erbij.</p>
+    <p>Noodsteunpunten: een proef in bijna 70 gemeenten. Kerkrade heeft er vier. Kijk bij je eigen gemeente.</p>
+    <p>Apps (NL-Alert, Zuidlimburgveilig): zie <a href="#gewaarschuwd">Laat je waarschuwen</a>.</p>
+
   </section>
 
   <section id="eerste-uren">
     <h2>De eerste uren</h2>
     <p>Bij een stroomuitval in heel Nederland verwacht het Nederlands Instituut Publieke Veiligheid (NIPV) dat binnen twee uur telefoon en internet uitvallen, dat 112 dan niet bereikbaar is, dat de waterdruk boven de derde verdieping wegvalt en dat pinnen niet meer werkt.</p>
-    <p class="bron">Bron: <a href="https://nipv.nl/wp-content/uploads/2026/05/20260512-NIPV-Stroomuitval-verwachtingen-en-voorbereidingen-in-Nederland.pdf">NIPV, Stroomuitval: verwachtingen en voorbereidingen in Nederland (mei 2026), blz. 13</a>, nagekeken op 12 december 2026.</p>
     <h3>Wat je doet</h3>
     <ol>
       <li>Zet een radio op batterijen of een opwindbare radio aan. Je regionale zender kan blijven uitzenden als stroom en internet wegvallen.</li>
@@ -186,7 +285,6 @@
       <li>Beperk je autoritten. De verkeerslichten kunnen uitvallen.</li>
       <li>Koken op een campinggaspit of barbecue doe je alleen buiten.</li>
     </ol>
-    <p class="bron">Bron: <a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a> (stappen 2 tot 6), <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a> (stap 1) en <a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a> (stap 7), nagekeken op 12 december 2026.</p>
   </section>
 
 
@@ -206,7 +304,7 @@
     <h2>Checklist noodpakket</h2>
     <p>Een noodpakket is voor de eerste 72 uur, dus drie dagen. Je stelt het zelf samen. Vink aan wat je al hebt, of print deze pagina en vink af met een pen.</p>
     <ul class="checklist">
-      <li><label><input type="checkbox"> Water: 3 liter per persoon per dag (NL). Het Crisiscentrum zegt 3 tot 10 liter (BE).</label></li>
+      <li><label><input type="checkbox"> Water: het Crisiscentrum zegt 3 tot 10 liter per persoon per dag (BE). In Nederland 3 liter (NL).</label></li>
       <li><label><input type="checkbox"> Lang houdbaar eten, zoals noten, groente in blik en gedroogd fruit, en een blikopener</label></li>
       <li><label><input type="checkbox"> Een radio op batterijen of een opwindbare radio</label></li>
       <li><label><input type="checkbox"> Een zaklamp met extra batterijen, of een opwindbare zaklamp</label></li>
@@ -225,7 +323,6 @@
     </ul>
     <p>Uitgebreider, per aflevering: <a href="lijsten/">de lijstjes uit de video's</a>.</p>
     <p>Alleen in België noemt het Crisiscentrum ook jodiumtabletten, die je bij de apotheek haalt. Neem ze alleen in als de overheid dat zegt.</p>
-    <p class="bron">Bron: <a href="https://www.denkvooruit.nl/documenten/2025/11/26/een-noodpakket-samenstellen">Denk Vooruit, een noodpakket samenstellen (NL)</a>, <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a> en <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a>, nagekeken op 12 december 2026.</p>
   </section>
 
 
@@ -243,7 +340,7 @@
     <h2>Als het langer duurt</h2>
 
     <h3>Water bewaren</h3>
-    <p>Reken in Nederland op 3 liter per persoon per dag, om te drinken en te koken. Voor twee personen en drie dagen zijn dat 9 flessen van 2 liter of 12 flessen van 1,5 liter. Het Belgische Crisiscentrum rekent op 3 tot 10 liter per persoon per dag: een volwassene drinkt 1,5 tot 2 liter, de rest is voor wassen, de wc en koken.</p>
+    <p>Het Belgische Crisiscentrum rekent op 3 tot 10 liter per persoon per dag: een volwassene drinkt 1,5 tot 2 liter, de rest is voor wassen, de wc en koken. Reken in Nederland op 3 liter per persoon per dag, om te drinken en te koken. Voor twee personen en drie dagen zijn dat 9 flessen van 2 liter of 12 flessen van 1,5 liter.</p>
     <p>Kraanwater bewaar je in een schone fles die goed dicht kan, op een koele, donkere plek.</p>
 
     <h3>Eten opbouwen en doordraaien</h3>
@@ -258,7 +355,6 @@
     <h3>Als de stroom terugkomt</h3>
     <p>Zet niet alle toestellen tegelijk aan. Controleer het eten in de koelkast en de diepvries, en gooi het weg als je twijfelt. Bleef de diepvries dicht, dan blijft het eten afhankelijk van de temperatuur 24 tot 36 uur bevroren.</p>
 
-    <p class="bron">Bron: <a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a>, <a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen">Denk Vooruit, stel je noodpakket samen (NL)</a>, <a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a> en <a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a>, nagekeken op 12 december 2026.</p>
   </section>
 
 
@@ -278,12 +374,11 @@
     <h2>Belangrijke nummers</h2>
     <p>Bij een grote stroomuitval kan bellen mislukken, ook naar 112. Schrijf de nummers op papier, bijvoorbeeld in je <a href="#draaiboek">contactdraaiboek</a>.</p>
     <table class="nummers">
-      <tr><th scope="row">Spoed (Nederland en België). In Nederland bij levensgevaar of heterdaad, in België voor brandweer of ambulance</th><td><a href="tel:112">112</a></td></tr>
+      <tr><th scope="row">Spoed (België en Nederland). In België voor brandweer of ambulance, in Nederland bij levensgevaar of heterdaad</th><td><a href="tel:112">112</a></td></tr>
       <tr><th scope="row">Dringende politiehulp (België)</th><td><a href="tel:101">101</a></td></tr>
       <tr><th scope="row">Politie, geen spoed (Nederland)</th><td><a href="tel:09008844">0900-8844</a></td></tr>
     </table>
     <p>Kun je zelf niet meer bellen, ook niet naar 112? Ga dan naar de dichtstbijzijnde brandweerkazerne voor hulp. Dat is het advies van de Veiligheidsregio Zuid-Limburg.</p>
-    <p class="bron">Bron: <a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/alarmnummer-112/wanneer-112-bellen">Rijksoverheid, wanneer 112 bellen (NL)</a> en <a href="https://www.vlaanderen.be/noodoproepen">Vlaanderen.be, noodoproepen (BE)</a>, nagekeken op 12 december 2026. Brandweerkazerne: <a href="https://www.zuidlimburgveilig.nl/blijf-72-uur-veilig-veel-gestelde-vragen">Veiligheidsregio Zuid-Limburg, blijf 72 uur veilig, veelgestelde vragen (NL)</a>, nagekeken op 14 december 2026.</p>
   </section>
 
 
@@ -313,6 +408,96 @@
     </ul>
   </section>
   EINDE VOORBEELD volg het kanaal -->
+  <section id="bronnen" class="bronnen">
+    <h2>Bronnen</h2>
+    <p>Alle tips en nummers op deze pagina komen van officiële bronnen. Per onderwerp staat erbij wanneer we ze nakeken.</p>
+
+    <h3>Contactdraaiboek</h3>
+    <ul>
+      <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-plan/een-plan-bij-je-thuis">Nationaal Crisiscentrum, een plan bij je thuis (BE)</a></li>
+      <li><a href="https://www.denkvooruit.nl/informatieboekje">Denk Vooruit, informatieboekje (Rijksoverheid, NL)</a></li>
+      <li><a href="https://www.denkvooruit.nl/bereid-je-voor/noodplan">Denk Vooruit, maak een noodplan (NL)</a> (nagekeken op 14 december 2026)</li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 12 december 2026, tenzij anders vermeld.</p>
+
+    <h3>Laat je waarschuwen</h3>
+    <ul>
+      <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/informeer-je/be-alert-waarschuwingen-op-je-telefoon">Nationaal Crisiscentrum, BE-Alert: waarschuwingen op je telefoon (BE)</a></li>
+      <li><a href="https://www.be-alert.be/nl/wat-be-alert">BE-Alert, wat is BE-Alert (BE)</a></li>
+      <li><a href="https://klaarvoorelkaar.be/">Klaar voor elkaar, Dienst Noodplanning en Crisisbeheer Limburg (BE)</a></li>
+      <li><a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-is-nl-alert">Rijksoverheid, wat is NL-Alert (NL)</a></li>
+      <li><a href="https://apps.apple.com/nl/app/nl-alert/id6443585319">Politie, NL-Alert-app in de App Store (NL)</a></li>
+      <li><a href="https://www.gemeentemaastricht.nl/veiligheid/blijf-72-uur-veilig">Gemeente Maastricht, blijf 72 uur veilig (NL)</a></li>
+      <li><a href="https://www.zuidlimburgveilig.nl/">Veiligheidsregio Zuid-Limburg (NL)</a></li>
+      <li><a href="https://www.vrzl.nl/rampenzender">Veiligheidsregio Zuid-Limburg, rampenzender (NL)</a></li>
+      <li><a href="https://www.zuidlimburgveilig.nl/blijf-72-uur-veilig-veel-gestelde-vragen">Veiligheidsregio Zuid-Limburg, veelgestelde vragen (NL)</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 14 december 2026.</p>
+
+    <h3>Communicatie België</h3>
+    <ul>
+      <li><a href="https://crisiscentrum.be/sites/default/files/documents/files/WEB-Brochure%20Samen%20voorbereid-NL.pdf">Nationaal Crisiscentrum, Samen voorbereid, praktische gids</a></li>
+      <li><a href="https://www.vrt.be/nl/ons-aanbod/fm-antenne">VRT, FM-antenne</a></li>
+      <li><a href="https://www.rtbf.be/article/petit-rappel-des-frequences-pour-ecouter-vivacite-partout-10177954">RTBF, frequenties VivaCité</a></li>
+      <li><a href="https://u.brf.be/produkte/empfang/">BRF, Empfang</a></li>
+      <li><a href="https://112.be/nl/app">112.be, mobiele applicatie</a></li>
+      <li><a href="https://112.be/en/who-and-how-call">112.be, wie en hoe bellen</a></li>
+      <li><a href="https://www.vlaanderen.be/noodoproepen">Vlaanderen.be, noodoproepen</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 20 december 2026.</p>
+
+    <h3>Communicatie Nederland</h3>
+    <ul>
+      <li><a href="https://www.denkvooruit.nl/bereid-je-voor/zo-krijg-je-een-waarschuwing/radio">Denk Vooruit, radio</a></li>
+      <li><a href="https://www.nporadio1.nl/frequenties">NPO Radio 1, frequenties</a></li>
+      <li><a href="https://www.kerkrade.nl/noodsituatie">Gemeente Kerkrade, blijf 72 uur veilig bij noodsituaties</a></li>
+      <li><a href="https://vng.nl/nieuws/landelijke-pilot-noodsteunpunten-van-start">VNG, landelijke pilot noodsteunpunten van start</a></li>
+      <li><a href="https://www.nederlandveilig.nl/noodnummers">Nederland Veilig, noodnummers</a></li>
+      <li><a href="https://www.rijksoverheid.nl/documenten/videos/2025/11/12/geen-stroom-ngt">Rijksoverheid, geen stroom</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 20 december 2026.</p>
+
+    <h3>Communicatie, algemeen</h3>
+    <ul>
+      <li><a href="https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf">Land Berlijn, rapport van de expertcommissie (2026), over de gsm-masten</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 20 december 2026.</p>
+
+    <h3>De eerste uren</h3>
+    <ul>
+      <li><a href="https://nipv.nl/wp-content/uploads/2026/05/20260512-NIPV-Stroomuitval-verwachtingen-en-voorbereidingen-in-Nederland.pdf">NIPV, Stroomuitval: verwachtingen en voorbereidingen in Nederland (mei 2026), blz. 13</a></li>
+      <li><a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a> (wat je doet, stappen 2 tot 6)</li>
+      <li><a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a> (stap 1)</li>
+      <li><a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a> (stap 7)</li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 12 december 2026.</p>
+
+    <h3>Checklist noodpakket</h3>
+    <ul>
+      <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a></li>
+      <li><a href="https://www.denkvooruit.nl/documenten/2025/11/26/een-noodpakket-samenstellen">Denk Vooruit, een noodpakket samenstellen (NL)</a></li>
+      <li><a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket">Rijksoverheid, wat zit er in een noodpakket (NL)</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 12 december 2026.</p>
+
+    <h3>Als het langer duurt</h3>
+    <ul>
+      <li><a href="https://crisiscentrum.be/nl/wat-kan-jij-doen/maak-een-noodpakket/een-noodpakket-bij-je-thuis">Nationaal Crisiscentrum, een noodpakket bij je thuis (BE)</a></li>
+      <li><a href="https://crisiscentrum.be/nl/risicos-belgie/maatschappelijke-risicos/verstoring-van-elektriciteit">Nationaal Crisiscentrum, verstoring van elektriciteit (BE)</a></li>
+      <li><a href="https://www.voedingscentrum.nl/nl/service/vraag-en-antwoord/boodschappen-doen/moet-ik-een-noodpakket-met-eten-en-drinken-in-huis-hebben.aspx">Voedingscentrum, noodpakket met eten en drinken (NL)</a></li>
+      <li><a href="https://www.denkvooruit.nl/bereid-je-voor/stel-je-noodpakket-samen">Denk Vooruit, stel je noodpakket samen (NL)</a></li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 12 december 2026.</p>
+
+    <h3>Belangrijke nummers</h3>
+    <ul>
+      <li><a href="https://www.vlaanderen.be/noodoproepen">Vlaanderen.be, noodoproepen (BE)</a></li>
+      <li><a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/alarmnummer-112/wanneer-112-bellen">Rijksoverheid, wanneer 112 bellen (NL)</a></li>
+      <li><a href="https://www.zuidlimburgveilig.nl/blijf-72-uur-veilig-veel-gestelde-vragen">Veiligheidsregio Zuid-Limburg, blijf 72 uur veilig, veelgestelde vragen (NL)</a> (brandweerkazerne, nagekeken op 14 december 2026)</li>
+    </ul>
+    <p class="nagekeken">Nagekeken op 12 december 2026, tenzij anders vermeld.</p>
+  </section>
+
   <section id="volg" class="volg">
     <h2>Volg het kanaal</h2>
     <ul>

@@ -23,9 +23,12 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `beelden/` | voorbeeldbeelden van video's (jpg, 640 x 360, hoogstens 40 kB) |
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
 | `lijsten/index.html` | lijstjes per aflevering (afvinken of printen); groeit met elke aflevering, uitleg bovenaan in het bestand |
-| `draaiboek/index.html` | het contactdraaiboek om online in te vullen (zonder JavaScript), met de downloads |
-| `draaiboek/contactdraaiboek.pdf` | het contactdraaiboek om te printen (A4) |
-| `draaiboek/contactdraaiboek.png` | het contactdraaiboek als afbeelding om te delen |
+| `draaiboek/index.html` | het grote contactdraaiboek om online in te vullen, met de downloads |
+| `draaiboek/draaiboek.js` | alleen de knoppen: vakken erbij, weghalen, bewaren op dit toestel; zonder dit bestand blijft alles invulbaar |
+| `draaiboek/app.webmanifest`, `sw.js`, `app-*.png` | het draaiboek als app op de gsm, ook zonder internet |
+| `draaiboek/contactdraaiboek-groot.pdf` | het grote draaiboek, leeg, om met pen in te vullen |
+| `draaiboek/contactdraaiboek.pdf` | de korte versie om te printen (A4, uit aflevering 1) |
+| `draaiboek/contactdraaiboek.png` | de korte versie als afbeelding om te delen |
 
 ## Vaste link: contactdraaiboek
 
@@ -33,7 +36,7 @@ In aflevering 1 belooft Marcel dat het contactdraaiboek hier te downloaden is. D
 
 https://arkamemo.be/dagen-zonder-stroom/draaiboek/
 
-Het draaiboek bestaat in drie versies die er hetzelfde uitzien: online invullen (`draaiboek/index.html`), pdf en afbeelding. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek". Verander je het draaiboek, pas dan alle drie de versies aan.
+Sinds 24 december 2026 (wens van Marcel) zijn er twee draaiboeken. De korte versie van één A4 volgt het officiële advies en staat er als pdf en afbeelding, zoals in aflevering 1. De grote versie is online in te vullen (`draaiboek/index.html`) en heeft een lege pdf (`contactdraaiboek-groot.pdf`): meer personen, plek 1 tot 3, elke dag samenkomen en ophalen per dag. Verander je `index.html`, maak die lege pdf dan opnieuw met Afdrukken in Chrome. Online staat alleen dag 1 klaar en zet je er dagen bij (wens van Marcel); zet voor de lege pdf eerst alles op 4 dagen, 3 ritten per dag en 6 namen, want op papier is er geen knop. Bewaren gebeurt alleen als de bezoeker dat aanvinkt, en alleen in de eigen browser (localStorage, `dzs-draaiboek-1`). De knop "Stuur als pdf" maakt op het toestel zelf een leesbare pdf van wat ingevuld is. "Stuur een link" zet de gegevens achter het `#` in de link; dat deel gaat nooit naar de server. Verander de volgorde van de velden niet zomaar: bewaarde draaiboeken en oude links lezen op volgorde. Op het draaiboek zelf staan geen bronnen; die staan op de hoofdpagina bij het vak "Je contactdraaiboek".
 
 Verplaats of hernoem de map `draaiboek/` en de bestanden `contactdraaiboek.pdf` en `contactdraaiboek.png` nooit, anders werkt de link in de video niet meer. Een nieuwe versie van het draaiboek zet je onder dezelfde naam in de plaats van de oude.
 
@@ -74,7 +77,7 @@ Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tusse
 - Kijk elk telefoonnummer na bij de dienst zelf. Zet erbij voor welk land of gebied het geldt.
 - Laat Marcel elk advies en elk nummer nalezen voordat het online komt.
 - Verzin niets: geen tips, links, aantallen of data zonder bron.
-- Houd de pagina licht. Geen JavaScript, geen lettertypes, niets van andere sites. Mensen openen ze misschien met zwak bereik. De tekst moet ook zonder beelden volledig zijn.
+- Houd de pagina licht. Geen JavaScript (enige uitzondering: `draaiboek/draaiboek.js`), geen lettertypes, niets van andere sites. Mensen openen ze misschien met zwak bereik. De tekst moet ook zonder beelden volledig zijn.
 - Video's zijn een gewone link met een voorbeeldbeeld. Geen ingesloten speler, want die plaatst cookies van derden. Video's staan op volgorde: aflevering 1 bovenaan, een nieuwe aflevering komt onderaan (wens van Marcel, 14 december 2026).
 - Nederlands, zonder emoji.
 

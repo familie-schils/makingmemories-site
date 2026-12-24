@@ -34,6 +34,8 @@
     vinkjes:'Please tick both boxes.',
     voornaam:'Please fill in your first name.',
     vinkje:'Please tick the box about the terms.',
+    controle:'One moment, we are first checking that ordering is possible. Please try again in a moment.',
+    klaar:'Ready, you can now place your order.',
     klaarzetten:'One moment, we are setting up your party…',
     wachten:'One moment, we are taking you to the payment page…',
     mislukt:'Ordering did not work. Please try again later, or email info@arkamemo.be.',
@@ -51,6 +53,8 @@
     vinkjes:'Vink beide vakjes aan.',
     voornaam:'Vul je voornaam in.',
     vinkje:'Vink het vakje van de voorwaarden aan.',
+    controle:'Een ogenblik, we controleren eerst of kopen kan. Probeer zo opnieuw.',
+    klaar:'Klaar, je kunt nu bestellen.',
     klaarzetten:'Even geduld, we maken je feest klaar…',
     wachten:'Even geduld, we brengen je naar de betaalpagina…',
     mislukt:'Bestellen lukte niet. Probeer het later opnieuw, of mail info@arkamemo.be.',
@@ -106,9 +110,25 @@
   function toon(sleutelNaam,aan){
     Array.prototype.forEach.call(document.querySelectorAll('[data-koop="'+sleutelNaam+'"]'),function(e){e.hidden=!aan;});
   }
+  // De pagina start in de normale staat (prijzen, pakketten en knoppen zichtbaar, gratis tot en met 1 januari 2027) zodat niemand
+  // op de server hoeft te wachten. Pas een echt antwoord van de server wisselt dat. De html-klassen js, koop-dicht en gratis
+  // sturen de eerste weergave (zie de stijl en het kleine script in de head); hier houden we ze gelijk met de staat.
+  var STANDAARD_GRATIS_TOT='2027-01-01';
+  var WACHT_MS=8000; // Langer wachten dan 8 s op de status: dan melden we dat kopen nu niet lukt. Een snelle verbinding antwoordt
+                     // in minder dan 1 s en een trage gsm in 2 tot 4 s; 8 s is ruim genoeg om geen vals alarm te geven en kort
+                     // genoeg om niemand eindeloos te laten wachten.
+  var verkoop='wacht'; // wacht (nog geen antwoord), open of dicht
+  function toonStaat(s){
+    var h=document.documentElement;
+    h.classList.add('js');
+    h.classList.toggle('koop-dicht',s==='dicht');
+    toon('dicht',s==='dicht');toon('open',s==='open'||s==='wacht');
+    if(s==='dicht')Array.prototype.forEach.call(document.querySelectorAll('[data-gratis]'),function(e){e.hidden=true;});
+  }
 
   // Gratis of betaald. gratisTot is leeg zolang het gratis pad niet openstaat.
-  var modus='betaald', gratisTot='', vanaf='', tot='', pakketten=null;
+  var modus='betaald', gratisTot='', vanaf='', tot='', pakketten=null, eigenKeuze=false;
+  var STANDAARD_PAKKETTEN=[{pakket:'klein'},{pakket:'midden'},{pakket:'groot'}]; // alleen om de pakketten te tonen tot het antwoord er is
   function bedrag(p){p=String(p);return engels?p:p.replace('.',',');}
   function gekozen(){var r=form.querySelector('input[name=pakket]:checked');return r?r.value:'klein';}
   // Prijs op de knop en in de voetnoot volgt het gekozen pakket.
@@ -116,10 +136,17 @@
     if(!pakketten)return;
     var k=gekozen(), p=null;
     for(var i=0;i<pakketten.length;i++)if(pakketten[i].pakket===k)p=pakketten[i];
-    if(p)Array.prototype.forEach.call(document.querySelectorAll('[data-koopprijs]'),function(e){e.textContent=bedrag(p.prijs);});
+    if(p&&p.prijs!=null)Array.prototype.forEach.call(document.querySelectorAll('[data-koopprijs]'),function(e){e.textContent=bedrag(p.prijs);});
   }
   Array.prototype.forEach.call(form.querySelectorAll('input[name=pakket]'),function(r){r.addEventListener('change',toonPrijs);});
-  function vandaag(){var nu=new Date();return nu.getFullYear()+'-'+('0'+(nu.getMonth()+1)).slice(-2)+'-'+('0'+nu.getDate()).slice(-2);}
+  // De datum van vandaag in Belgische tijd.
+  function vandaag(){
+    try{
+      var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      if(/^\d{4}-\d\d-\d\d$/.test(s))return s;
+    }catch(e){}
+    var nu=new Date();return nu.getFullYear()+'-'+('0'+(nu.getMonth()+1)).slice(-2)+'-'+('0'+nu.getDate()).slice(-2);
+  }
   function grenzen(){
     var v=vandaag(), min=modus==='gratis'||!vanaf||vanaf<v?v:vanaf, max=modus==='gratis'?gratisTot:tot;
     form.begin_datum.min=form.eind_datum.min=min;
@@ -129,11 +156,13 @@
     modus=m;
     form.querySelector('input[name=soort_feest][value='+m+']').checked=true;
     Array.prototype.forEach.call(document.querySelectorAll('[data-modus]'),function(e){e.hidden=e.getAttribute('data-modus')!==m||(e.hasAttribute('data-pakketten')&&!pakketten);});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pakketten]:not([data-modus])'),function(e){e.hidden=!pakketten;});
     grenzen();
   }
   // Zelf gekozen: een datum die niet bij de keuze past, wordt gewist. Met pakketten past elke datum bij betaald.
   function kies(m){
     if(!gratisTot)return;
+    eigenKeuze=true;
     var d=form.begin_datum.value;
     if(d&&(m==='gratis'?d>gratisTot:(!pakketten&&d<=gratisTot))){form.begin_datum.value='';form.eind_datum.value='';form.eind_uur.value='';zelfGekozen=false;duurRegel.textContent='';}
     zetModus(m);
@@ -176,6 +205,7 @@
   ['begin_datum','begin_uur'].forEach(function(n){form[n].addEventListener('change',stelVoor);});
   ['eind_datum','eind_uur'].forEach(function(n){form[n].addEventListener('change',function(){zelfGekozen=true;duur();});});
 
+  var wachtOpStatus=false;
   function fout(veld,tekst){meld(tekst,'err');veld.focus();}
   function eersteLege(namen){
     for(var i=0;i<namen.length;i++){if(!form[namen[i]].value.trim())return form[namen[i]];}
@@ -183,6 +213,8 @@
   }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
+    // Zolang de verkoopstatus niet binnen is, versturen we niets (prijs en gratis of betaald kunnen nog wijzigen). Wat al is ingevuld, blijft staan.
+    if(verkoop==='wacht'){wachtOpStatus=true;return meld(t.controle);}
     var leeg;
     if(!form.feestnaam.value.trim())return fout(form.feestnaam,t.feest);
     if((leeg=eersteLege(['begin_datum','begin_uur','eind_datum','eind_uur'])))return fout(leeg,t.tijden);
@@ -217,18 +249,52 @@
       }
       knop.disabled=false;
       meld(d.fout?vertaal(d.fout):t.mislukt,'err');
-      if(d.reden==='uit')toon('open',false),toon('dicht',true);
+      if(d.reden==='uit'){verkoop='dicht';toonStaat('dicht');}
     })
     .catch(function(){knop.disabled=false;meld(t.verbinding,'err');});
   });
   // Terug van de betaalpagina met de terugknop: de knop weer vrijgeven.
   window.addEventListener('pageshow',function(e){if(e.persisted){knop.disabled=false;meld('');}});
 
-  // Staat de verkoop open? Zo niet (of lukt het vragen niet), dan blijft de tegel op "binnenkort".
-  fetch(adres,{headers:{'apikey':sleutel}})
-  .then(function(r){return r.ok?r.json():null;})
-  .then(function(a){
-    if(!a||a.open!==true)return;
+  // Gratis aanbod aan of uit: de html-klasse, de gratis-knoppen en welke knop in de kop de lichte is.
+  function gratisPas(){
+    var aan=!!gratisTot;
+    document.documentElement.classList.toggle('gratis',aan);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gratis]'),function(e){e.hidden=!aan||e.getAttribute('data-gratis')!=='aan';});
+    var betaald=document.querySelector('.intro [data-kies=betaald]');
+    if(betaald)betaald.classList.toggle('licht',aan);
+    var aanvraag=document.querySelector('.intro [data-ben]');
+    if(aanvraag)aanvraag.classList.toggle('licht',!aan);
+  }
+  // De gratis-datum in de teksten volgt het antwoord van de server (a.gratis_tot), zodat de pagina nooit iets anders belooft dan
+  // wat de server toelaat. Zonder antwoord blijft de datum uit de html staan.
+  var MAANDEN=engels?['January','February','March','April','May','June','July','August','September','October','November','December']
+    :['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  function zetGratisDatum(iso){
+    var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||'');
+    if(!m)return;
+    var dag=String(Number(m[3])), maand=MAANDEN[Number(m[2])-1];
+    if(!maand)return;
+    var vorm={kort:dag+'\u00a0'+maand,lang:dag+' '+maand+' '+m[1],num:m[3]+'-'+m[2]+'-'+m[1]};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gt]'),function(e){var v=vorm[e.getAttribute('data-gt')];if(v)e.textContent=v;});
+  }
+  function naarKopen(){if(location.hash==='#kopen'){var k=document.getElementById('kopen');if(k&&!k.hidden)k.scrollIntoView();}}
+
+  // Beginstaat, meteen en zonder server: de datum in Belgische tijd bepaalt of het gratis aanbod er nog is.
+  pakketten=STANDAARD_PAKKETTEN;
+  gratisTot=vandaag()<=STANDAARD_GRATIS_TOT?STANDAARD_GRATIS_TOT:'';
+  toonStaat('wacht');
+  gratisPas();
+  zetModus(gratisTot?'gratis':'betaald');
+  naarKopen();
+
+  function dicht(){
+    if(verkoop==='open')return;
+    verkoop='dicht';toonStaat('dicht');
+  }
+  // Het antwoord van de server is de baas.
+  function verwerk(a){
+    if(!a||a.open!==true){verkoop='dicht';toonStaat('dicht');return;}
     var prijs=String(a.prijs||'4.95');
     prijs=engels?prijs:prijs.replace('.',',');
     Array.prototype.forEach.call(document.querySelectorAll('[data-prijs],[data-koopprijs]'),function(e){e.textContent=prijs;});
@@ -241,24 +307,39 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-pakket-prijs="'+p.pakket+'"]'),function(e){e.textContent=bedrag(p.prijs);});
         Array.prototype.forEach.call(document.querySelectorAll('[data-pakket-gasten="'+p.pakket+'"]'),function(e){e.textContent=p.gasten;});
       });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-pakketten]'),function(e){e.hidden=false;});
       toonPrijs();
-    }
+    }else pakketten=null;
     gratisTot=a.gratis_tot&&a.gratis_tot>=vandaag()?a.gratis_tot:'';
-    toon('dicht',false);toon('open',true);
-    if(gratisTot){
-      // Gratis: de site noemt 30 gasten (besluit Marcel 1-12); de database laat bewust 50 toe, dus a.gratis_gasten niet tonen.
-      Array.prototype.forEach.call(document.querySelectorAll('[data-gratis]'),function(e){e.hidden=e.getAttribute('data-gratis')!=='aan';});
-      document.querySelector('.intro [data-kies=betaald]').classList.add('licht');
-      // Wie al een datum invulde, houdt die.
-      var d=form.begin_datum.value;
-      zetModus(d&&d>gratisTot?'betaald':'gratis');
-    }else{
-      grenzen();
-      var aanvraag=document.querySelector('.intro [data-ben]');
-      if(aanvraag)aanvraag.classList.add('licht');
-    }
-    if(location.hash==='#kopen')document.getElementById('kopen').scrollIntoView();
-  })
-  .catch(function(){});
+    zetGratisDatum(a.gratis_tot);
+    verkoop='open';
+    toonStaat('open');
+    gratisPas();
+    // Gratis: de site noemt 30 gasten (besluit Marcel 1-12); de database laat bewust 50 toe, dus a.gratis_gasten niet tonen.
+    // Wie al een datum invulde of zelf koos, houdt dat.
+    var d=form.begin_datum.value, doel;
+    if(!gratisTot||(d&&d>gratisTot))doel='betaald';
+    else doel=eigenKeuze?modus:'gratis';
+    zetModus(doel);
+    if(wachtOpStatus){wachtOpStatus=false;meld(t.klaar);}
+    naarKopen();
+  }
+
+  // De vraag naar de verkoopstatus. De pagina heeft de vraag al in de head gestart (window.feestVraag); zonder dat (oudere html) vragen we ze hier.
+  var vroeg=window.feestVraag, begin=vroeg&&vroeg.t?vroeg.t:Date.now();
+  function haal(){
+    return fetch(adres,{headers:{'apikey':sleutel}})
+      .then(function(r){return r.ok?r.json():null;})
+      .catch(function(){return null;});
+  }
+  function vraag(poging){
+    var p=poging===0&&vroeg&&vroeg.p?vroeg.p:haal();
+    p.then(function(a){
+      if(a)return verwerk(a); // ook een laat antwoord telt: het herstelt een melding die na de wachttijd kwam
+      // Mislukt: één nieuwe poging als er nog tijd is, anders is kopen nu niet mogelijk.
+      if(poging===0&&Date.now()-begin<WACHT_MS-2000)setTimeout(function(){vraag(1);},800);
+      else dicht();
+    });
+  }
+  setTimeout(dicht,Math.max(0,WACHT_MS-(Date.now()-begin)));
+  vraag(0);
 })();
