@@ -51,6 +51,10 @@ Geldt voor de muziekpagina (`index.html`), de tabs (`tabs/`) en meespelen (`tabs
 - Een link naar een bepaalde taal: zet `?lang=nl` achter het adres, bijvoorbeeld `https://arkamemo.be/unplugged-hearts/tabs/?lang=nl`. Zonder `?lang=` krijgt een bezoeker zijn vorige keuze, anders Engels. De keuze geldt voor alle pagina's.
 - De peiling op de tabs bewaart de Nederlandse waarde uit `data-stem`, en de namen voor GoatCounter blijven Nederlands, zodat de tellingen doorlopen. Vertaal die niet.
 
+## Versienummer
+
+Browsers bewaren `style.css`, `teksten.js` en `taal.js` tot 4 uur. Daarom staat er in de pagina's een versienummer achter, zoals `teksten.js?v=20261224`. Wijzig je een van die drie bestanden, zet dan op alle drie de pagina's (`index.html`, `tabs/index.html`, `tabs/meespelen/index.html`) de datum van vandaag als nieuw nummer, overal hetzelfde. Twee wijzigingen op één dag: zet er een letter achter, zoals `20261224b`. Vergeet je dit, dan zien bezoekers een tijdje de nieuwe pagina met de oude opmaak of teksten.
+
 ## Vindbaar maken
 
 Zolang de pagina leeg is, staat ze op `noindex` en niet in de sitemap. Staat er minstens één echt nummer of één echte video op en is Marcel akkoord, doe dan in één pull request:
