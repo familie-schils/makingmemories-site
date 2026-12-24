@@ -255,6 +255,11 @@ footer p{margin:0}
 .blad ::placeholder{color:#6b7686;opacity:1}
 .blad .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .blad .kaart{position:relative}
+/* Een heel telefoonnummer met landcode moet altijd passen: is er te weinig plaats, dan 1 vak per rij. */
+.blad .twee[data-lijst]{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.blad .kaart{padding-left:.7rem;padding-right:.6rem}
+.blad .veld:has(input[type=tel]){flex-wrap:wrap;row-gap:0}
+.blad input[type=tel]{flex:1 1 13em;padding-right:0}
 .blad .tussen{margin:1rem 0 .4rem}
 .blad .tussen .s{font-weight:400;margin-left:.3rem}
 .blad .knoppen{margin-top:.6rem}
@@ -280,6 +285,8 @@ footer p{margin:0}
   .blad .vast112{margin-left:0}
   .blad input,.blad textarea{font-size:1rem;min-height:2.4rem}
   .invultabel.groot tr{position:relative}
+  .invultabel.groot [data-lijst=hulp] td:nth-child(4){flex-wrap:wrap}
+  .invultabel.groot [data-lijst=hulp] td:nth-child(4) textarea{flex:1 1 13em}
   .invultabel.groot tbody th{display:block;border:0;padding-bottom:0}
   .invultabel.groot textarea,.invultabel.groot input{border-bottom:1px solid #9AA3AF}
   .invultabel.groot td.weg-cel{position:absolute;top:.2rem;right:.2rem;width:auto}
@@ -303,4 +310,5 @@ footer p{margin:0}
   .blad .kaart>.weg+.veld{padding-right:0}
   .blad .kaart .ruim{min-height:9rem}
   .blad .stap3{break-inside:avoid}
+  .blad .twee[data-lijst]{grid-template-columns:1fr 1fr}
 }
