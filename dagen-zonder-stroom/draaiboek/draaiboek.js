@@ -1,5 +1,5 @@
 // Contactdraaiboek: vakken erbij zetten, weghalen en (alleen als je dat aanvinkt) bewaren op dit toestel.
-// Er wordt niets verstuurd, behalve als je zelf op Doorsturen klikt. Zonder dit bestand blijft het draaiboek gewoon invulbaar en afdrukbaar.
+// Er wordt niets verstuurd, behalve als je zelf op een van de knoppen Stuur klikt. Zonder dit bestand blijft het draaiboek gewoon invulbaar en afdrukbaar.
 (() => {
   const blad = document.getElementById('blad'), SLEUTEL = 'dzs-draaiboek-1';
   const $ = id => document.getElementById(id);
@@ -75,9 +75,9 @@
   });
   // Meenemen naar een ander toestel: een bestand dat de bezoeker zelf bewaart en weer opent.
   $('uit').addEventListener('click', () => {
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ draaiboek: lees(blad) })], { type: 'application/json' })), download: 'ons-contactdraaiboek.json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ draaiboek: lees(blad) })], { type: 'application/json' })), download: 'reservekopie-draaiboek.json' });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    stand('Bestand gemaakt. Met "Bestand openen" zet je alles er weer in, ook op een ander toestel.');
+    stand('Reservekopie gemaakt. Alleen deze pagina kan hem lezen, met "Reservekopie terugzetten". Wil je het aan iemand geven, stuur dan de pdf.');
   });
   $('in').addEventListener('click', () => $('kies').click());
   $('kies').addEventListener('change', async () => {
@@ -86,7 +86,7 @@
       const d = JSON.parse(await f.text()).draaiboek; if (!Array.isArray(d.v)) throw 0;
       if (gevuld(blad) && !confirm('Wat je nu ingevuld hebt, wordt vervangen. Doorgaan?')) return;
       zet(blad, d); suggesties(); bewaar(); stand('Je draaiboek staat er weer in.');
-    } catch (e) { stand('Dit is geen bestand van het contactdraaiboek.'); }
+    } catch (e) { stand('Dit is geen reservekopie van het contactdraaiboek.'); }
     finally { $('kies').value = ''; }
   });
 
@@ -108,16 +108,97 @@
       if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return;
       zet(blad, d); suggesties(); bewaar();
       stand($('bewaar').checked ? 'Het doorgestuurde draaiboek staat erin en is bewaard.' : 'Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
-    } catch (e) { stand('Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen.'); }
+    } catch (e) { const t = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.'; stand(t); alert(t); }
   };
+  const gsm = matchMedia('(pointer: coarse)').matches;
   $('deel').addEventListener('click', async () => {
-    if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het doorsturen.');
-    if (!confirm('In deze link staan de namen, adressen en nummers die je ingevuld hebt. Stuur hem alleen naar mensen die je vertrouwt.')) return;
+    if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het sturen.');
     try {
-      const url = await naarLink(lees(blad));
-      if (navigator.share) await navigator.share({ title: 'Ons contactdraaiboek', text: 'Ons contactdraaiboek voor als de stroom uitvalt:', url });
-      else { await navigator.clipboard.writeText(url); stand('De link is gekopieerd. Plak hem in WhatsApp of in een mail.'); }
-    } catch (e) { if (e.name !== 'AbortError') stand('Doorsturen lukt niet in deze browser. Gebruik "Bewaar als bestand" en stuur dat bestand door.'); }
+      // De link staat in de tekst: sommige apps laten bij een los adres het stuk achter het # weg.
+      const tekst = 'Ons contactdraaiboek, om verder in te vullen:\n' + await naarLink(lees(blad));
+      if (gsm && navigator.share) { await navigator.share({ text: tekst }); stand('Klaar. Stuur altijd de link van deze knop, niet het adres van de pagina: dat is leeg.'); }
+      else { await navigator.clipboard.writeText(tekst); stand('De link is gekopieerd. Plak hem in WhatsApp of in een mail.'); }
+    } catch (e) { if (e.name !== 'AbortError') stand('De link sturen lukt niet in deze browser. Stuur een pdf.'); }
+  });
+
+  // Het ingevulde draaiboek als pdf, op het toestel zelf gemaakt. Alleen wat ingevuld is, komt erin.
+  const pdf = () => {
+    const B = '278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+    const X = { '€': 128, '…': 133, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, 'Š': 138, 'š': 154, 'Ž': 142, 'ž': 158, 'Œ': 140, 'œ': 156 };
+    const kaal = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ŁłĐđıĦħ]/g, c => 'LlDdiHh'['ŁłĐđıĦħ'.indexOf(c)]);
+    const code = t => [...t.normalize('NFC')].flatMap(c => { const n = c.codePointAt(0); if ((n > 31 && n < 127) || (n > 159 && n < 256)) return n; if (X[c]) return X[c]; const k = kaal(c); return k.length === 1 && k < '\x7f' && k > '\x1f' ? k.charCodeAt(0) : n > 0xffff || n === 0xfe0f || n === 0x200d ? [] : 63; });
+    const breed = (t, g, vet) => [...kaal(t)].reduce((s, c) => s + (B[c.charCodeAt(0) - 32] || 600), 0) * g * (vet ? 1.08 : 1) / 1000;
+    const L = 40, R = 555, bladen = []; let y, o;
+    const nieuw = () => { o = []; bladen.push(o); y = 800; };
+    const kleur = k => o.push(k + ' rg');
+    const tekst = (t, x, yy, g, vet) => o.push('BT /' + (vet ? 'V' : 'N') + ' ' + g + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td <' + code(t).map(n => n.toString(16).padStart(2, '0')).join('') + '> Tj ET');
+    const lijn = (x1, x2, yy, d, k) => o.push(k + ' RG ' + d + ' w ' + x1 + ' ' + yy.toFixed(1) + ' m ' + x2 + ' ' + yy.toFixed(1) + ' l S');
+    const breek = (t, w, g, vet) => t.split('\n').flatMap(al => {
+      const uit = []; let r = '';
+      for (let woord of al.trim().split(/\s+/)) {
+        if (r && breed(r + ' ' + woord, g, vet) > w) { uit.push(r); r = ''; }
+        while (breed(woord, g, vet) > w) { let n = woord.length; while (n > 1 && breed(woord.slice(0, n), g, vet) > w) n--; uit.push(woord.slice(0, n)); woord = woord.slice(n); }
+        r = r ? r + ' ' + woord : woord;
+      }
+      return [...uit, r];
+    });
+    const NACHT = '0.06 0.11 0.18', GRIJS = '0.23 0.27 0.35';
+    const ruimte = h => { if (y - h < 50) nieuw(); };
+    const kop = (nr, t) => { ruimte(75); y -= 26; kleur('1 0.69 0.13'); o.push(L + ' ' + (y - 4) + ' 18 18 re f'); kleur(NACHT); tekst(String(nr), L + 5.5, y + 1, 12, 1); tekst(t, L + 26, y, 15, 1); y -= 10; };
+    const sub = t => { ruimte(55); y -= 16; kleur(NACHT); tekst(t, L, y, 11, 1); y -= 2; };
+    const regel = (naam, t) => { if (!t) return; const w = breed(naam, 11, 1) + 8, rs = breek(t, R - L - w, 11); ruimte(rs.length * 14 + 6); y -= 5; rs.forEach((x, i) => { y -= 14; kleur(NACHT); if (!i) tekst(naam, L, y, 11, 1); tekst(x, L + w, y, 11); }); };
+    const tabel = (koppen, br, rs) => {
+      const som = br.reduce((a, b) => a + b), xs = []; let x = L; const ws = br.map(b => { xs.push(x); const w = b / som * (R - L); x += w; return w - 8; });
+      const top = () => { y -= 14; kleur(GRIJS); koppen.forEach((k, i) => tekst(k, xs[i], y, 9, 1)); y -= 5; lijn(L, R, y, 1.2, NACHT); };
+      ruimte(45); top();
+      for (const r of rs) {
+        const cel = r.map((c, i) => breek(c, ws[i], 11, !i)), h = Math.max(...cel.map(c => c.length)) * 14 + 8;
+        if (y - h < 50) { nieuw(); top(); }
+        cel.forEach((c, i) => { kleur(NACHT); c.forEach((t, n) => tekst(t, xs[i], y - 15 - n * 14, 11, !i)); }); y -= h; lijn(L, R, y, .5, '0.6 0.64 0.69');
+      }
+    };
+    const lijst = (l, w = blad) => w.querySelector('[data-lijst="' + l + '"]');
+    const w = r => velden(r).map(v => v.value.trim());
+    const vol = l => rijen(l).filter(gevuld).map(w);
+    const dag = l => rijen(l).map((r, i) => [i + 1, r]).filter(([, r]) => gevuld(r));
+
+    nieuw(); const [op, uur, plek, anders] = w(blad);
+    kleur(NACHT); y -= 10; tekst('Ons contactdraaiboek', L, y, 24, 1); y -= 18; tekst('Wie doet wat als de stroom (en de telefoon) uitvalt', L, y, 12);
+    if (op) tekst('Ingevuld op ' + op, R - breed('Ingevuld op ' + op, 10), y, 10);
+    y -= 10; lijn(L, R, y, 3, '1 0.69 0.13');
+    const P = ['Naam', 'Wie is dat', 'Telefoon', 'Adres'], PB = [22, 20, 24, 34];
+    const dicht = vol(lijst('dichtbij')), ver = vol(lijst('ver'));
+    if (dicht.length || ver.length) { kop(1, 'Met wie houden we contact?'); if (dicht.length) { sub('Dichtbij'); tabel(P, PB, dicht); } if (ver.length) { sub('Verder weg'); tabel(P, PB, ver); } }
+    const pl = dag(lijst('plekken')).map(([n, r]) => ['Plek ' + n, ...w(r)]);
+    if (pl.length) { kop(2, 'Waar komen we samen?'); tabel(['Plek', 'Waar', 'Adres'], [12, 38, 50], pl); }
+    const sa = dag(lijst('samen')).map(([n, r]) => ['Dag ' + n, ...w(r)]), ga = vol(lijst('gaat'));
+    if (uur || plek || anders || sa.length || ga.length) {
+      kop(3, 'Elke dag bij elkaar komen'); regel('Elke dag om', uur); regel('Op deze plek', plek); regel('Komt iemand niet opdagen, dan', anders);
+      if (sa.length) { sub('Deze dagen zijn anders'); tabel(['Dag', 'Hoe laat', 'Waar', 'Wie komt er'], [12, 16, 32, 40], sa); }
+      if (ga.length) { sub('Hoe gaat het met iedereen?'); tabel(['Naam', 'Dag 1', 'Dag 2', 'Dag 3', 'Dag 4', 'Dag 5'], [25, 15, 15, 15, 15, 15], ga); }
+    }
+    const da = dag(lijst('dagen'));
+    if (da.length) { kop(4, 'Wie haalt wie op?'); da.forEach(([n, r]) => { sub('Dag ' + n); tabel(['Wie', 'Waar ophalen', 'Hoe laat', 'Haalt op', 'Brengt terug', 'Als dat niet lukt'], [17, 21, 12, 16, 17, 17], vol(lijst('ritten', r))); }); }
+    const hu = vol(lijst('hulp')); if (hu.length) { kop(5, 'Wie heeft extra hulp nodig?'); tabel(['Wie', 'Welke hulp', 'Wie helpt', 'Telefoon / adres'], [19, 28, 19, 34], hu); }
+    kop(6, 'Belangrijke nummers'); tabel(['Wie', 'Nummer'], [50, 50], [['Noodnummer (NL en BE)', '112'], ...vol(lijst('nummers'))]);
+    const ei = vol(lijst('eigen')); if (ei.length) { kop(7, 'Onze eigen afspraken'); tabel(['Waarover', 'Afspraak'], [30, 70], ei); }
+    bladen.forEach((b, i) => { o = b; kleur(GRIJS); tekst('Zelf een draaiboek maken: arkamemo.be/dagen-zonder-stroom/draaiboek', L, 28, 9); tekst('Blad ' + (i + 1) + ' van ' + bladen.length, R - 55, 28, 9); });
+
+    const N = bladen.length, ob = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Count ' + N + '/Kids[' + bladen.map((_, i) => 6 + i * 2 + ' 0 R').join(' ') + ']>>',
+      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>', '<</Title(Ons contactdraaiboek)>>'];
+    bladen.forEach((b, i) => { const c = b.join('\n'); ob.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</N 3 0 R/V 4 0 R>>>>/Contents ' + (7 + i * 2) + ' 0 R>>', '<</Length ' + c.length + '>>\nstream\n' + c + '\nendstream'); });
+    let d = '%PDF-1.4\n'; const pos = ob.map((x, i) => { const p = d.length; d += (i + 1) + ' 0 obj\n' + x + '\nendobj\n'; return p; }), begin = d.length;
+    d += 'xref\n0 ' + (ob.length + 1) + '\n0000000000 65535 f \n' + pos.map(p => String(p).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<</Size ' + (ob.length + 1) + '/Root 1 0 R/Info 5 0 R>>\nstartxref\n' + begin + '\n%%EOF';
+    return new File([d], 'Ons contactdraaiboek.pdf', { type: 'application/pdf' });
+  };
+  const haalBinnen = f => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+  $('pdf').addEventListener('click', async () => {
+    if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het sturen.');
+    const f = pdf();
+    if (gsm && navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); return stand('De pdf is doorgegeven.'); } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    haalBinnen(f); stand('De pdf staat bij je downloads. Stuur dat bestand door in WhatsApp of in een mail.');
   });
   addEventListener('hashchange', uitLink);
 
