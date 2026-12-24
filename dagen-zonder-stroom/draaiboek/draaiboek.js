@@ -93,13 +93,16 @@
   // Doorsturen: alles zit in de link zelf, achter het #. Dat stuk gaat nooit naar een server;
   // alleen wie de link krijgt, kan het lezen.
   const pers = async (soort, b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(soort)).arrayBuffer());
-  const naarLink = async d => {
+  const naarLink = async (d, soort = 'd') => {
     const b = await pers(new CompressionStream('deflate-raw'), new TextEncoder().encode(JSON.stringify(d)));
     let t = ''; b.forEach(x => { t += String.fromCharCode(x); });
-    return location.origin + location.pathname + '#d=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return location.origin + location.pathname + '#' + soort + '=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
   const uitLink = async () => {
-    if (!location.hash.startsWith('#d=')) return;
+    // #a= is wat de iPhone meenam naar het beginscherm: alleen nodig zolang daar nog niets bewaard is.
+    const mee = location.hash.startsWith('#a=');
+    if (!mee && !location.hash.startsWith('#d=')) return;
+    if (mee && (localStorage.getItem(SLEUTEL) || localStorage.getItem(NIET))) return history.replaceState(null, '', location.pathname);
     const t = location.hash.slice(3); history.replaceState(null, '', location.pathname);
     try {
       const b = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -107,8 +110,9 @@
       if (!Array.isArray(d.v)) throw 0;
       if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return;
       zet(blad, d); suggesties(); bewaar();
+      if (mee) return;
       stand($('bewaar').checked ? 'Het doorgestuurde draaiboek staat erin en is bewaard.' : 'Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
-    } catch (e) { const t = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.'; stand(t); alert(t); }
+    } catch (e) { if (mee) return; const t = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.'; stand(t); alert(t); }
   };
   const gsm = matchMedia('(pointer: coarse)').matches;
   $('deel').addEventListener('click', async () => {
@@ -206,10 +210,21 @@
   let vraag = null;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); vraag = e; });
-  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('app').hidden = true;
+  const alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (alsApp) $('app').hidden = true;
+  // Een iPhone geeft de app op het beginscherm een eigen, lege opslag. Zonder manifest opent die app het adres
+  // van dit moment; daar zetten we het ingevulde draaiboek even achter het #. Dat gaat nooit naar een server.
+  const iphone = 'standalone' in navigator && navigator.maxTouchPoints > 0;
+  if (iphone) document.querySelector('link[rel="manifest"]')?.remove();
   $('app').addEventListener('click', async () => {
     if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {} bewaar(); }
     if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }
+    if (iphone && gevuld(blad)) {
+      try {
+        history.replaceState(null, '', await naarLink(lees(blad), 'a'));
+        setTimeout(() => { if (location.hash.startsWith('#a=')) history.replaceState(null, '', location.pathname); }, 180000);
+      } catch (e) {}
+    }
     $('uitleg-app').hidden = false; $('uitleg-app').scrollIntoView({ block: 'nearest' });
   });
 
