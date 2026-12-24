@@ -110,10 +110,10 @@
   function toon(sleutelNaam,aan){
     Array.prototype.forEach.call(document.querySelectorAll('[data-koop="'+sleutelNaam+'"]'),function(e){e.hidden=!aan;});
   }
-  // De pagina start in de normale staat (prijzen, pakketten en knoppen zichtbaar, gratis tot en met 27 december) zodat niemand
+  // De pagina start in de normale staat (prijzen, pakketten en knoppen zichtbaar, gratis tot en met 1 januari 2027) zodat niemand
   // op de server hoeft te wachten. Pas een echt antwoord van de server wisselt dat. De html-klassen js, koop-dicht en gratis
   // sturen de eerste weergave (zie de stijl en het kleine script in de head); hier houden we ze gelijk met de staat.
-  var STANDAARD_GRATIS_TOT='2026-12-27';
+  var STANDAARD_GRATIS_TOT='2027-01-01';
   var WACHT_MS=8000; // Langer wachten dan 8 s op de status: dan melden we dat kopen nu niet lukt. Een snelle verbinding antwoordt
                      // in minder dan 1 s en een trage gsm in 2 tot 4 s; 8 s is ruim genoeg om geen vals alarm te geven en kort
                      // genoeg om niemand eindeloos te laten wachten.
@@ -266,6 +266,18 @@
     var aanvraag=document.querySelector('.intro [data-ben]');
     if(aanvraag)aanvraag.classList.toggle('licht',!aan);
   }
+  // De gratis-datum in de teksten volgt het antwoord van de server (a.gratis_tot), zodat de pagina nooit iets anders belooft dan
+  // wat de server toelaat. Zonder antwoord blijft de datum uit de html staan.
+  var MAANDEN=engels?['January','February','March','April','May','June','July','August','September','October','November','December']
+    :['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  function zetGratisDatum(iso){
+    var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||'');
+    if(!m)return;
+    var dag=String(Number(m[3])), maand=MAANDEN[Number(m[2])-1];
+    if(!maand)return;
+    var vorm={kort:dag+'\u00a0'+maand,lang:dag+' '+maand+' '+m[1],num:m[3]+'-'+m[2]+'-'+m[1]};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gt]'),function(e){var v=vorm[e.getAttribute('data-gt')];if(v)e.textContent=v;});
+  }
   function naarKopen(){if(location.hash==='#kopen'){var k=document.getElementById('kopen');if(k&&!k.hidden)k.scrollIntoView();}}
 
   // Beginstaat, meteen en zonder server: de datum in Belgische tijd bepaalt of het gratis aanbod er nog is.
@@ -298,6 +310,7 @@
       toonPrijs();
     }else pakketten=null;
     gratisTot=a.gratis_tot&&a.gratis_tot>=vandaag()?a.gratis_tot:'';
+    zetGratisDatum(a.gratis_tot);
     verkoop='open';
     toonStaat('open');
     gratisPas();
