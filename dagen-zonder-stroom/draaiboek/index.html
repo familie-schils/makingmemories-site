@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="app-180.png">
 <meta name="apple-mobile-web-app-title" content="Draaiboek">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="stylesheet" href="../style.css?v=7">
 </head>
 <body class="draaiboekpagina">
 
@@ -35,22 +35,24 @@
 
 <div class="wrap scherm">
   <p class="terug"><a href="../">Dagen zonder stroom</a></p>
-  <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knop <b>Doorsturen</b> stuur je het zelf naar iemand.</p>
+  <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knoppen <b>Stuur</b> geef je het zelf aan iemand.</p>
   <div class="balk js">
-    <button type="button" id="druk">Afdrukken of bewaren als pdf</button>
-    <label class="bewaar"><input type="checkbox" id="bewaar"> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
-    <button type="button" id="deel">Doorsturen (bv. WhatsApp)</button>
+    <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
     <button type="button" id="app">Zet op mijn gsm</button>
-    <button type="button" class="klein" id="uit">Bewaar als bestand</button>
-    <button type="button" class="klein" id="in">Bestand openen</button><input type="file" id="kies" accept=".json,application/json" hidden>
+    <label class="bewaar"><input type="checkbox" id="bewaar"> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
+    <button type="button" class="klein" id="deel">Stuur een link (zelf invullen)</button>
+    <button type="button" class="klein" id="druk">Afdrukken</button>
+    <button type="button" class="klein" id="uit">Reservekopie maken</button>
+    <button type="button" class="klein" id="in">Reservekopie terugzetten</button><input type="file" id="kies" hidden>
     <button type="button" class="klein" id="wis">Alles leegmaken</button>
     <p id="stand" role="status">Nog niet bewaard: sluit je de pagina, dan is het weg.</p>
+    <p>In de pdf en de link staan de namen, adressen en nummers die je invult. Stuur ze alleen naar mensen die je vertrouwt.</p>
   </div>
   <div id="uitleg-app" class="uitleg-app" hidden>
     <p><b>Zo zet je het draaiboek op je gsm:</b></p>
     <ul>
       <li><b>Android (Chrome):</b> tik rechtsboven op de drie puntjes en kies <b>Toevoegen aan startscherm</b>.</li>
-      <li><b>iPhone (Safari):</b> tik op de deelknop en kies <b>Zet op beginscherm</b>. Klik eerst op <b>Bewaar als bestand</b>, en open dat bestand daarna in de app met <b>Bestand openen</b>. Een iPhone neemt je gegevens niet vanzelf mee.</li>
+      <li><b>iPhone (Safari):</b> tik op de deelknop en kies <b>Zet op beginscherm</b>. Maak eerst een <b>reservekopie</b> en zet die daarna in de app terug. Een iPhone neemt je gegevens niet vanzelf mee.</li>
     </ul>
     <p>Open het daarna één keer met internet. Vanaf dan werkt het ook zonder internet. Druk het ook af, want een gsm kan leeg zijn.</p>
   </div>
@@ -220,6 +222,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=6"></script>
+<script src="draaiboek.js?v=7"></script>
 </body>
 </html>
