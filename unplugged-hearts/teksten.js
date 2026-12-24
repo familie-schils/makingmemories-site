@@ -20,7 +20,7 @@ window.UH_TEKSTEN = {
     tabs_downloaden: "Tabs downloaden",
 
     h1: "Speel mee <span>met de band</span>",
-    lead: "Per nummer een bastab en een gitaartab, plus een backingtrack zonder bas of zonder gitaar. Pak je instrument en speel de plaat mee. Gratis.",
+    lead: "Een bastab bij elk nummer en een gitaartab bij bijna elk nummer, plus een backingtrack zonder bas of zonder gitaar. Pak je instrument en speel de plaat mee. Gratis.",
     naar_tabs: "Naar de tabs",
     meespelen_browser: "Meespelen in je browser",
     album_yt: "Album op YouTube",
