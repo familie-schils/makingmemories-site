@@ -90,7 +90,7 @@ window.UH_TEKSTEN = {
     muziek_over_tekst1: "We kijken meer naar onze telefoon dan naar elkaar. Hoofden naar beneden aan tafel, een scherm in plaats van een gesprek, altijd gehaast. Daarover gaan de nummers van Unplugged Hearts, en over wat er gebeurt als je het uitzet.",
     muziek_over_tekst2: "Idee en teksten van M.&nbsp;Schils, aangepast met AI. De muziek en de stem zijn gemaakt met AI. Je mag gratis meespelen: bij elk nummer zijn er bas- en gitaartabs en backingtracks.",
     muziek_nummers: "Nummers en video's",
-    muziek_nummers_uitleg: "De vier nummers van <span lang=\"en\">The Analog Sessions</span>, elk met een eigen video op YouTube.",
+    muziek_nummers_uitleg: "De nummers van Unplugged Hearts, elk met een eigen video op YouTube.",
     muziek_gratis: "Gratis",
     muziek_tabs_uitleg: "Een bastab en een gitaartab bij elk nummer, plus een backingtrack zonder bas of zonder gitaar. Als PDF om af te drukken, als MusicXML voor MuseScore, en de baslijn als MIDI.",
     muziek_in_browser: "In je browser",
