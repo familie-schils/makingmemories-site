@@ -24,7 +24,7 @@ Voor de Claude-sessie van het project "Dagen zonder stroom". De pagina staat op 
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
 | `lijsten/index.html` | lijstjes per aflevering (afvinken of printen); groeit met elke aflevering, uitleg bovenaan in het bestand |
 | `draaiboek/index.html` | het grote contactdraaiboek om online in te vullen, met de downloads |
-| `draaiboek/draaiboek.js` | alleen de knoppen: vakken erbij, weghalen, bewaren op dit toestel; zonder dit bestand blijft alles invulbaar |
+| `draaiboek/draaiboek.js` | alleen de knoppen: vakken erbij, weghalen, bewaren op dit toestel (staat vanzelf aan); zonder dit bestand blijft alles invulbaar |
 | `draaiboek/app.webmanifest`, `sw.js`, `app-*.png` | het draaiboek als app op de gsm, ook zonder internet |
 | `draaiboek/contactdraaiboek-groot.pdf` | het grote draaiboek, leeg, om met pen in te vullen |
 | `draaiboek/contactdraaiboek.pdf` | de korte versie om te printen (A4, uit aflevering 1) |
