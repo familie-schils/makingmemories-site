@@ -91,6 +91,7 @@ window.UH_TEKSTEN = {
     muziek_over_tekst2: "Idee en teksten van M.&nbsp;Schils, aangepast met AI. De muziek en de stem zijn gemaakt met AI. Je mag gratis meespelen: bij de meeste nummers zijn er bas- en gitaartabs en backingtracks.",
     muziek_nummers: "Nummers en video's",
     muziek_nummers_uitleg: "De nummers van Unplugged Hearts, elk met een eigen video op YouTube.",
+    muziek_noot_ai: "Gemaakt met AI: de muziek en de stem van deze nummers en de meeste hoesbeelden. Idee en teksten van M.&nbsp;Schils, aangepast met AI.",
     muziek_gratis: "Gratis",
     muziek_tabs_uitleg: "Een bastab en een gitaartab bij de meeste nummers, plus een backingtrack zonder bas of zonder gitaar. Als PDF om af te drukken, als MusicXML voor MuseScore, en de baslijn als MIDI.",
     muziek_in_browser: "In je browser",
