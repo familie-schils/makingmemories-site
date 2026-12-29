@@ -123,7 +123,7 @@
   };
   // Vraagt altijd eerst als er al iets staat. Geeft false als er niets vervangen is.
   const zetErin = d => {
-    if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return false;
+    if (gevuld(blad) && JSON.stringify(lees(blad)) !== JSON.stringify(d) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return false;
     zet(blad, d); suggesties(); return true;
   };
   let kopie = '';
@@ -137,17 +137,17 @@
       const d = await uitCode(t), erin = zetErin(d), gelukt = erin && bewaar();
       if (mee) return;
       if (telefoon && $('eerst')) {
-        // Melding en knoppen boven de stappen: zonder een van die knoppen komen de gegevens op een iPhone niet in de app.
+        // Melding en knoppen boven de stappen: zo komt een gekregen draaiboek in de app.
         uitleg.before($('eerst').parentElement);
-        if (telefoon === 'iphone' && $('kopie')) { kopie = location.origin + location.pathname + '#d=' + t; $('kopie-blok').hidden = false; }
+        if ($('kopie')) { kopie = location.origin + location.pathname + '#d=' + t; $('kopie-blok').hidden = false; }
         bovenaan((erin ? 'Het draaiboek staat erin.' : 'Er is niets vervangen.') + (kopie ? '' : ' Tik nu op Zet op mijn telefoon, dan houd je het bij de hand.'));
-        if (kopie) $('eerst').after($('kopie-blok'));
+        if (kopie) { $('eerst').after($('kopie-blok')); $('app').classList.add('klein'); }
       }
-      if (gelukt) stand('Het doorgestuurde draaiboek staat erin en is bewaard.');
+      if (gelukt) { stand('Het doorgestuurde draaiboek staat erin en is bewaard.'); if (alsApp) melding('\u2713 Het draaiboek staat erin en is bewaard.'); }
       else if (erin && !$('bewaar').checked) stand('Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
     } catch (e) { if (mee) return; stand(HALF); alert(HALF); }
   };
-  // iPhone: Safari en de app delen geen opslag. De link gaat via het klembord van het toestel zelf naar de app.
+  // Op een iPhone delen Safari en de app geen opslag, op Android soms ook niet (andere browser). De link gaat via het klembord van het toestel zelf naar de app.
   if ($('kopie')) $('kopie').addEventListener('click', async () => {
     let ok = false;
     try { await navigator.clipboard.writeText(kopie); ok = true; }
@@ -162,7 +162,7 @@
     if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het sturen.');
     try {
       // De link staat in de tekst: sommige apps laten bij een los adres het stuk achter het # weg.
-      const tekst = 'Ons contactdraaiboek, om verder in te vullen:\n' + await naarLink(lees(blad));
+      const tekst = 'Ons contactdraaiboek. Heb je de app al? Kopieer dit hele bericht, open de app en tik op Zet een gekregen draaiboek erin.\n' + await naarLink(lees(blad));
       if (gsm && navigator.share) { await navigator.share({ text: tekst }); stand('Klaar. Stuur altijd de link van deze knop, niet het adres van de pagina: dat is leeg.'); }
       else { await navigator.clipboard.writeText(tekst); stand('De link is gekopieerd. Plak hem in WhatsApp of in een mail.'); }
     } catch (e) { if (e.name !== 'AbortError') stand('De link sturen lukt niet in deze browser. Stuur een pdf.'); }
@@ -255,6 +255,12 @@
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); vraag = e; });
   const alsApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (alsApp) $('app').hidden = true;
+  // De app op een telefoon of tablet is van jezelf: die bewaart altijd. Op een computer blijft het vinkje.
+  if (alsApp && navigator.maxTouchPoints > 0 && ('standalone' in navigator || /Android/.test(navigator.userAgent))) {
+    $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {}
+    [$('bewaar').closest('label'), $('uit'), $('in')].forEach(x => { x.hidden = true; });
+    stand('Wat je invult, blijft op dit toestel staan.');
+  }
   // Een iPhone geeft de app op het beginscherm een eigen, lege opslag. Zonder manifest opent die app het adres
   // van dit moment; daar zetten we het ingevulde draaiboek even achter het #. Dat gaat nooit naar een server.
   const iphone = 'standalone' in navigator && navigator.maxTouchPoints > 0;
@@ -268,7 +274,7 @@
   const toon = v => {
     if (!telefoon || !venster || !venster.showModal) return false;
     vak = v; $('eerst-app-hier').hidden = !v; $('eerst-app-ok').textContent = v ? 'Oké, ik doe het eerst' : 'Oké';
-    $('eerst-app-stappen').replaceChildren(uitleg.querySelector('[data-voor="' + telefoon + '"]').cloneNode(true));
+    $('eerst-app-stappen').replaceChildren(uitleg.querySelector('[data-stappen][data-voor="' + telefoon + '"]').cloneNode(true));
     venster.showModal(); return true;
   };
   if (telefoon && venster) {

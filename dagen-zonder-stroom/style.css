@@ -254,10 +254,14 @@ footer p{margin:0}
 #kopie-blok,#plakblok{flex-basis:100%}
 #kopie-stand{display:block}
 #kopie-blok p{margin-top:.5rem}
+.balk #kopie{width:100%;min-height:3.75rem;font-size:1.3rem}
+#kopie-blok .keuze{margin-top:1.2rem;color:inherit;font-weight:700}
 #plakvak{display:block;box-sizing:border-box;width:100%;margin-top:.3rem;padding:.6rem;font:inherit;color:#0F1B2D;background:#fff;border:2px solid #FFB020;border-radius:.4rem}
 .uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
 .uitleg-app p:last-child{margin:0}
-.uitleg-app h2{margin:0 0 .6rem;font-size:1.4rem}
+.uitleg-app h2{margin:1.2rem 0 .4rem;font-size:1.3rem}
+.uitleg-app h2:first-child{margin-top:0}
+.uitleg-app ol:last-child{margin-bottom:0}
 .uitleg-app ol,.eerst-app ol{margin:0 0 1rem;padding-left:1.5rem}
 .uitleg-app li,.eerst-app li{margin:.35rem 0}
 .eerst-app{box-sizing:border-box;width:min(26rem,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;padding:1.2rem;border:0;border-top:.4rem solid #FFB020;border-radius:.4rem;background:#F5F1E8;color:#0F1B2D}
