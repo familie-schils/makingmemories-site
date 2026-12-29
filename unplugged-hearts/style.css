@@ -42,6 +42,7 @@ p{margin:0 0 1rem}
 
 /* Nummers en video's: gewone link met voorbeeldbeeld, geen ingesloten speler */
 .nummers{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+@media (min-width:60rem){.nummers{grid-template-columns:repeat(3,1fr)}}
 .nummers li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
 .nummers img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:.8rem}
 .nummers small{font-size:.75rem;color:var(--mute)}
