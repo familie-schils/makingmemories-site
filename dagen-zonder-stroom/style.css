@@ -254,6 +254,8 @@ footer p{margin:0}
 #kopie-blok,#plakblok{flex-basis:100%}
 #kopie-stand{display:block}
 #kopie-blok p{margin-top:.5rem}
+#kopie-blok .keuze{margin:0 0 .4rem;color:inherit;font-weight:800;font-size:1.15rem}
+#kopie-blok .keuze:last-child{margin:1.2rem 0 0}
 #plakvak{display:block;box-sizing:border-box;width:100%;margin-top:.3rem;padding:.6rem;font:inherit;color:#0F1B2D;background:#fff;border:2px solid #FFB020;border-radius:.4rem}
 .uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
 .uitleg-app p:last-child{margin:0}
