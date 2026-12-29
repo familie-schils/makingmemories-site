@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Draaiboek">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=10">
 </head>
 <body class="draaiboekpagina">
 
@@ -37,9 +37,37 @@
 <div class="wrap scherm">
   <p class="terug"><a href="../">Dagen zonder stroom</a></p>
   <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knoppen <b>Stuur</b> geef je het zelf aan iemand.</p>
+  <section id="uitleg-app" class="uitleg-app" hidden>
+    <h2>Zo zet je het op je telefoon</h2>
+    <p class="toestel"><b>iPhone</b></p>
+    <ol data-voor="iphone">
+      <li>Open deze pagina in <b>Safari</b>.</li>
+      <li>Tik op de deelknop (vierkantje met pijltje omhoog). Zie je die niet? Tik dan eerst op de puntjes of streepjes en op <b>Deel</b>.</li>
+      <li>Kies <b>Zet op beginscherm</b>. Zie je <b>Open als webapp</b>, zet dat dan aan. Tik op <b>Voeg toe</b>.</li>
+      <li>Open het nieuwe icoon, de eerste keer met internet, en vul het daar verder in.</li>
+    </ol>
+    <p class="toestel"><b>Android</b></p>
+    <ol data-voor="android">
+      <li>Tik op de knop <b>Zet op mijn telefoon</b>. Komt er geen vraag? Tik dan op de drie puntjes en kies <b>Installeren</b> of <b>Toevoegen aan startscherm</b>.</li>
+      <li>Open het nieuwe icoon, de eerste keer met internet, en vul het daar verder in.</li>
+    </ol>
+    <p>Het wordt vanzelf bewaard zolang het vinkje <b>Bewaar op dit toestel</b> aan staat. Met de knop <b>Bewaren</b> zie je dat het gelukt is.</p>
+    <p>Klaar? Stuur het als pdf naar je familie en druk het ook af, want een telefoon kan leeg zijn.</p>
+    <p><b>Een link gekregen?</b> Open eerst de link, tik op <b>Zet op mijn telefoon</b> en volg dan de stappen.<span data-voor="iphone"> Heb je de app al? Tik dan op <b>Kopieer voor mijn app</b>.</span></p>
+    <p>Ieder heeft een eigen kopie. Verandert er iets, stuur dan een nieuwe link of pdf.</p>
+  </section>
   <div class="balk js">
+    <p id="eerst" hidden><b>Eerst op je beginscherm zetten, dan pas invullen.</b></p>
+    <div id="kopie-blok" hidden>
+      <button type="button" id="kopie">Kopieer voor mijn app</button> <b id="kopie-stand" role="status"></b>
+      <p>Open daarna je draaiboek-app en tik op <b>Zet een gekregen draaiboek erin</b>. Nog geen app? Tik dan op <b>Zet op mijn telefoon</b>.</p>
+    </div>
+    <button type="button" id="bewaarknop" hidden>Bewaren</button>
+    <p id="bewaard" role="status" hidden></p>
+    <button type="button" id="neemover" hidden>Zet een gekregen draaiboek erin</button>
+    <label id="plakblok" hidden><span>Houd je vinger hier en kies <b>Plak</b></span><textarea id="plakvak" rows="2" autocomplete="off"></textarea></label>
     <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
-    <button type="button" id="app">Zet op mijn gsm</button>
+    <button type="button" id="app">Zet op mijn telefoon</button>
     <label class="bewaar"><input type="checkbox" id="bewaar" autocomplete="off" checked> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
     <button type="button" class="klein" id="deel">Stuur een link (zelf invullen)</button>
     <button type="button" class="klein" id="druk">Afdrukken</button>
@@ -49,14 +77,6 @@
     <p id="stand" role="status">Wat je invult, blijft op dit toestel staan. Is het toestel niet van jou? Zet het vinkje dan uit.</p>
     <p>In de pdf en de link staan de namen, adressen en nummers die je invult. Stuur ze alleen naar mensen die je vertrouwt.</p>
   </div>
-  <div id="uitleg-app" class="uitleg-app" hidden>
-    <p><b>Zo zet je het draaiboek op je gsm:</b></p>
-    <ul>
-      <li><b>Android (Chrome):</b> tik rechtsboven op de drie puntjes en kies <b>Toevoegen aan startscherm</b>.</li>
-      <li><b>iPhone (Safari):</b> tik op de deelknop en kies <b>Zet op beginscherm</b>. Vul het daarna verder in vanaf je beginscherm.</li>
-    </ul>
-    <p>Open het daarna één keer met internet. Vanaf dan werkt het ook zonder internet. Druk het ook af, want een gsm kan leeg zijn.</p>
-  </div>
   <p class="liever">Liever met pen op papier?</p>
   <ul class="downloads">
     <li><a href="contactdraaiboek-groot.pdf" download>Groot draaiboek, leeg (pdf)</a></li>
@@ -64,6 +84,14 @@
     <li><a href="contactdraaiboek.png" download>Korte versie (afbeelding)</a></li>
   </ul>
 </div>
+
+<dialog id="eerst-app" class="eerst-app" aria-labelledby="eerst-app-kop">
+  <h2 id="eerst-app-kop">Zet het draaiboek eerst op je telefoon</h2>
+  <p>Dan blijft bewaard wat je invult, en werkt het ook zonder internet.</p>
+  <div id="eerst-app-stappen"></div>
+  <button type="button" id="eerst-app-ok">Oké, ik doe het eerst</button>
+  <button type="button" id="eerst-app-hier" class="klein">Toch hier invullen</button>
+</dialog>
 
 <datalist id="namen"></datalist>
 <main class="blad" id="blad">
@@ -223,6 +251,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=9"></script>
+<script src="draaiboek.js?v=12"></script>
 </body>
 </html>
