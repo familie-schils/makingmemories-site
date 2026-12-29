@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Draaiboek">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body class="draaiboekpagina">
 
@@ -38,6 +38,9 @@
   <p class="terug"><a href="../">Dagen zonder stroom</a></p>
   <p>Vul het draaiboek in met je hele familie en druk het af. Zijn er te weinig vakken? Met de knop <b>+</b> zet je er zoveel bij als je wilt. Wat je typt, blijft op je eigen toestel. Alleen met de knoppen <b>Stuur</b> geef je het zelf aan iemand.</p>
   <div class="balk js">
+    <button type="button" id="foto" hidden>Bewaar in Foto's</button>
+    <p id="foto-stand" role="status" hidden></p>
+    <div id="fotos" hidden></div>
     <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
     <button type="button" id="app">Zet op mijn gsm</button>
     <label class="bewaar"><input type="checkbox" id="bewaar" autocomplete="off" checked> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
@@ -223,6 +226,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=9"></script>
+<script src="draaiboek.js?v=10"></script>
 </body>
 </html>
