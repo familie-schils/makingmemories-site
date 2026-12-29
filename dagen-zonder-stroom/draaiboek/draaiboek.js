@@ -127,6 +127,9 @@
       if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return;
       zet(blad, d); suggesties(); bewaar();
       if (mee) return;
+      // Melding en knop boven de stappen: zonder die knop gaan de gegevens op een iPhone niet mee.
+      if (telefoon && $('eerst')) uitleg.before($('eerst').parentElement);
+      if (telefoon) bovenaan('Het draaiboek staat erin. Tik nu op Zet op mijn telefoon, dan houd je het bij de hand.');
       stand($('bewaar').checked ? 'Het doorgestuurde draaiboek staat erin en is bewaard.' : 'Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
     } catch (e) { if (mee) return; const t = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.'; stand(t); alert(t); }
   };
@@ -232,18 +235,41 @@
   // van dit moment; daar zetten we het ingevulde draaiboek even achter het #. Dat gaat nooit naar een server.
   const iphone = 'standalone' in navigator && navigator.maxTouchPoints > 0;
   if (iphone) document.querySelector('link[rel="manifest"]')?.remove();
-  // iPhone in Safari: de app heeft een eigen opslag, dus eerst op het beginscherm en dan pas invullen.
-  if (iphone && !alsApp && $('eerst')) { $('eerst').hidden = false; $('eerst').after($('app')); }
+  // Op een telefoon in de browser: eerst op het beginscherm, dan pas invullen (de app op een iPhone heeft een eigen opslag).
+  const telefoon = alsApp ? '' : /iPhone|iPod/.test(navigator.userAgent) ? 'iphone' : /Android.*Mobile/.test(navigator.userAgent) ? 'android' : '';
+  const uitleg = $('uitleg-app'), venster = $('eerst-app'), HIER = 'dzs-draaiboek-hier';
+  const bovenaan = t => { if (!$('eerst')) return; $('eerst').firstChild.textContent = t; $('eerst').hidden = false; $('eerst').after($('app')); };
+  let vak = null, geweest = false;
+  // Het venster toont de stappen van de pagina zelf. Zonder vak is het geopend met de knop: dan is er niets om toch in te vullen.
+  const toon = v => {
+    if (!telefoon || !venster || !venster.showModal) return false;
+    vak = v; $('eerst-app-hier').hidden = !v; $('eerst-app-ok').textContent = v ? 'Oké, ik doe het eerst' : 'Oké';
+    $('eerst-app-stappen').replaceChildren(uitleg.querySelector('[data-voor="' + telefoon + '"]').cloneNode(true));
+    venster.showModal(); return true;
+  };
+  if (telefoon && venster) {
+    uitleg.hidden = false;
+    uitleg.querySelectorAll('.toestel').forEach(p => { p.hidden = true; });
+    uitleg.querySelectorAll('[data-voor]').forEach(l => { l.hidden = l.dataset.voor !== telefoon; });
+    blad.addEventListener('focusin', e => {
+      if (geweest || !e.target.matches('input,textarea') || gevuld(blad)) return;
+      try { if (localStorage.getItem(SLEUTEL) || localStorage.getItem(HIER)) return; } catch (x) {}
+      geweest = true; e.target.blur(); toon(e.target);
+    });
+    $('eerst-app-ok').addEventListener('click', () => { venster.close(); if (vak) (telefoon === 'android' ? $('app') : uitleg).scrollIntoView({ block: telefoon === 'android' ? 'center' : 'start' }); });
+    $('eerst-app-hier').addEventListener('click', () => { try { localStorage.setItem(HIER, '1'); } catch (x) {} venster.close(); vak.focus(); });
+  }
   $('app').addEventListener('click', async () => {
     if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {} bewaar(); }
-    if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }
+    if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je telefoon. Het werkt ook zonder internet.'); }
     if (iphone && gevuld(blad)) {
       try {
         history.replaceState(null, '', await naarLink(lees(blad), 'a'));
         setTimeout(() => { if (location.hash.startsWith('#a=')) history.replaceState(null, '', location.pathname); }, 180000);
       } catch (e) {}
     }
-    $('uitleg-app').hidden = false; $('uitleg-app').scrollIntoView({ block: 'nearest' });
+    if (toon(null)) return;
+    uitleg.hidden = false; uitleg.scrollIntoView({ block: 'nearest' });
   });
 
   $('druk').addEventListener('click', () => print());
@@ -255,6 +281,7 @@
     const d = JSON.parse(localStorage.getItem(SLEUTEL));
     if (d) { zet(blad, d); $('bewaar').checked = true; stand('Je draaiboek van de vorige keer staat er weer.'); }
   } catch (e) {}
+  if (iphone && !alsApp && !gevuld(blad)) bovenaan('Eerst op je beginscherm zetten, dan pas invullen.');
   suggesties();
   uitLink();
 })();
