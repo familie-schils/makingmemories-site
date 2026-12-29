@@ -36,11 +36,27 @@
 
   let vuil = false;
   const stand = t => { $('stand').textContent = t; };
+  const melding = t => { if ($('bewaard')) { $('bewaard').textContent = t; $('bewaard').hidden = !t; } };
   const bewaar = () => {
-    if (!$('bewaar').checked) { vuil = gevuld(blad); return; }
-    try { localStorage.setItem(SLEUTEL, JSON.stringify(lees(blad))); vuil = false; navigator.storage?.persist?.(); stand('Bewaard op dit toestel. Alleen wie dit toestel gebruikt, kan het zien.'); }
-    catch (e) { vuil = true; stand('Bewaren lukt niet in deze browser. Druk het af of bewaar het als pdf.'); }
+    melding('');
+    if (!$('bewaar').checked) { vuil = gevuld(blad); return false; }
+    try {
+      const t = JSON.stringify(lees(blad)); localStorage.setItem(SLEUTEL, t);
+      if (localStorage.getItem(SLEUTEL) !== t) throw 0;
+      vuil = false; navigator.storage?.persist?.(); stand('Bewaard op dit toestel. Alleen wie dit toestel gebruikt, kan het zien.'); return true;
+    } catch (e) { vuil = true; stand('Bewaren lukt niet in deze browser. Druk het af of bewaar het als pdf.'); return false; }
   };
+  // Bewaren gaat vanzelf; de knop laat zien dat het echt gelukt is. Ontbreekt hij (oude pagina uit de kast), dan werkt de rest gewoon.
+  if ($('bewaarknop')) {
+    $('bewaarknop').hidden = false;
+    $('bewaarknop').addEventListener('click', () => {
+      if (!gevuld(blad)) return melding('Vul eerst iets in.');
+      const gelukt = bewaar();
+      melding(gelukt ? '\u2713 Bewaard om ' + new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })
+        : $('bewaar').checked ? 'Bewaren lukt niet op dit toestel. Stuur het als pdf, dan ben je het niet kwijt.'
+        : 'Niet bewaard. Zet eerst het vinkje bij "Bewaar op dit toestel" aan.');
+    });
+  }
 
   blad.addEventListener('input', e => { hoogte(e.target); suggesties(); bewaar(); });
   blad.addEventListener('click', e => {
@@ -67,7 +83,7 @@
   $('bewaar').addEventListener('change', () => {
     if ($('bewaar').checked) { try { localStorage.removeItem(NIET); } catch (e) {} return bewaar(); }
     try { localStorage.removeItem(SLEUTEL); localStorage.setItem(NIET, '1'); } catch (e) {}
-    vuil = gevuld(blad); stand('Niet meer bewaard op dit toestel: sluit je de pagina, dan is het weg.');
+    vuil = gevuld(blad); melding(''); stand('Niet meer bewaard op dit toestel: sluit je de pagina, dan is het weg.');
   });
   $('wis').addEventListener('click', () => {
     if (!confirm('Alles leegmaken? Dat kun je niet terughalen.')) return;
@@ -216,6 +232,8 @@
   // van dit moment; daar zetten we het ingevulde draaiboek even achter het #. Dat gaat nooit naar een server.
   const iphone = 'standalone' in navigator && navigator.maxTouchPoints > 0;
   if (iphone) document.querySelector('link[rel="manifest"]')?.remove();
+  // iPhone in Safari: de app heeft een eigen opslag, dus eerst op het beginscherm en dan pas invullen.
+  if (iphone && !alsApp && $('eerst')) { $('eerst').hidden = false; $('eerst').after($('app')); }
   $('app').addEventListener('click', async () => {
     if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {} bewaar(); }
     if (vraag) { const v = vraag; vraag = null; v.prompt(); if ((await v.userChoice).outcome === 'accepted') return stand('Het draaiboek staat op je gsm. Het werkt ook zonder internet.'); }

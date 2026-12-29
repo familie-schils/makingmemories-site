@@ -249,6 +249,8 @@ footer p{margin:0}
 .bewaar input{width:1.4rem;height:1.4rem;flex:none}
 .balk p{margin:0;flex-basis:100%;color:var(--zacht);font-size:1rem}
 .liever{margin-bottom:.5rem}
+.balk #bewaarknop{flex-basis:100%;min-height:3.75rem;font-size:1.3rem}
+.balk #bewaard,.balk #eerst{color:inherit;font-weight:700}
 .uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
 .uitleg-app p:last-child{margin:0}
 .met-js .balk [hidden]{display:none!important}
