@@ -114,6 +114,19 @@
     let t = ''; b.forEach(x => { t += String.fromCharCode(x); });
     return location.origin + location.pathname + '#' + soort + '=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
+  const HALF = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.';
+  const uitCode = async t => {
+    const b = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const d = JSON.parse(new TextDecoder().decode(await pers(new DecompressionStream('deflate-raw'), b)));
+    if (!Array.isArray(d.v)) throw 0;
+    return d;
+  };
+  // Vraagt altijd eerst als er al iets staat. Geeft false als er niets vervangen is.
+  const zetErin = d => {
+    if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return false;
+    zet(blad, d); suggesties(); return true;
+  };
+  let kopie = '';
   const uitLink = async () => {
     // #a= is wat de iPhone meenam naar het beginscherm: alleen nodig zolang daar nog niets bewaard is.
     const mee = location.hash.startsWith('#a=');
@@ -121,18 +134,29 @@
     if (mee && (localStorage.getItem(SLEUTEL) || localStorage.getItem(NIET))) return history.replaceState(null, '', location.pathname);
     const t = location.hash.slice(3); history.replaceState(null, '', location.pathname);
     try {
-      const b = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-      const d = JSON.parse(new TextDecoder().decode(await pers(new DecompressionStream('deflate-raw'), b)));
-      if (!Array.isArray(d.v)) throw 0;
-      if (gevuld(blad) && !confirm('Je opent een doorgestuurd draaiboek. Wat je zelf ingevuld hebt, wordt dan vervangen. Doorgaan?')) return;
-      zet(blad, d); suggesties(); bewaar();
+      const d = await uitCode(t), erin = zetErin(d), gelukt = erin && bewaar();
       if (mee) return;
-      // Melding en knop boven de stappen: zonder die knop gaan de gegevens op een iPhone niet mee.
-      if (telefoon && $('eerst')) uitleg.before($('eerst').parentElement);
-      if (telefoon) bovenaan('Het draaiboek staat erin. Tik nu op Zet op mijn telefoon, dan houd je het bij de hand.');
-      stand($('bewaar').checked ? 'Het doorgestuurde draaiboek staat erin en is bewaard.' : 'Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
-    } catch (e) { if (mee) return; const t = 'Deze link is niet heel aangekomen. Vraag om hem nog een keer te sturen, of vraag om de pdf.'; stand(t); alert(t); }
+      if (telefoon && $('eerst')) {
+        // Melding en knoppen boven de stappen: zonder een van die knoppen komen de gegevens op een iPhone niet in de app.
+        uitleg.before($('eerst').parentElement);
+        if (telefoon === 'iphone' && $('kopie')) { kopie = location.origin + location.pathname + '#d=' + t; $('kopie-blok').hidden = false; }
+        bovenaan((erin ? 'Het draaiboek staat erin.' : 'Er is niets vervangen.') + (kopie ? '' : ' Tik nu op Zet op mijn telefoon, dan houd je het bij de hand.'));
+        if (kopie) $('eerst').after($('kopie-blok'));
+      }
+      if (gelukt) stand('Het doorgestuurde draaiboek staat erin en is bewaard.');
+      else if (erin && !$('bewaar').checked) stand('Het doorgestuurde draaiboek staat erin. Vink "Bewaar op dit toestel" aan, dan blijft het staan.');
+    } catch (e) { if (mee) return; stand(HALF); alert(HALF); }
   };
+  // iPhone: Safari en de app delen geen opslag. De link gaat via het klembord van het toestel zelf naar de app.
+  if ($('kopie')) $('kopie').addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(kopie); ok = true; }
+    catch (e) {
+      const v = Object.assign(document.createElement('textarea'), { value: kopie, readOnly: true });
+      document.body.append(v); v.select(); try { ok = document.execCommand('copy'); } catch (x) {} v.remove();
+    }
+    $('kopie-stand').textContent = ok ? '\u2713 Gekopieerd.' : 'Kopi\u00ebren lukt hier niet. Open de link in Safari.';
+  });
   const gsm = matchMedia('(pointer: coarse)').matches;
   $('deel').addEventListener('click', async () => {
     if (!gevuld(blad)) return stand('Vul eerst iets in, dan kun je het sturen.');
@@ -258,6 +282,28 @@
     });
     $('eerst-app-ok').addEventListener('click', () => { venster.close(); if (vak) (telefoon === 'android' ? $('app') : uitleg).scrollIntoView({ block: telefoon === 'android' ? 'center' : 'start' }); });
     $('eerst-app-hier').addEventListener('click', () => { try { localStorage.setItem(HIER, '1'); } catch (x) {} venster.close(); vak.focus(); });
+  }
+  // In de app: een gekregen draaiboek overnemen uit het klembord, of uit het plakvak als dat niet mag.
+  if (alsApp && $('neemover')) {
+    const plak = open => { $('plakblok').hidden = !open; $('plakvak').value = ''; };
+    const neem = async tekst => {
+      const m = /(?:#|%23)d=([\w-]+)/.exec(tekst); let d;
+      if (!m) { plak(true); return melding(tekst.trim() ? 'Hier staat geen draaiboek in. Kopieer het hele bericht met de link.' : ''); }
+      try { d = await uitCode(m[1]); } catch (e) { plak(true); return melding(HALF); }
+      plak(false);
+      if (!zetErin(d)) return melding('Er is niets vervangen.');
+      const gelukt = bewaar();
+      melding(gelukt ? '\u2713 Het draaiboek staat erin en is bewaard.'
+        : $('bewaar').checked ? 'Het draaiboek staat erin, maar bewaren lukt niet op dit toestel. Stuur het als pdf, dan ben je het niet kwijt.'
+        : 'Het draaiboek staat erin, maar is niet bewaard. Zet het vinkje bij "Bewaar op dit toestel" aan.');
+    };
+    $('neemover').hidden = false;
+    $('neemover').addEventListener('click', async () => {
+      melding(''); let t = '';
+      try { t = await navigator.clipboard.readText(); } catch (e) {}
+      neem(t);
+    });
+    $('plakvak').addEventListener('input', () => neem($('plakvak').value));
   }
   $('app').addEventListener('click', async () => {
     if (gevuld(blad) && !$('bewaar').checked) { $('bewaar').checked = true; try { localStorage.removeItem(NIET); } catch (e) {} bewaar(); }

@@ -23,7 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Draaiboek">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://arkamemo.be/dagen-zonder-stroom/draaiboek/">
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 </head>
 <body class="draaiboekpagina">
 
@@ -53,13 +53,19 @@
     </ol>
     <p>Het wordt vanzelf bewaard zolang het vinkje <b>Bewaar op dit toestel</b> aan staat. Met de knop <b>Bewaren</b> zie je dat het gelukt is.</p>
     <p>Klaar? Stuur het als pdf naar je familie en druk het ook af, want een telefoon kan leeg zijn.</p>
-    <p><b>Een link gekregen?</b> Open eerst de link, tik op <b>Zet op mijn telefoon</b> en volg dan de stappen.</p>
+    <p><b>Een link gekregen?</b> Open eerst de link, tik op <b>Zet op mijn telefoon</b> en volg dan de stappen.<span data-voor="iphone"> Heb je de app al? Tik dan op <b>Kopieer voor mijn app</b>.</span></p>
     <p>Ieder heeft een eigen kopie. Verandert er iets, stuur dan een nieuwe link of pdf.</p>
   </section>
   <div class="balk js">
     <p id="eerst" hidden><b>Eerst op je beginscherm zetten, dan pas invullen.</b></p>
+    <div id="kopie-blok" hidden>
+      <button type="button" id="kopie">Kopieer voor mijn app</button> <b id="kopie-stand" role="status"></b>
+      <p>Open daarna je draaiboek-app en tik op <b>Zet een gekregen draaiboek erin</b>. Nog geen app? Tik dan op <b>Zet op mijn telefoon</b>.</p>
+    </div>
     <button type="button" id="bewaarknop" hidden>Bewaren</button>
     <p id="bewaard" role="status" hidden></p>
+    <button type="button" id="neemover" hidden>Zet een gekregen draaiboek erin</button>
+    <label id="plakblok" hidden><span>Houd je vinger hier en kies <b>Plak</b></span><textarea id="plakvak" rows="2" autocomplete="off"></textarea></label>
     <button type="button" id="pdf">Stuur als pdf (bv. WhatsApp)</button>
     <button type="button" id="app">Zet op mijn telefoon</button>
     <label class="bewaar"><input type="checkbox" id="bewaar" autocomplete="off" checked> <span>Bewaar op dit toestel, zodat ik later verder kan</span></label>
@@ -245,6 +251,6 @@
 
 <footer class="scherm"><div class="wrap"><p><a href="/privacy.html">Privacyverklaring van Arkamemo</a></p></div></footer>
 
-<script src="draaiboek.js?v=11"></script>
+<script src="draaiboek.js?v=12"></script>
 </body>
 </html>

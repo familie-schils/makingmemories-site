@@ -251,6 +251,10 @@ footer p{margin:0}
 .liever{margin-bottom:.5rem}
 .balk #bewaarknop{flex-basis:100%;min-height:3.75rem;font-size:1.3rem}
 .balk #bewaard,.balk #eerst{color:inherit;font-weight:700}
+#kopie-blok,#plakblok{flex-basis:100%}
+#kopie-stand{display:block}
+#kopie-blok p{margin-top:.5rem}
+#plakvak{display:block;box-sizing:border-box;width:100%;margin-top:.3rem;padding:.6rem;font:inherit;color:#0F1B2D;background:#fff;border:2px solid #FFB020;border-radius:.4rem}
 .uitleg-app{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--lijn);border-left:.4rem solid var(--lamp)}
 .uitleg-app p:last-child{margin:0}
 .uitleg-app h2{margin:0 0 .6rem;font-size:1.4rem}
