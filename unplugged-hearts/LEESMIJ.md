@@ -24,15 +24,9 @@ Voor de Claude-sessie van het muziekproject "Unplugged Hearts". De pagina staat 
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
 | `lora-italic.woff`, `OFL-Lora.txt` | lettertype met licentie, samen laten staan |
 
-In `index.html` staan vijf vulplekken, elk met een voorbeeld in commentaar:
+De muziekpagina `index.html` heeft dezelfde stijl als de tabs en meespelen. Erop staan: een korte uitleg over de muziek, de vier nummers met hun video op YouTube, en twee grote vakken naar de tabs en naar meespelen.
 
-1. `VUL: nummers en video's`
-2. `VUL: songteksten`
-3. `VUL: over Unplugged Hearts`
-4. `VUL: beluister op`
-5. `VUL: volg`
-
-Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen [vierkante haken]. Het voorbeeld zelf blijft staan voor de volgende keer. Een vak zonder inhoud blijft in commentaar, zodat bezoekers geen leeg vak zien. Staat het eerste nummer of de eerste video erop, haal dan de regel "binnenkort" weg.
+Een nieuw nummer: kopieer een `<li>` in het blok `nummers`, zet het bovenaan en vervang titel, hoes, nummer en YouTube-link. Daarnaast staan nog twee vulplekken met een voorbeeld in commentaar: `VUL: songteksten` en `VUL: beluister op`. Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen [vierkante haken]. Een vak zonder inhoud blijft in commentaar, zodat bezoekers geen leeg vak zien.
 
 ## Regels
 
@@ -56,6 +50,10 @@ Geldt voor de muziekpagina (`index.html`), de tabs (`tabs/`) en meespelen (`tabs
 - Nieuwe tekst op een pagina: schrijf hem in het Engels in de HTML met een `data-t`-naam, en zet dezelfde naam met de vertaling in elk blok van `teksten.js`.
 - Een link naar een bepaalde taal: zet `?lang=nl` achter het adres, bijvoorbeeld `https://arkamemo.be/unplugged-hearts/tabs/?lang=nl`. Zonder `?lang=` krijgt een bezoeker zijn vorige keuze, anders Engels. De keuze geldt voor alle pagina's.
 - De peiling op de tabs bewaart de Nederlandse waarde uit `data-stem`, en de namen voor GoatCounter blijven Nederlands, zodat de tellingen doorlopen. Vertaal die niet.
+
+## Versienummer
+
+Browsers bewaren `style.css`, `teksten.js` en `taal.js` tot 4 uur. Daarom staat er in de pagina's een versienummer achter, zoals `teksten.js?v=20261224`. Wijzig je een van die drie bestanden, zet dan op alle drie de pagina's (`index.html`, `tabs/index.html`, `tabs/meespelen/index.html`) de datum van vandaag als nieuw nummer, overal hetzelfde. Twee wijzigingen op één dag: zet er een letter achter, zoals `20261224b`. Vergeet je dit, dan zien bezoekers een tijdje de nieuwe pagina met de oude opmaak of teksten.
 
 ## Vindbaar maken
 
