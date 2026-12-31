@@ -201,6 +201,15 @@ footer p{margin:0}
 .bol-links{margin:.4rem 0 1rem;padding-left:1.2rem}
 .bol-links li{margin:.35rem 0}
 
+/* Koopknoppen Amazon: per ding een knop voor België en voor Nederland. */
+.amazon-links{list-style:none;padding:0;margin:0 0 1.5rem}
+.amazon-links li{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--lijn)}
+.amazon-links .ding{flex:1 1 14rem;font-weight:600}
+.amazon-links small{font-weight:400}
+.amazon-links .winkels{display:flex;flex-wrap:wrap;gap:.4rem .5rem;align-items:center}
+.amazon-links .koop{display:inline-block;padding:.55rem .8rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;min-height:44px;box-sizing:border-box;white-space:nowrap}
+@media print{.amazon-links{display:none}}
+
 /* Rustig tegelraster bovenaan (wens Marcel, 20-12-2026): om en om donker en licht,
    op een zachte gele band, met een knopje "Meer" naar het onderwerp. */
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 1rem;padding:1.5rem 0;background:linear-gradient(transparent 12%,rgba(255,176,32,.16) 12%,rgba(255,176,32,.16) 88%,transparent 88%)}
