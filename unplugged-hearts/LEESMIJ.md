@@ -24,7 +24,7 @@ Voor de Claude-sessie van het muziekproject "Unplugged Hearts". De pagina staat 
 | `beelden/deelbeeld.png` | beeld bij het delen van de link (1200 x 630) |
 | `lora-italic.woff`, `OFL-Lora.txt` | lettertype met licentie, samen laten staan |
 
-De muziekpagina `index.html` heeft dezelfde stijl als de tabs en meespelen. Erop staan: een korte uitleg over de muziek, de vier nummers met hun video op YouTube, en twee grote vakken naar de tabs en naar meespelen.
+De muziekpagina `index.html` heeft dezelfde stijl als de tabs en meespelen. Erop staan: een korte uitleg over de muziek, de nummers met een eigen video op YouTube, en twee grote vakken naar de tabs en naar meespelen.
 
 Een nieuw nummer: kopieer een `<li>` in het blok `nummers`, zet het bovenaan en vervang titel, hoes, nummer en YouTube-link. Daarnaast staan nog twee vulplekken met een voorbeeld in commentaar: `VUL: songteksten` en `VUL: beluister op`. Kopieer het voorbeeld, zet de kopie buiten het commentaar en vervang alles tussen [vierkante haken]. Een vak zonder inhoud blijft in commentaar, zodat bezoekers geen leeg vak zien.
 
